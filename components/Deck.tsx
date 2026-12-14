@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, LayoutGrid, Maximize, StickyNote, MonitorUp, X, Home } from "lucide-react";
+import { LayoutGrid, Maximize, StickyNote, MonitorUp, X, Home } from "lucide-react";
 import { slides, chapters } from "@/content/coinup";
 import { ModeCtx, SlideView } from "./slides";
 
@@ -42,6 +42,22 @@ export function Stage({ i, interactive = true }: { i: number; interactive?: bool
   );
 }
 
+/** One full-screen scroll section holding a scaled slide. */
+function Section({ i, onRef }: { i: number; onRef: (el: HTMLElement | null) => void }) {
+  const { ref, s } = useFit();
+  return (
+    <section ref={onRef} data-i={i} id={slides[i].id} className="relative h-full w-full shrink-0 snap-start snap-always">
+      <div ref={ref} className="relative h-full w-full overflow-hidden">
+        <div className="absolute left-1/2 top-1/2" style={{ width: W, height: H, transform: `translate(-50%,-50%) scale(${s})` }}>
+          <div className="h-full w-full overflow-hidden bg-bg">
+            <ModeCtx.Provider value="present"><SlideView s={slides[i]} /></ModeCtx.Provider>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** A still, non-interactive small render of a slide. */
 export function Thumb({ i }: { i: number }) {
   const { ref, s } = useFit();
@@ -61,17 +77,32 @@ export function Deck() {
   const [help, setHelp] = useState(true);
   const chan = useRef<BroadcastChannel | null>(null);
 
-  const go = useCallback((n: number, from?: "remote") => {
+  const secs = useRef<(HTMLElement | null)[]>([]);
+  const scroller = useRef<HTMLDivElement>(null);
+  const go = useCallback((n: number, _from?: "remote", instant?: boolean) => {
     const k = Math.max(0, Math.min(slides.length - 1, n));
-    setI(k);
-    if (typeof window !== "undefined") history.replaceState(null, "", `#${slides[k].id}`);
-    if (from !== "remote") chan.current?.postMessage({ i: k });
+    secs.current[k]?.scrollIntoView({ behavior: instant ? "auto" : "smooth", block: "start" });
+  }, []);
+  // whichever section fills most of the screen is the current slide
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const k = Number((e.target as HTMLElement).dataset.i);
+        if (k === iRef.current) return;
+        setI(k);
+        history.replaceState(null, "", `#${slides[k].id}`);
+        chan.current?.postMessage({ i: k });
+      });
+    }, { root: scroller.current, threshold: 0.6 });
+    secs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
     const id = location.hash.slice(1);
     const n = slides.findIndex((s) => s.id === id);
-    if (n > 0) setI(n);
+    if (n > 0) { setI(n); requestAnimationFrame(() => go(n, "remote", true)); }
     const c = new BroadcastChannel(CHANNEL);
     c.onmessage = (e) => { if (typeof e.data?.i === "number") go(e.data.i, "remote"); if (e.data?.ask) c.postMessage({ i: iRef.current }); };
     chan.current = c;
@@ -88,8 +119,8 @@ export function Deck() {
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key;
-      if (k === "ArrowRight" || k === "PageDown" || (k === " " && t.tagName !== "BUTTON")) { e.preventDefault(); go(iRef.current + 1); }
-      else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(iRef.current - 1); }
+      if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || (k === " " && t.tagName !== "BUTTON")) { e.preventDefault(); go(iRef.current + 1); }
+      else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); go(iRef.current - 1); }
       else if (k === "Home") go(0);
       else if (k === "End") go(slides.length - 1);
       else if (k === "o" || k === "O" || k === "g") setGrid((g) => !g);
@@ -108,11 +139,13 @@ export function Deck() {
   return (
     <div className="fixed inset-0 flex flex-col bg-black">
       <div className="relative min-h-0 flex-1">
-        <Stage i={i} />
+        <div ref={scroller} className="no-scrollbar h-full snap-y snap-mandatory overflow-y-auto overscroll-contain">
+          {slides.map((_, n) => <Section key={n} i={n} onRef={(el) => { secs.current[n] = el; }} />)}
+        </div>
         <AnimatePresence>
           {help && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-white/10 px-4 py-2 text-[13px] text-ink backdrop-blur">
-              ← → move · O overview · N notes · P presenter window · F fullscreen
+              Scroll to move · O overview · N notes · P presenter window · F fullscreen
             </motion.div>
           )}
         </AnimatePresence>
@@ -135,8 +168,6 @@ export function Deck() {
           })}
         </div>
         <span className="w-14 text-right font-mono tabular-nums">{i + 1}/{slides.length}</span>
-        <button aria-label="Previous" onClick={() => go(i - 1)} className="hover:text-ink"><ChevronLeft size={18} /></button>
-        <button aria-label="Next" onClick={() => go(i + 1)} className="hover:text-ink"><ChevronRight size={18} /></button>
         <button aria-label="Overview" onClick={() => setGrid(true)} className="hover:text-ink"><LayoutGrid size={16} /></button>
         <button aria-label="Notes" onClick={() => setNotes((v) => !v)} className={notes ? "text-amber" : "hover:text-ink"}><StickyNote size={16} /></button>
         <button aria-label="Presenter window" onClick={openPresenter} className="hover:text-ink"><MonitorUp size={16} /></button>
@@ -172,7 +203,7 @@ export function Deck() {
                   <div className="mb-3 font-mono text-[12px] uppercase tracking-[0.18em] text-amber">{c}</div>
                   <div className="grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-5">
                     {slides.map((x, n) => x.chapter !== c ? null : (
-                      <button key={x.id} onClick={() => { go(n); setGrid(false); }} className={`text-left ${n === i ? "ring-2 ring-amber" : "ring-1 ring-white/10 hover:ring-white/30"} rounded-lg`}>
+                      <button key={x.id} onClick={() => { setGrid(false); go(n, undefined, true); }} className={`text-left ${n === i ? "ring-2 ring-amber" : "ring-1 ring-white/10 hover:ring-white/30"} rounded-lg`}>
                         <Thumb i={n} />
                         <div className="px-1 py-2 text-[12px] text-mute">{n + 1}. {x.title ?? x.label ?? (x.kind === "cover" ? "Cover" : "")}</div>
                       </button>
