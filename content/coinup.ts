@@ -3,7 +3,9 @@
 //  questions live here. Present mode and read mode both use it.
 // ─────────────────────────────────────────────────────────────
 
-const I = (n: string) => `/images/coin-up/${n}.webp`;
+// Asset base: "/" on the real site; "" in the single-page preview (set before the app loads).
+const BASE: string = (globalThis as { __ASSET_BASE?: string }).__ASSET_BASE ?? "/";
+const I = (n: string) => `${BASE}images/coin-up/${n}.webp`;
 
 export type QA = { q: string; a: string };
 
@@ -54,7 +56,7 @@ export const project = {
   title: "Coin Up",
   tagline: "Mobile wallet · a first Lightning payment that feels safe",
   cover: I("cover"),
-  film: { src: "/videos/coinup-1080.mp4", srcMobile: "/videos/coinup-720.mp4", poster: "/videos/coinup-poster.jpg" },
+  film: { src: `${BASE}videos/coinup-1080.mp4`, srcMobile: `${BASE}videos/coinup-720.mp4`, poster: `${BASE}videos/coinup-poster.jpg` },
   behance: "https://www.behance.net/gallery/256743707/COIN-UP-UI-UX-First-lightning-payment",
 };
 
