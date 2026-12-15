@@ -259,7 +259,7 @@ export function Scores({ s }: { s: Of<"scores"> }) {
         ))}
       </div>
     }>
-      <div ref={ref} className="flex h-full flex-col justify-center gap-7">
+      <div ref={ref} className="flex h-full flex-col justify-center gap-12">
         {s.criteria.map((c, ci) => (
           <div key={c} className="grid items-center gap-6 @3xl:grid-cols-[260px_1fr]">
             <div className="text-[24px] font-medium">{c}</div>
