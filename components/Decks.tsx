@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform, useMotionValueEvent, type MotionValue } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "motion/react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
 import type { Slide } from "@/content/coinup";
 import { usePresent } from "./frame";
 
@@ -27,24 +27,28 @@ export function Decks({ s }: { s: S }) {
         </div>
       </div>
       <Grid images={s.grid} />
-      {!present && <Stack pages={s.pages} />}
+      <Stack pages={s.pages.map((p) => p.image)} pdf={s.pdf} week={s.pages[0]?.week ?? ""} />
     </div>
   );
 }
 
 /** Tilted, endlessly drifting wall of slides. Columns alternate direction. */
 function Grid({ images }: { images: string[] }) {
-  const COLS = 6;
-  const cols = Array.from({ length: COLS }, (_, c) => images.filter((_, i) => i % COLS === c));
+  const COLS = 11;
+  const n = images.length;
+  // Every column runs the whole deck, moving together, each starting at a far-apart
+  // point (a golden-ratio step), so repeats on screen are never neighbours.
+  const step = Math.max(1, Math.round(n * 0.382));
+  const cols = Array.from({ length: COLS }, (_, c) => Array.from({ length: n }, (_, k) => images[(k + c * step) % n]));
   return (
     <div className="relative mt-10 h-[78vh] min-h-[520px] overflow-hidden md:mt-14">
       <div className="absolute inset-0" style={{ perspective: "4000px" }}>
-        <div className="absolute left-1/2 top-1/2 flex gap-5"
-          style={{ width: "220vw", transform: "translate(-50%, -50%) rotateX(48deg) rotateZ(-32deg)", transformStyle: "preserve-3d" }}>
+        <div className="absolute left-1/2 top-1/2 flex gap-3"
+          style={{ width: "max(300vw, 2400px)", transform: "translate(-50%, -50%) rotateX(48deg) rotateZ(-32deg)", transformStyle: "preserve-3d" }}>
           {cols.map((col, c) => (
-            <div key={c} className="relative h-[230vh] flex-1 overflow-hidden">
-              <div className={`flex flex-col gap-5 ${c % 2 ? "deck-down" : "deck-up"}`} style={{ animationDuration: `${70 + (c % 3) * 14}s` }}>
-                {[...col, ...col, ...col, ...col].map((src, i) => (
+            <div key={c} className="relative h-[250vh] flex-1 overflow-hidden">
+              <div className="deck-up flex flex-col gap-3" style={{ animationDuration: `${n * 8}s` }}>
+                {[...col, ...col].map((src, i) => (
                   <img key={i} src={src} alt="" decoding="async" draggable={false}
                     className="aspect-[16/10] w-full rounded-[6px] object-cover shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)] ring-1 ring-white/5" />
                 ))}
@@ -62,25 +66,53 @@ function Grid({ images }: { images: string[] }) {
   );
 }
 
-/** Pages fall one on another as you scroll; the week label updates. */
-function Stack({ pages }: { pages: S["pages"] }) {
+/**
+ * The deck playing like a video: every page falls onto the pile in turn, on a loop,
+ * while the section is on screen. Pause and "view full presentation" sit beside it.
+ */
+function Stack({ pages, pdf, week }: { pages: string[]; pdf?: string; week: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const inView = useInView(ref, { amount: 0.4 });
+  const [count, setCount] = useState(1);
+  const [playing, setPlaying] = useState(true);
+  const [clearing, setClearing] = useState(false);
   const n = pages.length;
-  const [cur, setCur] = useState(0);
-  useMotionValueEvent(scrollYProgress, "change", (v) => setCur(Math.min(n - 1, Math.max(0, Math.floor(v * n * 1.0001)))));
-  const week = pages[cur].week;
+  useEffect(() => {
+    if (!inView || !playing) return;
+    const t = setTimeout(() => {
+      if (count < n) setCount((c) => c + 1);
+      else { setClearing(true); setTimeout(() => { setCount(1); setClearing(false); }, 700); }
+    }, count < n ? 1100 : 2200);
+    return () => clearTimeout(t);
+  }, [inView, playing, count, n]);
   return (
-    <div ref={ref} className="relative" style={{ height: `${n * 55 + 60}vh` }}>
-      <div className="sticky top-0 flex h-screen flex-col overflow-hidden">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 pb-4 pt-20 md:px-8">
-          <motion.span key={week} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-            className="font-mono text-[13px] uppercase tracking-[0.2em] text-ink">{week}</motion.span>
-          <span className="font-mono text-[13px] tabular-nums text-mute">{String(cur + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
+    <div ref={ref} className="mx-auto max-w-6xl px-5 pb-20 pt-6 md:px-8 md:pb-24">
+      <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+        <div className="relative mx-auto aspect-[16/10] w-full max-w-[640px]">
+          {pages.map((src, i) => i < count && i >= count - 7 && (
+            <motion.img key={i} src={src} alt={`${week}, page ${i + 1}`} draggable={false}
+              className="absolute inset-0 h-full w-full rounded-[6px] object-cover shadow-[0_30px_60px_-24px_rgba(0,0,0,0.85),0_6px_18px_-6px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
+              initial={i === 0 && count === 1 ? false : { y: "-140%", x: `${DRIFT[i % 20] * 4}%`, rotate: REST[i % 20] * 5, opacity: 1 }}
+              animate={clearing ? { y: "60%", opacity: 0, rotate: REST[i % 20] * 2 } : { y: "0%", x: `${DRIFT[i % 20] * 0.25}%`, rotate: REST[i % 20], opacity: 1 }}
+              transition={clearing ? { duration: 0.6, ease: "easeIn" } : { type: "spring", stiffness: 140, damping: 17, mass: 0.9 }}
+              style={{ zIndex: i + 1 }} />
+          ))}
         </div>
-        <div className="relative flex flex-1 items-center justify-center px-5 pb-10">
-          <div className="relative aspect-[16/10] w-[min(88vw,960px,calc((100vh-200px)*1.6))]">
-            {pages.map((p, i) => <Page key={i} i={i} n={n} p={p} progress={scrollYProgress} />)}
+        <div className="flex flex-row items-center justify-between gap-6 md:w-56 md:flex-col md:items-start">
+          <div>
+            <div className="font-mono text-[12px] uppercase tracking-[0.2em] text-mute">{week}</div>
+            <div className="mt-2 font-mono text-[28px] tabular-nums text-ink">{String(count).padStart(2, "0")}<span className="text-mute"> / {String(n).padStart(2, "0")}</span></div>
+            <div className="mt-3 h-[2px] w-40 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-amber" animate={{ width: `${(count / n) * 100}%` }} /></div>
+          </div>
+          <div className="flex flex-col gap-2">
+            <button onClick={() => setPlaying((p) => !p)} className="flex w-fit items-center gap-2 rounded-full border border-line px-4 py-2 text-[14px] text-mute transition hover:text-ink">
+              {playing ? <Pause size={14} /> : <Play size={14} />}{playing ? "Pause" : "Play"}
+            </button>
+            {pdf && (
+              <a href={pdf} target="_blank" rel="noopener noreferrer" className="flex w-fit items-center gap-2 rounded-full bg-amber px-4 py-2 text-[14px] font-medium text-black transition hover:brightness-105">
+                View full presentation <ArrowUpRight size={15} />
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -91,20 +123,3 @@ function Stack({ pages }: { pages: S["pages"] }) {
 // A fixed, hand-feeling scatter so every page lands slightly differently.
 const REST = [-2.2, 1.6, -0.8, 2.4, -1.6, 0.9, -2.6, 1.2, -0.4, 2.0, -1.2, 0.6, -2.0, 1.8, -0.9, 2.6, -1.4, 0.8, -2.4, 1.4];
 const DRIFT = [-10, 12, -6, 14, -12, 8, -14, 10, -4, 12, -8, 6, -12, 10, -6, 14, -10, 8, -14, 10];
-
-function Page({ i, n, p, progress }: { i: number; n: number; p: S["pages"][number]; progress: MotionValue<number> }) {
-  // Page 0 starts on the table; page i falls during [(i-1)/n, i/n].
-  const start = i === 0 ? -1 : (i - 1) / n;
-  const end = i === 0 ? 0 : i / n;
-  const t = useTransform(progress, [start, end], [0, 1], { clamp: true });
-  const y = useTransform(t, [0, 1], ["-120vh", "0vh"]);
-  const rot = useTransform(t, [0, 0.85, 1], [REST[i % 20] * 4, REST[i % 20] * 0.6, REST[i % 20]]);
-  const x = useTransform(t, [0, 1], [DRIFT[i % 20] * 3, DRIFT[i % 20] * 0.4]);
-  const scale = useTransform(t, [0, 0.9, 1], [1.08, 1.0, 1]);
-  return (
-    <motion.div className="absolute inset-0 will-change-transform" style={{ y, x, rotate: rot, scale, zIndex: i + 1 }}>
-      <img src={p.image} alt={`${p.week}, page ${i + 1}`} draggable={false}
-        className="h-full w-full rounded-[8px] object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,0.85),0_8px_24px_-8px_rgba(0,0,0,0.5)] ring-1 ring-white/10" />
-    </motion.div>
-  );
-}

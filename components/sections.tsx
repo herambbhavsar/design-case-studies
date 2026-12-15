@@ -242,10 +242,10 @@ export function Scores({ s }: { s: Of<"scores"> }) {
         {s.criteria.map((c, ci) => (
           <div key={c} className="grid items-center gap-6 @3xl:grid-cols-[260px_1fr]">
             <div className="text-[24px] font-medium">{c}</div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
               {wallets.map((w, k) => (
                 <div key={w.key} className={`flex items-center gap-3 transition ${focus !== null && focus !== k ? "opacity-20" : ""}`}>
-                  <div className="h-5 flex-1 overflow-hidden rounded-full bg-paper">
+                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-paper">
                     <motion.div className="h-full rounded-full" style={{ background: w.color }} initial={{ width: 0 }}
                       animate={{ width: seen ? `${(w.scores[ci] / 5) * 100}%` : 0 }} transition={{ duration: 0.9, delay: ci * 0.15 + k * 0.08 }} />
                   </div>
@@ -278,10 +278,11 @@ export function Tradeoff({ s }: { s: Of<"tradeoff"> }) {
               <div className="h-4 w-0.5 bg-white/40" />
             </motion.div>
           ))}
-          <motion.div className="absolute -bottom-16 flex -translate-x-1/2 flex-col items-center" style={{ left: "calc(2.5rem + (100% - 5rem) * 0.34)" }}
+          {/* Coin Up sits ON the spectrum: centred on the line, label in the scale row below */}
+          <motion.div className="absolute top-[-12px] flex -translate-x-1/2 flex-col items-center" style={{ left: "calc(2.5rem + (100% - 5rem) * 0.34)" }}
             initial={{ opacity: 0, scale: 0.5 }} animate={seen ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 1.4 }}>
-            <motion.div animate={{ scale: [1, 1.25, 1] }} transition={{ repeat: Infinity, duration: 1.8 }} className="grid size-9 place-items-center rounded-full bg-amber text-black"><Target size={18} /></motion.div>
-            <span className="mt-1 whitespace-nowrap text-[14px] font-semibold text-accent">Coin Up: usable + transparent</span>
+            <motion.div animate={{ scale: [1, 1.18, 1] }} transition={{ repeat: Infinity, duration: 1.8 }} className="grid size-9 place-items-center rounded-full bg-amber text-black ring-4 ring-bg"><Target size={18} /></motion.div>
+            <span className="mt-2 whitespace-nowrap text-[14px] font-semibold text-accent">Coin Up: usable + transparent</span>
           </motion.div>
         </div>
         <div className="mt-auto grid gap-3 @3xl:grid-cols-3">

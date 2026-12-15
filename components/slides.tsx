@@ -10,6 +10,7 @@ import { Prototype } from "./Prototype";
 import { Lightning } from "./Lightning";
 import { Decisions } from "./decisions";
 import { Decks } from "./Decks";
+import { UserFlow } from "./UserFlow";
 import { Brief, Arc, Wallets, Teardown, Scores, Tradeoff, Community, Personas, Hypotheses, Flow, Screens, Components } from "./sections";
 
 export { ModeCtx };
@@ -33,7 +34,7 @@ export function SlideView({ s }: { s: Slide }) {
     case "problems": return <Problems s={s} />;
     case "journey": return <Journey s={s} />;
     case "matrix": return <Matrix s={s} />;
-    case "flow": return <Flow s={s} />;
+    case "flow": return <UserFlow s={s} />;
     case "evolution": return <Evolution s={s} />;
     case "decisions": return <Decisions s={s} />;
     case "screens": return <Screens s={s} />;
@@ -50,7 +51,8 @@ export function SlideView({ s }: { s: Slide }) {
 function Cover({ s }: { s: Of<"cover"> }) {
   const p = usePresent();
   return (
-    <div className={`grain @container relative flex w-full overflow-hidden ${p ? "h-full items-center px-24" : "mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-8"}`}>
+    <div className={`grain relative w-full overflow-hidden ${p ? "h-full" : ""}`}>
+    <div className={`@container relative flex w-full ${p ? "h-full items-center px-24" : "mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-8"}`}>
       <div className={`grid w-full items-center gap-12 ${p ? "grid-cols-[1.15fr_1fr]" : "md:grid-cols-[1.15fr_1fr]"}`}>
         <div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.2em] text-accent">
@@ -81,6 +83,7 @@ function Cover({ s }: { s: Of<"cover"> }) {
           ))}
         </div>
       </div>
+    </div>
     </div>
   );
 }
@@ -190,7 +193,7 @@ function Matrix({ s }: { s: Of<"matrix"> }) {
     <Frame s={s}>
       <div className="flex h-full flex-col gap-3">
         <div className="grid grid-cols-3 gap-3">
-          {s.cols.map((c, n) => <div key={c} className="flex items-center gap-3 px-1 text-[20px] font-semibold @3xl:text-[22px]"><span className="size-3 shrink-0 rounded-full" style={{ background: ["#f7a00b", "#ff5a4e", "#3ccf7a"][n] }} />{c}</div>)}
+          {s.cols.map((c, n) => <div key={c} className="flex items-center gap-3 px-1 text-[16px] font-semibold @3xl:text-[17px]"><span className="size-3 shrink-0 rounded-full" style={{ background: ["#f7a00b", "#ff5a4e", "#3ccf7a"][n] }} />{c}</div>)}
         </div>
         <div className="flex flex-1 flex-col gap-3">
           {s.rows.map((row, n) => (
@@ -198,7 +201,7 @@ function Matrix({ s }: { s: Of<"matrix"> }) {
               initial={{ opacity: 0, x: -30 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: n * 0.15 }}
               className={`grid flex-1 grid-cols-3 gap-3 text-left transition ${r !== null && r !== n ? "opacity-25" : ""}`}>
               {row.map((cell, k) => (
-                <div key={k} className={`relative flex items-center rounded-2xl p-5 text-[18px] font-medium @3xl:p-6 @3xl:text-[26px] ${tone[k]}`}>
+                <div key={k} className={`relative flex items-center rounded-2xl p-4 text-[16px] font-medium @3xl:px-5 @3xl:py-4 @3xl:text-[18px] ${tone[k]}`}>
                   {cell}{k < 2 && <ArrowRight size={18} className="absolute -right-3.5 z-10 text-dim" />}
                 </div>
               ))}
@@ -243,16 +246,16 @@ function Edges({ s }: { s: Of<"edges"> }) {
             </button>
           ))}
         </div>
-        <div className="relative flex min-h-[420px] items-end justify-center overflow-hidden rounded-[36px] bg-[#141414] ring-1 ring-white/10">
+        <div className="relative mx-auto flex min-h-[330px] w-full max-w-[380px] items-end justify-center overflow-hidden rounded-[32px] bg-[#141414] ring-1 ring-white/10">
           <div className="absolute inset-x-0 top-10 text-center text-[13px] text-white/40">Coin Up · error sheet</div>
           <AnimatePresence mode="wait">
             <motion.div key={i} initial={{ y: 260 }} animate={{ y: 0 }} exit={{ y: 260 }} transition={{ type: "spring", damping: 24 }}
-              className="w-full rounded-t-[32px] bg-[#1b1b1b] p-8 pb-10 text-white">
-              <div className="grid size-14 place-items-center rounded-full bg-bad/20 text-bad"><AlertCircle size={28} /></div>
-              <div className="mt-4 text-[28px] font-semibold">{it.name}</div>
-              <div className="mt-2 text-[19px] leading-relaxed text-white/70">{it.message}</div>
-              <div className="mt-6 rounded-2xl bg-amber py-4 text-center text-[18px] font-semibold text-black">{it.action}</div>
-              <div className="mt-4 flex items-center justify-center gap-2 text-[15px] text-[#7fe0a8]"><CornerDownLeft size={16} />returns to {it.back}</div>
+              className="w-full rounded-t-[28px] bg-[#1b1b1b] p-6 pb-7 text-white">
+              <div className="grid size-10 place-items-center rounded-full bg-bad/20 text-bad"><AlertCircle size={20} /></div>
+              <div className="mt-3 text-[20px] font-semibold">{it.name}</div>
+              <div className="mt-1.5 text-[15px] leading-relaxed text-white/70">{it.message}</div>
+              <div className="mt-5 rounded-full bg-amber py-3 text-center text-[15px] font-semibold text-black">{it.action}</div>
+              <div className="mt-3 flex items-center justify-center gap-2 text-[13px] text-[#7fe0a8]"><CornerDownLeft size={14} />returns to {it.back}</div>
             </motion.div>
           </AnimatePresence>
         </div>
