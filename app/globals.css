@@ -56,12 +56,16 @@ body {
   --color-ink: #f2efe8;
   --color-mute: #b4afa5;
   --color-dim: #85807a;
-  --color-bg: #1c1c1e;
-  --color-card: #262628;
-  --color-line: #38383b;
-  --color-paper: #2c2c2e;
+  --color-bg: #111112;
+  --color-card: #1f1f21;
+  --color-line: #313134;
+  --color-paper: #26262a;
   --color-accent: #ffb43a;
-  background: var(--color-bg);
+  background-color: var(--color-bg);
+  /* Paper texture: fine grain plus long fibres, light on dark */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .14' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   color: var(--color-ink);
 }
 .tone-dark .bg-white { background-color: var(--color-card); }
