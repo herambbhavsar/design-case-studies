@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { ArrowRight, Check, Pause, Play } from "lucide-react";
+import { Check, Pause, Play } from "lucide-react";
 import type { Slide } from "@/content/coinup";
 import { Frame } from "./frame";
 
@@ -75,7 +75,8 @@ export function Fit({ s }: { s: Of<"fit"> }) {
       <Bridges s={s} />
 
       {/* What the role asks for: a tile per line of the job post, each linked to its proof */}
-      <div className="mt-24">
+      {/* Full-bleed black band to divide the section */}
+      <div className="mt-24 bg-black py-20 shadow-[0_0_0_100vmax_#000] [clip-path:inset(0_-100vmax)]">
         <div className="flex flex-col justify-between gap-3 @3xl:flex-row @3xl:items-end">
           <div>
             <Mono className="text-accent">What the role asks for</Mono>
@@ -86,13 +87,13 @@ export function Fit({ s }: { s: Of<"fit"> }) {
         <div className="mt-8 grid gap-3 @2xl:grid-cols-2 @5xl:grid-cols-5">
           {s.role.map((r, i) => (
             <motion.div key={r.ask} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ delay: i * 0.08 }}
-              className="flex flex-col rounded-2xl bg-card p-5 ring-1 ring-line">
+              className="flex flex-col rounded-2xl bg-[#161616] p-5 ring-1 ring-white/10 @2xl:last:col-span-2 @5xl:last:col-span-1">
               <motion.span initial={{ scale: 0, rotate: -40 }} whileInView={{ scale: 1, rotate: 0 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 320, damping: 16, delay: 0.25 + i * 0.08 }}
                 className="grid size-8 place-items-center rounded-full bg-amber text-black"><Check size={16} strokeWidth={3} /></motion.span>
               <div className="mt-5 text-[17px] font-semibold leading-snug">{r.ask}</div>
               <div className="mt-2 text-[14px] leading-snug text-mute">{r.proof}</div>
               <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
-                {r.at.map((a) => <a key={a} href={`#${a}`} onClick={jump(a)} className="rounded-full bg-paper px-2.5 py-1 text-[12px] text-mute transition hover:bg-amber hover:text-black">{LABEL[a] ?? a} ↑</a>)}
+                {r.at.map((a) => <a key={a} href={`#${a}`} onClick={jump(a)} className="rounded-full bg-white/[0.07] px-2.5 py-1 text-[12px] text-mute transition hover:bg-amber hover:text-black">{LABEL[a] ?? a} ↑</a>)}
               </div>
             </motion.div>
           ))}
@@ -111,9 +112,6 @@ export function Fit({ s }: { s: Of<"fit"> }) {
               <p className="text-[16px] leading-relaxed text-mute">{w.proof}</p>
             </motion.div>
           ))}
-        </div>
-        <div className="mt-8 flex items-start gap-3 rounded-2xl bg-card px-5 py-4 text-[15px] leading-relaxed text-mute ring-1 ring-line">
-          <ArrowRight size={16} className="mt-1 shrink-0 text-amber" /><span><span className="text-ink">Honest gap · </span>{s.honest}</span>
         </div>
       </div>
     </Frame>
