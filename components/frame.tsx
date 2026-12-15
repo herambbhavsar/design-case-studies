@@ -14,7 +14,7 @@ export function Frame({ s, children, right }: { s: Slide; children: React.ReactN
   return (
     <div className={`@container flex w-full flex-col ${p ? "h-full px-24 pb-14 pt-14" : "mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24"}`}>
       {(s.label || s.title) && (
-        <div className={`flex items-end justify-between gap-6 ${p ? "mb-8 shrink-0" : "mb-10"}`}>
+        <div className={`flex ${p ? "items-end justify-between" : "flex-col items-start md:flex-row md:items-end md:justify-between"} gap-6 ${p ? "mb-8 shrink-0" : "mb-10"}`}>
           <div>
             {s.label && <div className="mb-3 font-mono text-[13px] uppercase tracking-[0.2em] text-accent">{s.label}</div>}
             {s.title && <h2 className={`max-w-4xl font-semibold tracking-tight ${p ? "text-[56px] leading-[1.02]" : "text-[32px] leading-[1.05] md:text-[46px]"}`}>{s.title}</h2>}
