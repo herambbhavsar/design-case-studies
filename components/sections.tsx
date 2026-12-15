@@ -62,7 +62,6 @@ export function Arc({ s }: { s: Of<"arc"> }) {
   const [i, setI] = useState(0);
   const [ref, seen] = useSeen<HTMLDivElement>();
   const w = s.weeks[i];
-  const total = w.methods.reduce((a, m) => a + (m.d ?? 1), 0);
   return (
     <Frame s={s}>
       <div ref={ref} className="flex h-full flex-col gap-6">
@@ -89,14 +88,8 @@ export function Arc({ s }: { s: Of<"arc"> }) {
           <motion.div key={i} className="flex flex-wrap gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             {w.methods.map((m, k) => (
               <motion.div key={m.t} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: k * 0.08 }}
-                style={{ flexGrow: m.d ?? 1 }} className="min-w-[150px] basis-0 rounded-2xl border border-line p-4">
+                className="min-w-[150px] flex-1 basis-0 rounded-2xl border border-line p-4">
                 <div className="text-[17px] font-medium">{m.t}</div>
-                {m.d && (
-                  <div className="mt-3 flex items-center gap-2">
-                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-amber" initial={{ width: 0 }} animate={{ width: `${(m.d / total) * 100 * 2.5}%` }} transition={{ delay: 0.3 + k * 0.08 }} /></div>
-                    <span className="font-mono text-[12px] text-dim">{m.d}d</span>
-                  </div>
-                )}
               </motion.div>
             ))}
           </motion.div>
