@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "motion/react";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { ArrowUpRight, ChevronLeft, Pause, Play } from "lucide-react";
 import type { Slide } from "@/content/coinup";
 import { usePresent } from "./frame";
 
@@ -103,23 +103,33 @@ function Stack({ pages, pdf, week }: { pages: string[]; pdf?: string; week: stri
   return (
     <div ref={ref} className="mx-auto max-w-6xl px-5 pb-20 pt-6 md:px-8 md:pb-24">
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+        <div className="relative mx-auto w-full max-w-[640px] md:pl-16">
+        <button type="button" aria-label="Previous slide" title="Previous slide" disabled={count <= 1 || clearing}
+          onClick={() => { setPlaying(false); setCount((c) => Math.max(1, c - 1)); }}
+          className="absolute left-2 top-1/2 z-[60] grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-[#111]/80 text-white backdrop-blur transition hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30 md:left-0">
+          <ChevronLeft size={20} />
+        </button>
         <button type="button" aria-label="Next slide" title="Click for the next slide"
           onClick={() => { if (clearing) return; if (count < n) { if (ready[count]) setCount((c) => c + 1); } else { setClearing(true); setTimeout(() => { setCount(1); setClearing(false); }, 700); } }}
-          className="relative mx-auto block aspect-[16/10] w-full max-w-[640px] cursor-pointer">
+          className="relative block aspect-[16/10] w-full cursor-pointer">
+          <AnimatePresence initial={false}>
           {pages.map((src, i) => i < count && i >= count - 7 && ready[i] && (
             <motion.img key={i} src={src} alt={`${week}, page ${i + 1}`} draggable={false}
               className="absolute inset-0 h-full w-full rounded-[6px] object-cover shadow-[0_30px_60px_-24px_rgba(0,0,0,0.85),0_6px_18px_-6px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
               initial={i === 0 && count === 1 ? false : { y: "-140%", x: `${DRIFT[i % 20] * 4}%`, rotate: REST[i % 20] * 5, opacity: 1 }}
               animate={clearing ? { y: "60%", opacity: 0, rotate: REST[i % 20] * 2 } : { y: "0%", x: `${DRIFT[i % 20] * 0.25}%`, rotate: REST[i % 20], opacity: 1 }}
               transition={clearing ? { duration: 0.6, ease: "easeIn" } : { type: "spring", stiffness: 140, damping: 17, mass: 0.9 }}
+              exit={{ y: "-130%", rotate: REST[i % 20] * 5, opacity: 0, transition: { duration: 0.45, ease: "easeIn" } }}
               style={{ zIndex: i + 1 }} />
           ))}
+          </AnimatePresence>
         </button>
+        </div>
         <div className="flex flex-row items-center justify-between gap-6 md:w-56 md:flex-col md:items-start">
           <div>
             <div className="font-mono text-[12px] uppercase tracking-[0.2em] text-mute">{week}</div>
             <div className="mt-2 font-mono text-[28px] tabular-nums text-ink">{String(count).padStart(2, "0")}<span className="text-mute"> / {String(n).padStart(2, "0")}</span></div>
-            <div className="mt-1 font-mono text-[11px] text-dim">Click the slide for the next one</div>
+            <div className="mt-1 font-mono text-[11px] text-dim">Click slide for next · ‹ for back</div>
             <div className="mt-3 h-[2px] w-40 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-amber" animate={{ width: `${(count / n) * 100}%` }} /></div>
           </div>
           <div className="flex flex-col gap-2">

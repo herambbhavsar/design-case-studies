@@ -112,11 +112,16 @@ function Stats({ s }: { s: Of<"stats"> }) {
           <motion.div key={it.label} initial={{ opacity: 0, y: 30 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: n * 0.15 }}
             className={`flex flex-col rounded-3xl p-8 ${n === 2 ? "bg-amber text-black" : "bg-card"}`}>
             <div className={`font-semibold tracking-tight ${p ? "text-[150px] leading-none" : "text-[90px] leading-none"}`}><Count to={it.value} />%</div>
-            <div className="mt-6 text-[26px] font-semibold leading-tight">{it.label}</div>
-            <div className={`mt-auto pt-6 font-mono text-[12px] ${n === 2 ? "text-black/60" : "text-dim"}`}>{it.source}</div>
+            <div className="mt-6 text-[24px] font-semibold leading-tight">{it.label}</div>
+            {it.detail && <p className={`mt-3 text-[15px] leading-relaxed ${n === 2 ? "text-black/75" : "text-mute"}`}>{it.detail}</p>}
+            <div className={`mt-auto border-t pt-4 ${n === 2 ? "border-black/15" : "border-line"} mt-6`}>
+              <div className={`font-mono text-[10.5px] uppercase tracking-[0.18em] ${n === 2 ? "text-black/55" : "text-dim"}`}>Source{it.type ? ` · ${it.type}` : ""}</div>
+              <div className={`mt-1 text-[14px] font-medium ${n === 2 ? "text-black/85" : "text-ink"}`}>{it.source}</div>
+            </div>
           </motion.div>
         ))}
       </div>
+      <p className="mt-5 text-[13px] text-dim">Secondary research, as cited in the Week 3 deck · used to frame the problem, not as my own findings.</p>
     </Frame>
   );
 }

@@ -53,7 +53,7 @@ export type Slide = Base &
     | { kind: "community"; sources: { name: string; image: string }[]; stats: { v: number; t: string }[] }
     | { kind: "personas"; people: { name: string; role: string; image: string; level: number; facts: string[]; needs: string[]; target?: boolean }[] }
     | { kind: "hypotheses"; items: { id: Trace | "H3"; problem: string; hmw: string; in?: string }[] }
-    | { kind: "stats"; items: { value: number; label: string; source: string }[] }
+    | { kind: "stats"; items: { value: number; label: string; detail?: string; source: string; type?: string }[] }
     | { kind: "problems"; statement: string; items: { title: string; answer: string }[] }
     | { kind: "journey"; stages: { name: string; pain: string; fix: string; mood: number }[] }
     | { kind: "matrix"; cols: string[]; rows: [string, string, string][] }
@@ -425,9 +425,9 @@ export const slides: Slide[] = [
     id: "stats", chapter: "Define", kind: "stats", secs: 40,
     label: "Week 3 · Desk research", title: "Why the first payment",
     items: [
-      { value: 52, label: "transaction anxiety", source: "Coinbase User Research, 2022" },
-      { value: 64, label: "Lightning capacity growth", source: "Bitcoin Visuals, 2024" },
-      { value: 76, label: "struggle with first transaction", source: "Binance User Survey, 2023" },
+      { value: 52, label: "transaction anxiety", detail: "of first-time crypto users feel anxious sending funds, because a transaction can't be reversed.", source: "Coinbase User Research Report, 2022", type: "User research report" },
+      { value: 64, label: "Lightning capacity growth", detail: "increase in Lightning Network capacity over two years: adoption for faster, cheaper Bitcoin payments.", source: "Bitcoin Visuals · Lightning Network data, 2024", type: "Public network data" },
+      { value: 76, label: "struggle with first transaction", detail: "of new crypto users find wallets hard to use on their first transaction: confusing interfaces, no guidance.", source: "Binance Global Crypto User Survey, 2023", type: "Global user survey" },
     ],
     notes: ["Secondary research to frame the problem: anxiety, growth, usability gap.", "Re-check the three sources before the interview."],
     ask: [{ q: "Where are these numbers from?", a: "Published secondary sources, cited on the slide. Used to frame the problem, not as my own findings." }],
