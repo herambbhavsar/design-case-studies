@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Presentation, BookOpen } from "lucide-react";
-import { slides, chapters, project, totalSecs } from "@/content/coinup";
+import { slides, chapters, project, totalSecs, img } from "@/content/coinup";
 
 const principles = [
   { title: "Start with what people do", text: "Support threads, wallet reviews, journeys and the live product, before I draw anything." },
@@ -24,14 +24,16 @@ export default function Home() {
             I design so people can stop <span className="text-mute">thinking about the tool.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-mute">
-            One project, told in full: the problem, the research, every key UX decision and the reason behind it, the technology underneath, and a prototype you can use.
+            Three weeks, one project: benchmark, research, define, design and a working prototype.
           </p>
         </section>
 
         <section className="overflow-hidden rounded-[32px] border border-line bg-card">
           <div className="grid md:grid-cols-[1.1fr_1fr]">
-            <div className="relative aspect-[4/3] md:aspect-auto">
-              <img src={project.cover} alt="Coin Up wallet" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="relative flex aspect-[4/3] items-center justify-center gap-3 overflow-hidden bg-gradient-to-br from-amber/25 to-transparent p-6 md:aspect-auto md:min-h-[460px]">
+              {["w3/network.jpg", "w3/home.jpg", "w3/success.jpg"].map((src, i) => (
+                <img key={src} src={img(src)} alt="" className={`w-[30%] rounded-2xl shadow-2xl ring-1 ring-white/10 ${i === 1 ? "-translate-y-4" : "translate-y-4"}`} />
+              ))}
             </div>
             <div className="flex flex-col p-7 md:p-10">
               <div className="font-mono text-[12px] uppercase tracking-[0.18em] text-dim">Case study · 2026</div>
