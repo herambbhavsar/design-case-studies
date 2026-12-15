@@ -122,5 +122,12 @@ body::after {
     linear-gradient(0deg, rgb(0 0 0 / .18), transparent 22%),
     radial-gradient(120% 60% at 100% 100%, rgb(0 0 0 / .14), transparent 60%);
 }
+/* Light notes (black text): a light sheen instead of dark shading */
+.note-paper.note-light::before { opacity: .14; }
+.note-paper.note-light::after {
+  background:
+    linear-gradient(165deg, rgb(255 255 255 / .55), rgb(255 255 255 / .12) 45%, transparent 75%),
+    radial-gradient(110% 70% at 100% 100%, rgb(255 246 220 / .35), transparent 65%);
+}
 }
 

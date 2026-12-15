@@ -51,7 +51,7 @@ function Note({ it, k, on, toggle }: { it: NoteItem; k: number; on: boolean; tog
       <AnimatePresence>
         {on && it.answer && (
           <motion.button type="button" onClick={toggle} aria-label={`Hide ${it.answerTag ?? "answer"}`}
-            className="note-paper absolute left-[9%] top-[16%] flex aspect-square w-full flex-col justify-between p-5 text-left text-[#1d1a10] shadow-[0_26px_40px_-18px_rgba(0,0,0,0.55)]"
+            className="note-paper note-light absolute left-[9%] top-[16%] flex aspect-square w-full flex-col justify-between p-5 text-left text-[#1d1a10] shadow-[0_26px_40px_-18px_rgba(0,0,0,0.55)]"
             style={{ background: "#ffc867", transformOrigin: "50% 0%" }}
             initial={{ opacity: 0, y: -34, scale: 1.08, rotate: r + 7 }}
             animate={{ opacity: 1, y: 0, scale: 1, rotate: -r * 0.8 }}
