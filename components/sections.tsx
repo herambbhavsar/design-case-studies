@@ -277,11 +277,17 @@ export function Scores({ s }: { s: Of<"scores"> }) {
                           <div className="min-w-0 flex-1"><div className="text-[14px] font-semibold text-ink">{w.name}</div><div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-dim">{c}</div></div>
                           <div className="font-mono text-[20px] text-ink">{w.scores[ci]}<span className="text-dim">/5</span></div>
                         </div>
-                        <div className="mt-4 flex gap-1.5">{[0, 1, 2, 3, 4].map((d) => <span key={d} className={`h-1.5 flex-1 rounded-full ${d < w.scores[ci] ? "bg-good" : "bg-bad"}`} />)}</div>
-                        <div className="mt-4 flex gap-2.5 text-[13.5px] leading-snug text-ink"><span className="mt-[3px] grid size-4 shrink-0 place-items-center rounded-full bg-good text-black"><Check size={11} strokeWidth={3} /></span>{w.rationale[ci].basis}</div>
-                        <div className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.16em] text-dim">Why not 5/5</div>
-                        <ul className="mt-2 space-y-1.5">{w.rationale[ci].miss.map((m) => <li key={m} className="flex gap-2.5 text-[13.5px] leading-snug text-mute"><span className="mt-[3px] grid size-4 shrink-0 place-items-center rounded-full bg-bad text-black"><X size={11} strokeWidth={3} /></span>{m}</li>)}</ul>
-                        <div className="mt-4 border-t border-white/10 pt-2.5 text-[11.5px] text-dim">From my Week 1 UX evaluation</div>
+                        {/* Five points: one per score point. Green = earned, red = lost. */}
+                        <ul className="mt-4 space-y-2">
+                          {[...w.rationale[ci].good.map((t) => ({ t, ok: true })), ...w.rationale[ci].bad.map((t) => ({ t, ok: false }))].map((pt, n) => (
+                            <li key={pt.t} className={`flex gap-2.5 text-[13.5px] leading-snug ${pt.ok ? "text-ink" : "text-mute"}`}>
+                              <span className="w-3 shrink-0 pt-px font-mono text-[11px] text-dim">{n + 1}</span>
+                              <span className={`mt-[2px] grid size-4 shrink-0 place-items-center rounded-full text-black ${pt.ok ? "bg-good" : "bg-bad"}`}>{pt.ok ? <Check size={11} strokeWidth={3} /> : <X size={11} strokeWidth={3} />}</span>
+                              {pt.t}
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="mt-4 border-t border-white/10 pt-2.5 text-[11.5px] text-dim">{w.rationale[ci].good.length} earned · {w.rationale[ci].bad.length} lost · from my Week 1 UX evaluation</div>
                       </div></motion.div>
                     )}
                   </AnimatePresence>

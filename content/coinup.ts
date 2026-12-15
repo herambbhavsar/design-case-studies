@@ -39,7 +39,7 @@ type Base = {
 
 export type Pin = { t: string; good?: boolean };
 export type Step = { name: string; image: string; pins: Pin[] };
-export type Wallet = { key: string; name: string; category: string; icon: string; hero: string; color: string; scores: number[]; overall: string; why: string; steps: Step[]; rationale?: { basis: string; miss: string[] }[] };
+export type Wallet = { key: string; name: string; category: string; icon: string; hero: string; color: string; scores: number[]; overall: string; why: string; steps: Step[]; rationale?: { good: string[]; bad: string[] }[] };
 
 export type Slide = Base &
   (
@@ -87,10 +87,10 @@ export const wallets: Wallet[] = [
     key: "wos", name: "Wallet of Satoshi", category: "Custodial", icon: W1("wos-icon"), hero: W1("wos-splash"), color: "#f5b400",
     scores: [4, 3, 3, 3], overall: "3/5",
     rationale: [
-      { basis: "Simple, intuitive flow with minimal steps to send and receive", miss: ["No guided walkthrough", "Limited feature explanation", "Some actions lack context"] },
-      { basis: "Clean visual layout and clear primary actions", miss: ["Weak explanation of system behaviour", "Limited feedback about security and data handling", "Minimal conceptual guidance"] },
-      { basis: "Works without setup, so little is asked of the user", miss: ["No beginner education", "Technical concepts not explained", "Weak mental model formation"] },
-      { basis: "Minimal interface and simple navigation", miss: ["No progressive learning support", "Limited contextual help", "Low support for novice users"] },
+      { good: ["Minimal steps to a working wallet", "One clear Start button", "Send and Receive dominate the home screen", "Familiar email login, no keys to manage"], bad: ["No guided walkthrough for first use"] },
+      { good: ["Clean visual layout", "Clear primary actions", "Sets an expectation of ease from the splash"], bad: ["System behaviour and Lightning never explained", "Little feedback on security and data handling"] },
+      { good: ["Works without any setup knowledge", "Low technical effort to back up by email", "No keys or seed phrase to understand"], bad: ["No beginner education", "Technical concepts left unexplained"] },
+      { good: ["Minimal interface", "Simple, shallow navigation", "Large, obvious tap targets for core actions"], bad: ["No contextual help", "Security settings buried in the menu"] },
     ],
     why: "Stream's onboarding failed, so WoS represented custodial",
     steps: [
@@ -106,10 +106,10 @@ export const wallets: Wallet[] = [
     key: "aqua", name: "Aqua", category: "On-chain self-custody", icon: W1("aqua-icon"), hero: W1("aqua-dashboard"), color: "#00c2f3",
     scores: [3, 3, 3, 3], overall: "3.5/5",
     rationale: [
-      { basis: "Structured, guided onboarding with step-by-step wallet creation and feedback", miss: ["Multi-step setup process", "Security configuration increases friction", "Longer time-to-value than custodial wallets"] },
-      { basis: "Clear action hierarchy, system feedback and wallet status", miss: ["Limited explanation of security concepts", "Some technical terminology not simplified", "Weak contextual education"] },
-      { basis: "Guided steps partly support new users", miss: ["Security responsibility assumed", "Limited beginner education", "Requires understanding of key ownership"] },
-      { basis: "Visually clean and structured interface", miss: ["High cognitive load for non-technical users", "Limited contextual help", "No progressive learning system"] },
+      { good: ["Structured, step-by-step wallet creation", "Clear create or restore decision", "Predictable navigation"], bad: ["Multi-step setup with security friction", "Longer time-to-value than a custodial wallet"] },
+      { good: ["Clear action hierarchy", "System feedback when the wallet is created", "Savings vs spending split is easy to read"], bad: ["Security concepts not explained", "Some technical terms not simplified"] },
+      { good: ["Guided steps carry new users through setup", "Naming the wallet builds a sense of ownership", "Positive confirmation after creation"], bad: ["Expects users to understand key ownership", "Seed backup can be skipped without warning"] },
+      { good: ["Visually clean, structured screens", "Consistent layout across steps", "Readable balances and labels"], bad: ["High cognitive load for non-technical users", "No progressive learning or product tour"] },
     ],
     why: "More balanced than Blue Wallet and Blockchain.com",
     steps: [
@@ -126,10 +126,10 @@ export const wallets: Wallet[] = [
     key: "zeus", name: "Zeus", category: "Lightning", icon: W1("zeus-icon"), hero: W1("zeus-entry"), color: "#ff9d00",
     scores: [2, 2, 1, 2], overall: "2/5",
     rationale: [
-      { basis: "Powerful functionality once set up", miss: ["Multi-step technical setup process", "High interaction friction and slow onboarding", "No guided walkthrough for beginners"] },
-      { basis: "Strong system transparency", miss: ["Excessive technical terminology", "Weak explanation of system processes", "Poor next-step guidance"] },
-      { basis: "Detailed information for experienced users", miss: ["Requires understanding of node architecture", "No beginner education or onboarding support", "High cognitive load for new users"] },
-      { basis: "Detailed control over the wallet", miss: ["Not beginner-friendly", "Complex interface structure", "Limited contextual help or guidance"] },
+      { good: ["Powerful functionality once set up", "Lightning and on-chain clearly split on the dashboard"], bad: ["Multi-step technical node setup before any payment", "Slow, unpredictable onboarding (peers, sync)", "No guided path for beginners"] },
+      { good: ["Strong system transparency while the node starts", "Sync progress is visible"], bad: ["Jargon: node, peers, block height, tip", "Weak explanation of what the system is doing", "No recommended next step on alerts"] },
+      { good: ["Clear risk warning before backup"], bad: ["Assumes knowledge of node architecture", "No beginner education or onboarding support", "Unknown navigation icons", "High cognitive load for new users"] },
+      { good: ["Detailed control for advanced users", "Memorable, distinctive identity"], bad: ["Not beginner-friendly", "Overwhelming settings and complex structure", "Oversized modals with little guidance"] },
     ],
     why: "Bold visual identity: does the UX hold up?",
     steps: [
