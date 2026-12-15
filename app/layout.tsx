@@ -14,8 +14,8 @@ const switzer = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Heramb Bhavsar · Coin Up case study",
-  description: "How I designed a first Lightning payment that feels safe: research, decisions and the reasons behind them, and a live prototype.",
+  title: "Heramb Bhavsar · UX case studies",
+  description: "Five case studies by Heramb Bhavsar, UX and visual designer: Coin Up, Flotilla, MAD CRM, The Royal Cloister and Project DRP.",
   openGraph: { images: ["/images/coin-up/cover.webp"] },
   other: { "claude:search": "An interactive UX case study of Coin Up, a Bitcoin wallet concept for a first Lightning payment. It works as a keyboard-driven slide presentation with presenter notes and as a scrolling case study, with clickable decision cards, a user journey chart, a live wallet prototype with failure states and a Lightning routing demo. Dark design with amber accents, like a portfolio deck." },
 };

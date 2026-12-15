@@ -1,0 +1,62 @@
+/** The projects on the home page, in presenting order. */
+export type HomeProject = {
+  slug: string;
+  n: string;
+  title: string;
+  kind: string;
+  line: string;
+  problem: string;
+  tags: string[];
+  year: string;
+  cover: string;
+  /** Interactive presentation on this site (only when it's built). */
+  present?: string;
+  /** Case study on the multidisciplinary portfolio website. */
+  website: string;
+  theme: { bg: string; fg: string; muted: string; accent: string; onAccent: string };
+};
+
+const PORTFOLIO = "https://custom-portfolio-multidisciplinary.vercel.app/work";
+
+export const projects: HomeProject[] = [
+  {
+    slug: "coin-up", n: "01", title: "Coin Up", kind: "Product · Wallet UX", year: "2026",
+    line: "A first Lightning payment that feels safe.",
+    problem: "New users freeze at their first payment: unfamiliar words, payments that can't be undone and network choices they don't understand. I designed the flow that takes them from zero to a confirmed payment.",
+    tags: ["UX research", "Interaction design", "Live prototype"],
+    cover: "/images/coin-up/cover.webp", present: "/coin-up", website: `${PORTFOLIO}/coin-up`,
+    theme: { bg: "#141414", fg: "#f2efe8", muted: "#a8a39a", accent: "#f7a00b", onAccent: "#141414" },
+  },
+  {
+    slug: "flotilla", n: "02", title: "Flotilla", kind: "Product · Onboarding", year: "2026",
+    line: "Redesigning a community app's first five minutes.",
+    problem: "Flotilla works, but new users get lost in keys, technical words and empty screens before they ever join a community. I redesigned sign-up and joining a first space.",
+    tags: ["UX audit", "User flows", "Edge cases"],
+    cover: "/images/home/flotilla.webp", website: `${PORTFOLIO}/flotilla`,
+    theme: { bg: "#EEECFA", fg: "#17142E", muted: "#55507A", accent: "#5646D6", onAccent: "#ffffff" },
+  },
+  {
+    slug: "mad-crm", n: "03", title: "MAD CRM", kind: "Product · B2B tool", year: "2026",
+    line: "One place for every lead, conversation and next step.",
+    problem: "A studio tracking leads across notes and chats kept losing follow-ups. I designed and built a role-based CRM: a web dashboard for owners and a mobile app for agents.",
+    tags: ["Research", "Web + mobile", "Designed & built"],
+    cover: "/images/home/mad-crm.webp", website: `${PORTFOLIO}/mad-crm`,
+    theme: { bg: "#0C0C0C", fg: "#F2F2F2", muted: "#A3A3A3", accent: "#FF8C67", onAccent: "#0C0C0C" },
+  },
+  {
+    slug: "the-royal-cloister", n: "04", title: "The Royal Cloister", kind: "Brand · Website", year: "2026",
+    line: "A hotel brand, from strategy to website.",
+    problem: "A new hotel in Sangamner needed to feel grand without feeling distant. I led the strategy, identity, art direction and website.",
+    tags: ["Strategy", "Identity", "Website"],
+    cover: "/images/home/trc.webp", website: `${PORTFOLIO}/the-royal-cloister`,
+    theme: { bg: "#F8F6ED", fg: "#121110", muted: "#6B655C", accent: "#FF4F17", onAccent: "#ffffff" },
+  },
+  {
+    slug: "project-drp", n: "05", title: "Project DRP.", kind: "Brand · Design system", year: "2024",
+    line: "A coffee brand built to scale as a franchise.",
+    problem: "A coffee studio wanted a brand any new outlet could roll out without a designer. I built a system with rules for packaging, menus, merch, store graphics and social.",
+    tags: ["Brand strategy", "Design system", "Packaging"],
+    cover: "/images/home/drp.webp", website: `${PORTFOLIO}/project-drp`,
+    theme: { bg: "#F2EEE9", fg: "#111111", muted: "#5A554E", accent: "#E56F34", onAccent: "#ffffff" },
+  },
+];
