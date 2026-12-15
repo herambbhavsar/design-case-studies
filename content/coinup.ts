@@ -44,7 +44,7 @@ export type Wallet = { key: string; name: string; category: string; icon: string
 export type Slide = Base &
   (
     | { kind: "cover"; headline: string; meta: { label: string; value: string }[] }
-    | { kind: "brief"; challenge: string; goals: { icon: string; t: string }[] }
+    | { kind: "brief"; challenge: string; goals: { icon: string; t: string; d?: string; in?: string }[] }
     | { kind: "arc"; weeks: { name: string; phase: string; verb: string; methods: { t: string; d?: number }[] }[] }
     | { kind: "wallets" }
     | { kind: "teardown" }
@@ -233,10 +233,10 @@ export const slides: Slide[] = [
     label: "Design brief", title: "First Lightning payment",
     challenge: "Help a first-time user complete a Lightning payment with confidence.",
     goals: [
-      { icon: "book", t: "Understandable" },
-      { icon: "steps", t: "Predictable" },
-      { icon: "shield", t: "Trustworthy" },
-      { icon: "lock", t: "Secure & in control" },
+      { icon: "book", t: "Understandable", d: "Plain words, and Lightning explained at the moment it matters.", in: "“What should I pick?” card" },
+      { icon: "steps", t: "Predictable", d: "One decision per screen, so the next step is never a surprise.", in: "Network → recipient → amount → review" },
+      { icon: "shield", t: "Trustworthy", d: "Show exactly what will happen before it happens.", in: "Review screen with fee and time" },
+      { icon: "lock", t: "Secure & in control", d: "Nothing sends by accident, and every error has a way back.", in: "Swipe to send · recovery sheets" },
     ],
     notes: [
       "Bitcoin payments are irreversible. The design goal isn't speed, it's confidence.",

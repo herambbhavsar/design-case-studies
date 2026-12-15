@@ -24,6 +24,8 @@ function useSeen<T extends Element>(amount = 0.4) {
 const GOAL_ICON = { book: BookOpen, steps: ListOrdered, shield: ShieldCheck, lock: Lock } as const;
 export function Brief({ s }: { s: Of<"brief"> }) {
   const [ref, seen] = useSeen<HTMLDivElement>();
+  const [pick, setPick] = useState(0);
+  const [hover, setHover] = useState<number | null>(null);
   return (
     <Frame s={s}>
       <div ref={ref} className="grid h-full items-center gap-10 @4xl:grid-cols-[1.2fr_1fr]">
@@ -40,15 +42,33 @@ export function Brief({ s }: { s: Of<"brief"> }) {
             ))}
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        {/* Four goals on a cross: two lines split the space, each quadrant opens on hover or tap */}
+        <div className="relative grid grid-cols-2" onMouseLeave={() => setHover(null)}>
+          <motion.span className="absolute left-1/2 top-0 h-full w-px origin-top bg-ink/25" initial={{ scaleY: 0 }} animate={seen ? { scaleY: 1 } : {}} transition={{ delay: 0.7, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }} />
+          <motion.span className="absolute left-0 top-1/2 h-px w-full origin-left bg-ink/25" initial={{ scaleX: 0 }} animate={seen ? { scaleX: 1 } : {}} transition={{ delay: 0.85, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }} />
+          <motion.span className="absolute left-1/2 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber" initial={{ scale: 0 }} animate={seen ? { scale: 1 } : {}} transition={{ delay: 1.4, type: "spring" }} />
           {s.goals.map((g, i) => {
             const Ic = GOAL_ICON[g.icon as keyof typeof GOAL_ICON] ?? Check;
+            const on = (hover ?? pick) === i;
             return (
-              <motion.div key={g.t} initial={{ opacity: 0, y: 24 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.9 + i * 0.12 }}
-                whileHover={{ y: -6 }} className="flex aspect-[4/3] flex-col justify-between rounded-3xl bg-card p-6">
-                <Ic size={34} className="text-amber" />
-                <div className="text-[22px] font-semibold leading-tight">{g.t}</div>
-              </motion.div>
+              <motion.button key={g.t} type="button" onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onClick={() => setPick(i)}
+                initial={{ opacity: 0 }} animate={seen ? { opacity: 1 } : {}} transition={{ delay: 1 + i * 0.12 }}
+                className={`group relative flex flex-col gap-6 p-6 text-left @5xl:p-8 ${i % 2 ? "items-end text-right" : ""}`}>
+                <motion.span className="absolute inset-2 rounded-2xl bg-amber/10" initial={false} animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 0.92 }} transition={{ duration: 0.3 }} />
+                <motion.span className="relative" animate={{ scale: on ? 1.15 : 1, rotate: on ? -6 : 0 }} transition={{ type: "spring", stiffness: 300, damping: 18 }}>
+                  <Ic size={32} className={on ? "text-amber" : "text-dim"} />
+                </motion.span>
+                <div className="relative mt-auto">
+                <div className={`text-[22px] font-semibold leading-tight transition-colors ${on ? "text-ink" : "text-mute"}`}>{g.t}</div>
+                {/* Text always takes its space, so the grid never jumps; it only fades in */}
+                {g.d && (
+                  <motion.div initial={false} animate={{ opacity: on ? 1 : 0, y: on ? 0 : 6 }} transition={{ duration: 0.25 }} aria-hidden={!on}>
+                    <p className="pt-2 text-[14.5px] leading-snug text-mute">{g.d}</p>
+                    {g.in && <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">→ {g.in}</div>}
+                  </motion.div>
+                )}
+                </div>
+              </motion.button>
             );
           })}
         </div>
@@ -236,7 +256,7 @@ export function Scores({ s }: { s: Of<"scores"> }) {
         {s.criteria.map((c, ci) => (
           <div key={c} className="grid items-center gap-6 @3xl:grid-cols-[260px_1fr]">
             <div className="text-[24px] font-medium">{c}</div>
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1.5">
               {wallets.map((w, k) => (
                 <div key={w.key} className={`flex items-center gap-3 transition ${focus !== null && focus !== k ? "opacity-20" : ""}`}>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-paper">
