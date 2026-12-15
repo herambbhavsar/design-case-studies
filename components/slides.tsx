@@ -9,6 +9,7 @@ import { Frame, ModeCtx, usePresent } from "./frame";
 import { Prototype } from "./Prototype";
 import { Lightning } from "./Lightning";
 import { Decisions } from "./decisions";
+import { Decks } from "./Decks";
 import { Brief, Arc, Wallets, Teardown, Scores, Tradeoff, Community, Personas, Hypotheses, Flow, Screens, Components } from "./sections";
 
 export { ModeCtx };
@@ -37,6 +38,7 @@ export function SlideView({ s }: { s: Slide }) {
     case "decisions": return <Decisions s={s} />;
     case "screens": return <Screens s={s} />;
     case "components": return <Components s={s} />;
+    case "decks": return <Decks s={s} />;
     case "edges": return <Edges s={s} />;
     case "prototype": return <ProtoSlide s={s} />;
     case "tech": return <Frame s={s}><div className="flex h-full flex-col gap-5"><p className="shrink-0 text-[18px] text-mute">{s.text}</p><div className="min-h-0 flex-1"><Lightning /></div></div></Frame>;

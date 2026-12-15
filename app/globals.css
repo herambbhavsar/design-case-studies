@@ -98,3 +98,10 @@ body::after {
   mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, transparent 100%);
 }
 .tone-dark.grid-bg::before { --g: color-mix(in srgb, var(--color-line) 60%, transparent); }
+
+/* Drifting slide wall */
+@keyframes deck-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes deck-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+.deck-up, .deck-down { animation: deck-up 80s linear infinite; will-change: transform; }
+.deck-down { animation-name: deck-down; }
+@media (prefers-reduced-motion: reduce) { .deck-up, .deck-down { animation: none; } }

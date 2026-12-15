@@ -18,7 +18,7 @@ const CHAPTER: Record<string, { n: string; title: string; sub: string }> = {
 /** Sections on dark grey: the ones built around dark UI screens, spaced out for rhythm. */
 /** Sections that explain through diagrams get the drafting grid. */
 const GRID = new Set(["arc", "tradeoff", "scores", "journey", "matrix", "flow", "evolution", "edges", "tech"]);
-const DARK = new Set(["teardown", "scores", "stats", "decisions", "prototype", "end"]);
+const DARK = new Set(["decks", "teardown", "scores", "stats", "decisions", "prototype", "end"]);
 
 function Band({ c }: { c: string }) {
   const m = CHAPTER[c];
@@ -54,7 +54,7 @@ export function ReadView() {
   const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
   return (
     <ModeCtx.Provider value="read">
-      <header className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3 md:px-8">
           <a href="#cover" onClick={go("cover")} className="shrink-0 text-[15px] font-semibold">Heramb Bhavsar<span className="text-amber">.</span></a>
           <nav className="no-scrollbar flex flex-1 justify-end gap-1 overflow-x-auto">

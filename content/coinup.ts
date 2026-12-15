@@ -62,6 +62,7 @@ export type Slide = Base &
     | { kind: "screens"; items: { name: string; image: string; principle: string; instead: string; chose: string; trace: Trace[] }[] }
     | { kind: "decisions" }
     | { kind: "components" }
+    | { kind: "decks"; grid: string[]; pages: { image: string; week: string }[] }
     | { kind: "edges"; items: { name: string; message: string; action: string; back: string }[] }
     | { kind: "prototype"; text: string }
     | { kind: "tech"; text: string }
@@ -248,7 +249,35 @@ export const slides: Slide[] = [
       "Click each week. Week 1 diverges wide (three wallet types), week 2 narrows to real users, week 3 converges on one flow.",
       "Point out: every week's output became the next week's input.",
     ],
+  },  {
+    id: "decks", chapter: "Intro", kind: "decks", secs: 40,
+    label: "The work, as presented", title: "Three weeks, three decks",
+    grid: [img("decks/grid/w1-00.jpg"), img("decks/grid/w1-01.jpg"), img("decks/grid/w1-02.jpg"), img("decks/grid/w1-03.jpg"), img("decks/grid/w1-04.jpg"), img("decks/grid/w1-05.jpg"), img("decks/grid/w1-06.jpg"), img("decks/grid/w1-07.jpg"), img("decks/grid/w1-08.jpg"), img("decks/grid/w1-09.jpg"), img("decks/grid/w1-10.jpg"), img("decks/grid/w1-11.jpg"), img("decks/grid/w1-13.jpg"), img("decks/grid/w1-14.jpg"), img("decks/grid/w1-15.jpg"), img("decks/grid/w1-16.jpg"), img("decks/grid/w1-17.jpg"), img("decks/grid/w1-18.jpg"), img("decks/grid/w1-19.jpg"), img("decks/grid/w1-20.jpg"), img("decks/grid/w1-21.jpg"), img("decks/grid/w1-22.jpg"), img("decks/grid/w1-23.jpg"), img("decks/grid/w1-25.jpg"), img("decks/grid/w1-26.jpg"), img("decks/grid/w1-27.jpg"), img("decks/grid/w1-28.jpg"), img("decks/grid/w1-29.jpg"), img("decks/grid/w1-30.jpg"), img("decks/grid/w1-31.jpg"), img("decks/grid/w1-32.jpg"), img("decks/grid/w1-33.jpg"), img("decks/grid/w2-00.jpg"), img("decks/grid/w2-01.jpg"), img("decks/grid/w2-02.jpg"), img("decks/grid/w2-03.jpg"), img("decks/grid/w2-04.jpg"), img("decks/grid/w2-05.jpg"), img("decks/grid/w2-06.jpg"), img("decks/grid/w2-07.jpg"), img("decks/grid/w2-08.jpg"), img("decks/grid/w2-09.jpg"), img("decks/grid/w2-10.jpg"), img("decks/grid/w2-11.jpg"), img("decks/grid/w2-12.jpg"), img("decks/grid/w2-13.jpg"), img("decks/grid/w2-14.jpg"), img("decks/grid/w2-15.jpg"), img("decks/grid/w2-16.jpg"), img("decks/grid/w2-17.jpg"), img("decks/grid/w2-18.jpg"), img("decks/grid/w2-19.jpg"), img("decks/grid/w2-20.jpg"), img("decks/grid/w2-21.jpg"), img("decks/grid/w3-00.jpg"), img("decks/grid/w3-01.jpg"), img("decks/grid/w3-02.jpg"), img("decks/grid/w3-03.jpg"), img("decks/grid/w3-04.jpg"), img("decks/grid/w3-05.jpg"), img("decks/grid/w3-06.jpg"), img("decks/grid/w3-07.jpg"), img("decks/grid/w3-08.jpg"), img("decks/grid/w3-09.jpg"), img("decks/grid/w3-10.jpg"), img("decks/grid/w3-11.jpg"), img("decks/grid/w3-12.jpg"), img("decks/grid/w3-13.jpg"), img("decks/grid/w3-14.jpg"), img("decks/grid/w3-15.jpg"), img("decks/grid/w3-16.jpg"), img("decks/grid/w3-17.jpg"), img("decks/grid/w3-19.jpg"), img("decks/grid/w3-20.jpg")],
+    pages: [
+      { image: img("decks/stack/w1-0.jpg"), week: "Week 1 · Benchmark" },
+      { image: img("decks/stack/w1-1.jpg"), week: "Week 1 · Benchmark" },
+      { image: img("decks/stack/w1-2.jpg"), week: "Week 1 · Benchmark" },
+      { image: img("decks/stack/w1-3.jpg"), week: "Week 1 · Benchmark" },
+      { image: img("decks/stack/w1-4.jpg"), week: "Week 1 · Benchmark" },
+      { image: img("decks/stack/w1-5.jpg"), week: "Week 1 · Benchmark" },
+      { image: img("decks/stack/w2-0.jpg"), week: "Week 2 · Understand" },
+      { image: img("decks/stack/w2-1.jpg"), week: "Week 2 · Understand" },
+      { image: img("decks/stack/w2-2.jpg"), week: "Week 2 · Understand" },
+      { image: img("decks/stack/w2-3.jpg"), week: "Week 2 · Understand" },
+      { image: img("decks/stack/w2-4.jpg"), week: "Week 2 · Understand" },
+      { image: img("decks/stack/w2-5.jpg"), week: "Week 2 · Understand" },
+      { image: img("decks/stack/w3-0.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-1.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-2.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-3.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-4.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-5.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-6.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-7.jpg"), week: "Week 3 · Design" },
+    ],
+    notes: ["Every slide from the three weekly presentations.", "Scroll: the key pages land one on another, week by week."],
   },
+
 
   // ── Week 1 · Discover: competitive benchmark ────────────
   {
