@@ -160,8 +160,8 @@ export function Wallets({ s }: { s: Of<"wallets"> }) {
             <AnimatePresence>
               {hover === i && (
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}
-                  className="absolute inset-x-4 bottom-4 rounded-2xl bg-black/85 p-4 text-[15px] text-white backdrop-blur">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-amber">Why this one · </span>{w.why}
+                  className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[62%] flex-col justify-end rounded-b-3xl bg-gradient-to-t from-card from-45% via-card/90 to-transparent px-7 pb-7 text-[17px] leading-snug text-ink">
+                  <span className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Why this one</span>{w.why}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -248,6 +248,7 @@ export function Teardown({ s }: { s: Of<"teardown"> }) {
 export function Scores({ s }: { s: Of<"scores"> }) {
   const [ref, seen] = useSeen<HTMLDivElement>();
   const [focus, setFocus] = useState<number | null>(null);
+  const [tip, setTip] = useState<string | null>(null); // "criterion-wallet" whose basis card is open
   return (
     <Frame s={s} right={
       <div className="flex gap-2">
@@ -263,9 +264,27 @@ export function Scores({ s }: { s: Of<"scores"> }) {
         {s.criteria.map((c, ci) => (
           <div key={c} className="grid items-center gap-6 @3xl:grid-cols-[260px_1fr]">
             <div className="text-[24px] font-medium">{c}</div>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col">
               {wallets.map((w, k) => (
-                <div key={w.key} className={`flex items-center gap-3 transition ${focus !== null && focus !== k ? "opacity-20" : ""}`}>
+                <div key={w.key} onMouseEnter={() => setTip(`${ci}-${k}`)} onMouseLeave={() => setTip(null)} onClick={() => setTip(tip === `${ci}-${k}` ? null : `${ci}-${k}`)}
+                  className={`relative flex cursor-help items-center gap-3 py-[3px] transition ${focus !== null && focus !== k ? "opacity-20" : ""}`}>
+                  <AnimatePresence>
+                    {tip === `${ci}-${k}` && w.rationale?.[ci] && (
+                      <motion.div key="tip" initial={{ opacity: 0, y: 6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4 }} transition={{ duration: 0.18 }}
+                        className={`pointer-events-none absolute right-12 z-30 w-[360px] rounded-2xl ${ci >= 2 ? "bottom-full mb-2" : "top-full mt-2"}`} style={{ background: "#1d1d1f", boxShadow: "0 24px 60px -12px rgba(0,0,0,0.8)" }}><div className="rounded-2xl p-5 text-left ring-1 ring-white/10">
+                        <div className="flex items-center gap-3">
+                          <img src={w.icon} alt="" className="size-7 rounded-full" />
+                          <div className="min-w-0 flex-1"><div className="text-[14px] font-semibold text-ink">{w.name}</div><div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-dim">{c}</div></div>
+                          <div className="font-mono text-[20px] text-ink">{w.scores[ci]}<span className="text-dim">/5</span></div>
+                        </div>
+                        <div className="mt-4 flex gap-1.5">{[0, 1, 2, 3, 4].map((d) => <span key={d} className={`h-1.5 flex-1 rounded-full ${d < w.scores[ci] ? "bg-good" : "bg-bad"}`} />)}</div>
+                        <div className="mt-4 flex gap-2.5 text-[13.5px] leading-snug text-ink"><span className="mt-[3px] grid size-4 shrink-0 place-items-center rounded-full bg-good text-black"><Check size={11} strokeWidth={3} /></span>{w.rationale[ci].basis}</div>
+                        <div className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.16em] text-dim">Why not 5/5</div>
+                        <ul className="mt-2 space-y-1.5">{w.rationale[ci].miss.map((m) => <li key={m} className="flex gap-2.5 text-[13.5px] leading-snug text-mute"><span className="mt-[3px] grid size-4 shrink-0 place-items-center rounded-full bg-bad text-black"><X size={11} strokeWidth={3} /></span>{m}</li>)}</ul>
+                        <div className="mt-4 border-t border-white/10 pt-2.5 text-[11.5px] text-dim">From my Week 1 UX evaluation</div>
+                      </div></motion.div>
+                    )}
+                  </AnimatePresence>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-paper">
                     <motion.div className="h-full rounded-full" style={{ background: w.color }} initial={{ width: 0 }}
                       animate={{ width: seen ? `${(w.scores[ci] / 5) * 100}%` : 0 }} transition={{ duration: 0.9, delay: ci * 0.15 + k * 0.08 }} />

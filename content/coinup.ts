@@ -39,7 +39,7 @@ type Base = {
 
 export type Pin = { t: string; good?: boolean };
 export type Step = { name: string; image: string; pins: Pin[] };
-export type Wallet = { key: string; name: string; category: string; icon: string; hero: string; color: string; scores: number[]; overall: string; why: string; steps: Step[] };
+export type Wallet = { key: string; name: string; category: string; icon: string; hero: string; color: string; scores: number[]; overall: string; why: string; steps: Step[]; rationale?: { basis: string; miss: string[] }[] };
 
 export type Slide = Base &
   (
@@ -86,6 +86,12 @@ export const wallets: Wallet[] = [
   {
     key: "wos", name: "Wallet of Satoshi", category: "Custodial", icon: W1("wos-icon"), hero: W1("wos-splash"), color: "#f5b400",
     scores: [4, 3, 3, 3], overall: "3/5",
+    rationale: [
+      { basis: "Simple, intuitive flow with minimal steps to send and receive", miss: ["No guided walkthrough", "Limited feature explanation", "Some actions lack context"] },
+      { basis: "Clean visual layout and clear primary actions", miss: ["Weak explanation of system behaviour", "Limited feedback about security and data handling", "Minimal conceptual guidance"] },
+      { basis: "Works without setup, so little is asked of the user", miss: ["No beginner education", "Technical concepts not explained", "Weak mental model formation"] },
+      { basis: "Minimal interface and simple navigation", miss: ["No progressive learning support", "Limited contextual help", "Low support for novice users"] },
+    ],
     why: "Stream's onboarding failed, so WoS represented custodial",
     steps: [
       { name: "Splash", image: W1("wos-splash"), pins: [{ t: "Sets expectation of ease", good: true }, { t: "Passive screen, no value" }] },
@@ -99,6 +105,12 @@ export const wallets: Wallet[] = [
   {
     key: "aqua", name: "Aqua", category: "On-chain self-custody", icon: W1("aqua-icon"), hero: W1("aqua-dashboard"), color: "#00c2f3",
     scores: [3, 3, 3, 3], overall: "3.5/5",
+    rationale: [
+      { basis: "Structured, guided onboarding with step-by-step wallet creation and feedback", miss: ["Multi-step setup process", "Security configuration increases friction", "Longer time-to-value than custodial wallets"] },
+      { basis: "Clear action hierarchy, system feedback and wallet status", miss: ["Limited explanation of security concepts", "Some technical terminology not simplified", "Weak contextual education"] },
+      { basis: "Guided steps partly support new users", miss: ["Security responsibility assumed", "Limited beginner education", "Requires understanding of key ownership"] },
+      { basis: "Visually clean and structured interface", miss: ["High cognitive load for non-technical users", "Limited contextual help", "No progressive learning system"] },
+    ],
     why: "More balanced than Blue Wallet and Blockchain.com",
     steps: [
       { name: "Loading", image: W1("aqua-loading"), pins: [{ t: "Strong brand", good: true }, { t: "Passive waiting state" }] },
@@ -113,6 +125,12 @@ export const wallets: Wallet[] = [
   {
     key: "zeus", name: "Zeus", category: "Lightning", icon: W1("zeus-icon"), hero: W1("zeus-entry"), color: "#ff9d00",
     scores: [2, 2, 1, 2], overall: "2/5",
+    rationale: [
+      { basis: "Powerful functionality once set up", miss: ["Multi-step technical setup process", "High interaction friction and slow onboarding", "No guided walkthrough for beginners"] },
+      { basis: "Strong system transparency", miss: ["Excessive technical terminology", "Weak explanation of system processes", "Poor next-step guidance"] },
+      { basis: "Detailed information for experienced users", miss: ["Requires understanding of node architecture", "No beginner education or onboarding support", "High cognitive load for new users"] },
+      { basis: "Detailed control over the wallet", miss: ["Not beginner-friendly", "Complex interface structure", "Limited contextual help or guidance"] },
+    ],
     why: "Bold visual identity: does the UX hold up?",
     steps: [
       { name: "Entry", image: W1("zeus-entry"), pins: [{ t: "Memorable identity", good: true }, { t: "No beginner path" }] },
