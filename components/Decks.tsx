@@ -41,7 +41,7 @@ function Grid({ images }: { images: string[] }) {
   const step = Math.max(1, Math.round(n * 0.382));
   const cols = Array.from({ length: COLS }, (_, c) => Array.from({ length: n }, (_, k) => images[(k + c * step) % n]));
   return (
-    <div className="relative mt-10 h-[78vh] min-h-[520px] overflow-hidden md:mt-14">
+    <div className="relative mt-10 h-[60vh] min-h-[420px] overflow-hidden md:mt-14">
       <div className="absolute inset-0" style={{ perspective: "4000px" }}>
         <div className="absolute left-1/2 top-1/2 flex gap-3"
           style={{ width: "max(300vw, 2400px)", transform: "translate(-50%, -50%) rotateX(48deg) rotateZ(-32deg)", transformStyle: "preserve-3d" }}>
