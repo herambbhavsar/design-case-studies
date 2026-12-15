@@ -199,11 +199,11 @@ export function Teardown({ s }: { s: Of<"teardown"> }) {
         <div className="relative mx-auto h-[560px] w-[270px] @4xl:h-full @4xl:w-full">
           {/* Phone frame: black bezel, the screenshot changes inside it */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="h-full max-h-[700px] rounded-[38px] bg-black p-[9px] shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] ring-1 ring-white/20" style={{ aspectRatio: "342 / 742" }}>
-              <div className="relative h-full w-full overflow-hidden rounded-[29px] bg-[#0b0b0b]">
+            <div className="h-full max-h-[700px] rounded-[30px] bg-black p-[11px] shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] ring-1 ring-white/20" style={{ aspectRatio: "346 / 746" }}>
+              <div className="relative h-full w-full overflow-hidden rounded-[14px] bg-black">
                 <AnimatePresence initial={false}>
                   <motion.img key={st.image} src={st.image} alt={st.name} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }}
-                    transition={{ duration: 0.3 }} className="absolute inset-0 h-full w-full object-cover object-top" />
+                    transition={{ duration: 0.3 }} className="absolute inset-0 h-full w-full object-contain" />
                 </AnimatePresence>
               </div>
             </div>
