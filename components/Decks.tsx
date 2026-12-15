@@ -77,19 +77,34 @@ function Stack({ pages, pdf, week }: { pages: string[]; pdf?: string; week: stri
   const [playing, setPlaying] = useState(true);
   const [clearing, setClearing] = useState(false);
   const n = pages.length;
+  // Preload and decode every page as the section approaches, so no page ever
+  // falls as an empty frame. A page only drops once its image is ready.
+  const near = useInView(ref, { margin: "800px 0px" });
+  const [ready, setReady] = useState<boolean[]>(() => pages.map(() => false));
+  useEffect(() => {
+    if (!near) return;
+    let alive = true;
+    pages.forEach((src, i) => {
+      const im = new Image(); im.src = src;
+      (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { if (alive) setReady((r) => { const c = r.slice(); c[i] = true; return c; }); });
+    });
+    return () => { alive = false; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [near, pages.join("|")]);
   useEffect(() => {
     if (!inView || !playing) return;
+    if (count < n && !ready[count]) return; // wait for the next page's image
     const t = setTimeout(() => {
       if (count < n) setCount((c) => c + 1);
       else { setClearing(true); setTimeout(() => { setCount(1); setClearing(false); }, 700); }
     }, count < n ? 1100 : 2200);
     return () => clearTimeout(t);
-  }, [inView, playing, count, n]);
+  }, [inView, playing, count, n, ready]);
   return (
     <div ref={ref} className="mx-auto max-w-6xl px-5 pb-20 pt-6 md:px-8 md:pb-24">
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
         <div className="relative mx-auto aspect-[16/10] w-full max-w-[640px]">
-          {pages.map((src, i) => i < count && i >= count - 7 && (
+          {pages.map((src, i) => i < count && i >= count - 7 && ready[i] && (
             <motion.img key={i} src={src} alt={`${week}, page ${i + 1}`} draggable={false}
               className="absolute inset-0 h-full w-full rounded-[6px] object-cover shadow-[0_30px_60px_-24px_rgba(0,0,0,0.85),0_6px_18px_-6px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
               initial={i === 0 && count === 1 ? false : { y: "-140%", x: `${DRIFT[i % 20] * 4}%`, rotate: REST[i % 20] * 5, opacity: 1 }}
