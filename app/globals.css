@@ -158,3 +158,30 @@ body::after {
 
 /* Scorecard: a fainter grid so the bars lead */
 #scores.grid-bg::before { --g: color-mix(in srgb, var(--color-line) 28%, transparent); }
+
+/* Flotilla: same components, violet tokens */
+.flo {
+  --color-ink: #17142e;
+  --color-mute: #55507a;
+  --color-dim: #8e89a8;
+  --color-bg: #f3f1fb;
+  --color-card: #ffffff;
+  --color-line: #dcd7ef;
+  --color-paper: #ecE9f8;
+  --color-accent: #5646d6;
+  --color-amber: #6b5af0;
+  --color-sun: #a99cff;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+.flo .tone-dark {
+  --color-ink: #f1effb;
+  --color-mute: #b6b0d6;
+  --color-dim: #7f79a3;
+  --color-bg: #12102a;
+  --color-card: #1e1b3c;
+  --color-line: #2f2b55;
+  --color-paper: #29254d;
+  --color-accent: #a99cff;
+}
+.flo ::selection { background: #6b5af0; color: #fff; }

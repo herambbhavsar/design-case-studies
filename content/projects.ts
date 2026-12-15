@@ -34,7 +34,7 @@ export const projects: HomeProject[] = [
     line: "Redesigning a community app's first five minutes.",
     problem: "Flotilla works, but new users get lost in keys, technical words and empty screens before they ever join a community. I redesigned sign-up and joining a first space.",
     tags: ["UX audit", "User flows", "Edge cases"],
-    cover: img("home/flotilla.webp"), website: `${PORTFOLIO}/flotilla`,
+    cover: img("home/flotilla.webp"), present: "/flotilla", website: `${PORTFOLIO}/flotilla`,
     theme: { bg: "#EEECFA", fg: "#17142E", muted: "#55507A", accent: "#5646D6", onAccent: "#ffffff" },
   },
   {
