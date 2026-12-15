@@ -15,6 +15,11 @@ const CHAPTER: Record<string, { n: string; title: string; sub: string }> = {
   Reflect: { n: "06", title: "Reflect", sub: "What I learned and what comes next" },
 };
 
+/** Sections on dark grey: the ones built around dark UI screens, spaced out for rhythm. */
+/** Sections that explain through diagrams get the drafting grid. */
+const GRID = new Set(["arc", "tradeoff", "scores", "journey", "matrix", "flow", "evolution", "edges", "tech"]);
+const DARK = new Set(["teardown", "scores", "stats", "decisions", "prototype", "end"]);
+
 function Band({ c }: { c: string }) {
   const m = CHAPTER[c];
   if (!m) return null;
@@ -71,7 +76,7 @@ export function ReadView() {
           return (
             <div key={s.id}>
               {first && <div id={`ch-${s.chapter}`} className="scroll-mt-14"><Band c={s.chapter} /></div>}
-              <section id={s.id} data-ch={s.chapter} className="scroll-mt-16">
+              <section id={s.id} data-ch={s.chapter} className={`scroll-mt-16 ${DARK.has(s.id) ? "tone-dark py-6 md:py-10" : ""} ${GRID.has(s.id) ? "grid-bg" : ""}`}>
                 <SlideView s={s} />
               </section>
             </div>

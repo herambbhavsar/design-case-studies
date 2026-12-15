@@ -245,7 +245,7 @@ export function Scores({ s }: { s: Of<"scores"> }) {
             <div className="flex flex-col gap-2">
               {wallets.map((w, k) => (
                 <div key={w.key} className={`flex items-center gap-3 transition ${focus !== null && focus !== k ? "opacity-20" : ""}`}>
-                  <div className="h-5 flex-1 overflow-hidden rounded-full bg-[#ece8df]">
+                  <div className="h-5 flex-1 overflow-hidden rounded-full bg-paper">
                     <motion.div className="h-full rounded-full" style={{ background: w.color }} initial={{ width: 0 }}
                       animate={{ width: seen ? `${(w.scores[ci] / 5) * 100}%` : 0 }} transition={{ duration: 0.9, delay: ci * 0.15 + k * 0.08 }} />
                   </div>
