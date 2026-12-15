@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, useScroll, useSpring } from "motion/react";
 import { slides, chapters } from "@/content/coinup";
 import { ModeCtx, SlideView } from "./slides";
@@ -56,7 +57,7 @@ export function ReadView() {
     <ModeCtx.Provider value="read">
       <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3 md:px-8">
-          <a href="/" className="shrink-0 text-[15px] font-semibold"><span className="text-dim">←</span> Heramb Bhavsar<span className="text-amber">.</span></a>
+          <Link href="/" className="shrink-0 text-[15px] font-semibold"><span className="text-dim">←</span> Heramb Bhavsar<span className="text-amber">.</span></Link>
           <nav className="no-scrollbar flex flex-1 justify-end gap-1 overflow-x-auto">
             {chapters.filter((c) => c !== "Intro").map((c) => {
               const id = slides.find((s) => s.chapter === c)!.id;

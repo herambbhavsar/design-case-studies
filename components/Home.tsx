@@ -5,6 +5,7 @@ import { useState } from "react";
 import { motion, useMotionValue, useScroll, useSpring } from "motion/react";
 import { ArrowRight, ArrowUpRight, Globe, Presentation } from "lucide-react";
 import { projects, type HomeProject } from "@/content/projects";
+import { img } from "@/content/coinup";
 
 const EMAIL = "herambbhavsar7@gmail.com";
 
@@ -102,7 +103,7 @@ export function Home() {
       <main>
         <section className="grid-bg mx-auto max-w-7xl px-5 pb-16 pt-32 md:px-10 md:pb-24 md:pt-40">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="flex items-center gap-4">
-            <img src="/images/headshot.webp" alt="Heramb Bhavsar" className="size-14 rounded-full object-cover" />
+            <img src={img("headshot.webp")} alt="Heramb Bhavsar" className="size-14 rounded-full object-cover" />
             <div className="text-[15px] leading-tight">
               <div className="font-semibold">Heramb Bhavsar</div>
               <div className="text-mute">UX & visual designer · MAD Design Solutions</div>

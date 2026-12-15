@@ -16,6 +16,8 @@ export type HomeProject = {
   theme: { bg: string; fg: string; muted: string; accent: string; onAccent: string };
 };
 
+import { img } from "./coinup";
+
 const PORTFOLIO = "https://custom-portfolio-multidisciplinary.vercel.app/work";
 
 export const projects: HomeProject[] = [
@@ -24,7 +26,7 @@ export const projects: HomeProject[] = [
     line: "A first Lightning payment that feels safe.",
     problem: "New users freeze at their first payment: unfamiliar words, payments that can't be undone and network choices they don't understand. I designed the flow that takes them from zero to a confirmed payment.",
     tags: ["UX research", "Interaction design", "Live prototype"],
-    cover: "/images/coin-up/cover.webp", present: "/coin-up", website: `${PORTFOLIO}/coin-up`,
+    cover: img("coin-up/cover.webp"), present: "/coin-up", website: `${PORTFOLIO}/coin-up`,
     theme: { bg: "#141414", fg: "#f2efe8", muted: "#a8a39a", accent: "#f7a00b", onAccent: "#141414" },
   },
   {
@@ -32,7 +34,7 @@ export const projects: HomeProject[] = [
     line: "Redesigning a community app's first five minutes.",
     problem: "Flotilla works, but new users get lost in keys, technical words and empty screens before they ever join a community. I redesigned sign-up and joining a first space.",
     tags: ["UX audit", "User flows", "Edge cases"],
-    cover: "/images/home/flotilla.webp", website: `${PORTFOLIO}/flotilla`,
+    cover: img("home/flotilla.webp"), website: `${PORTFOLIO}/flotilla`,
     theme: { bg: "#EEECFA", fg: "#17142E", muted: "#55507A", accent: "#5646D6", onAccent: "#ffffff" },
   },
   {
@@ -40,7 +42,7 @@ export const projects: HomeProject[] = [
     line: "One place for every lead, conversation and next step.",
     problem: "A studio tracking leads across notes and chats kept losing follow-ups. I designed and built a role-based CRM: a web dashboard for owners and a mobile app for agents.",
     tags: ["Research", "Web + mobile", "Designed & built"],
-    cover: "/images/home/mad-crm.webp", website: `${PORTFOLIO}/mad-crm`,
+    cover: img("home/mad-crm.webp"), website: `${PORTFOLIO}/mad-crm`,
     theme: { bg: "#0C0C0C", fg: "#F2F2F2", muted: "#A3A3A3", accent: "#FF8C67", onAccent: "#0C0C0C" },
   },
   {
@@ -48,7 +50,7 @@ export const projects: HomeProject[] = [
     line: "A hotel brand, from strategy to website.",
     problem: "A new hotel in Sangamner needed to feel grand without feeling distant. I led the strategy, identity, art direction and website.",
     tags: ["Strategy", "Identity", "Website"],
-    cover: "/images/home/trc.webp", website: `${PORTFOLIO}/the-royal-cloister`,
+    cover: img("home/trc.webp"), website: `${PORTFOLIO}/the-royal-cloister`,
     theme: { bg: "#F8F6ED", fg: "#121110", muted: "#6B655C", accent: "#FF4F17", onAccent: "#ffffff" },
   },
   {
@@ -56,7 +58,7 @@ export const projects: HomeProject[] = [
     line: "A coffee brand built to scale as a franchise.",
     problem: "A coffee studio wanted a brand any new outlet could roll out without a designer. I built a system with rules for packaging, menus, merch, store graphics and social.",
     tags: ["Brand strategy", "Design system", "Packaging"],
-    cover: "/images/home/drp.webp", website: `${PORTFOLIO}/project-drp`,
+    cover: img("home/drp.webp"), website: `${PORTFOLIO}/project-drp`,
     theme: { bg: "#F2EEE9", fg: "#111111", muted: "#5A554E", accent: "#E56F34", onAccent: "#ffffff" },
   },
 ];

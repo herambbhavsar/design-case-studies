@@ -3,8 +3,9 @@ import { useEffect, useState } from "react";
 import Prep from "@/app/prep/page";
 import { Deck } from "@/components/Deck";
 import { ReadView } from "@/components/ReadView";
+import { Home } from "@/components/Home";
 
-type View = "/" | "/present" | "/case-study" | "/prep";
+type View = "/" | "/coin-up" | "/present" | "/case-study" | "/prep";
 function App() {
   const [v, setV] = useState<View>("/");
   useEffect(() => {
@@ -13,8 +14,8 @@ function App() {
     return () => window.removeEventListener("nav", on);
   }, []);
   if (v === "/present") return <Deck />;
-  if (v === "/case-study") return <ReadView />;
+  if (v === "/case-study" || v === "/coin-up") return <ReadView />;
   if (v === "/prep") return <Prep />;
-  return <ReadView />;
+  return <Home />;
 }
 createRoot(document.getElementById("root")!).render(<App />);
