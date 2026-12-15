@@ -42,9 +42,18 @@ export function SlideView({ s }: { s: Slide }) {
     case "decisions": return <Decisions s={s} />;
     case "fit": return <Fit s={s} />;
     case "film": return (
-      <div className="mx-auto max-w-6xl px-5 pb-16 md:px-8 md:pb-24">
-        <div className="overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)] ring-1 ring-line">
-          <ShowcaseVideo src={project.film.src} srcMobile={project.film.srcMobile} poster={project.film.poster} title="Coin Up" />
+      <div className="w-full bg-black text-[#f2efe8]">
+        <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
+          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <div className="font-mono text-[12px] uppercase tracking-[0.2em] text-amber">Watch first · 45 sec</div>
+              <h2 className="mt-3 text-[40px] font-semibold leading-[1.05] tracking-tight md:text-[56px]">The whole project, in 45 seconds</h2>
+            </div>
+            <p className="max-w-sm text-[16px] leading-relaxed text-white/60">The quick version before we go step by step. Click the film to pause or play, and turn the sound on.</p>
+          </div>
+          <div className="overflow-hidden rounded-2xl ring-1 ring-white/10 shadow-[0_40px_100px_-30px_rgba(247,147,26,0.25)]">
+            <ShowcaseVideo src={project.film.src} srcMobile={project.film.srcMobile} poster={project.film.poster} title="Coin Up" />
+          </div>
         </div>
       </div>
     );

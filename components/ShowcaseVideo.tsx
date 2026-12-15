@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Maximize2, Play } from "lucide-react";
+import { Maximize2, Pause, Play } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
 
@@ -22,6 +22,17 @@ export function ShowcaseVideo({ src, srcMobile, poster, title, intro }: Props) {
   const [started, setStarted] = useState(!intro);
   const [muted, setMuted] = useState(true);
   const [reduced, setReduced] = useState(false);
+  // Click the film to pause or play; a paused film stays paused when scrolled back into view.
+  const userPaused = useRef(false);
+  const [paused, setPaused] = useState(false);
+  const [flash, setFlash] = useState(0);
+  const togglePlay = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) { userPaused.current = false; v.play().catch(() => {}); setPaused(false); }
+    else { userPaused.current = true; v.pause(); setPaused(true); }
+    setFlash((n) => n + 1);
+  };
 
   useEffect(() => {
     const v = ref.current;
@@ -31,7 +42,7 @@ export function ShowcaseVideo({ src, srcMobile, poster, title, intro }: Props) {
     if (reduce) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) v.play().catch(() => {});
+        if (e.isIntersecting) { if (!userPaused.current) v.play().catch(() => {}); }
         else v.pause();
       },
       { threshold: 0 },
@@ -50,7 +61,7 @@ export function ShowcaseVideo({ src, srcMobile, poster, title, intro }: Props) {
       if (!fs) {
         try { screen.orientation?.unlock?.(); } catch {}
         v.muted = muted;
-        v.play().catch(() => {});
+        if (!userPaused.current) v.play().catch(() => {});
       }
     };
     const onIosEnd = () => onChange();
@@ -119,6 +130,8 @@ export function ShowcaseVideo({ src, srcMobile, poster, title, intro }: Props) {
         controls={reduced}
         preload="metadata"
         aria-label={`${title} showcase video`}
+        onClick={started && !reduced ? togglePlay : undefined}
+        style={{ cursor: started && !reduced ? "pointer" : undefined }}
       >
         {srcMobile && <source src={srcMobile} type="video/mp4" media="(max-width: 767px)" />}
         <source src={src} type="video/mp4" />
@@ -149,8 +162,36 @@ export function ShowcaseVideo({ src, srcMobile, poster, title, intro }: Props) {
           </motion.div>
         )}
       </AnimatePresence>
+      {/* Big pause/play badge: stays while paused, flashes briefly on resume */}
+      <AnimatePresence>
+        {started && (paused || flash > 0) && (
+          <motion.button
+            key={paused ? "paused" : `play-${flash}`}
+            type="button"
+            onClick={togglePlay}
+            aria-label={paused ? "Play" : "Pause"}
+            className="absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[rgb(0_0_0/0.55)] text-[#fff] backdrop-blur-md"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={paused ? { opacity: 1, scale: 1 } : { opacity: [0, 1, 0], scale: [0.8, 1, 1.15] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: paused ? 0.2 : 0.6 }}
+            style={{ pointerEvents: paused ? "auto" : "none" }}
+          >
+            {paused ? <Play size={28} fill="currentColor" className="translate-x-[2px]" /> : <Pause size={28} fill="currentColor" />}
+          </motion.button>
+        )}
+      </AnimatePresence>
       {!reduced && started && (
         <div className="absolute bottom-3 right-3 flex gap-2 sm:bottom-4 sm:right-4">
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-label={paused ? "Play" : "Pause"}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[rgb(0_0_0/0.6)] px-3 py-2 font-medium text-[14px] text-[#fff] backdrop-blur-md transition-colors hover:bg-[rgb(0_0_0/0.8)]"
+          >
+            {paused ? <Play size={13} fill="currentColor" aria-hidden /> : <Pause size={13} fill="currentColor" aria-hidden />}
+            {paused ? "Play" : "Pause"}
+          </button>
           <button
             type="button"
             onClick={toggleSound}
