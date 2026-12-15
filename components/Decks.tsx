@@ -103,7 +103,9 @@ function Stack({ pages, pdf, week }: { pages: string[]; pdf?: string; week: stri
   return (
     <div ref={ref} className="mx-auto max-w-6xl px-5 pb-20 pt-6 md:px-8 md:pb-24">
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
-        <div className="relative mx-auto aspect-[16/10] w-full max-w-[640px]">
+        <button type="button" aria-label="Next slide" title="Click for the next slide"
+          onClick={() => { if (clearing) return; if (count < n) { if (ready[count]) setCount((c) => c + 1); } else { setClearing(true); setTimeout(() => { setCount(1); setClearing(false); }, 700); } }}
+          className="relative mx-auto block aspect-[16/10] w-full max-w-[640px] cursor-pointer">
           {pages.map((src, i) => i < count && i >= count - 7 && ready[i] && (
             <motion.img key={i} src={src} alt={`${week}, page ${i + 1}`} draggable={false}
               className="absolute inset-0 h-full w-full rounded-[6px] object-cover shadow-[0_30px_60px_-24px_rgba(0,0,0,0.85),0_6px_18px_-6px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
@@ -112,11 +114,12 @@ function Stack({ pages, pdf, week }: { pages: string[]; pdf?: string; week: stri
               transition={clearing ? { duration: 0.6, ease: "easeIn" } : { type: "spring", stiffness: 140, damping: 17, mass: 0.9 }}
               style={{ zIndex: i + 1 }} />
           ))}
-        </div>
+        </button>
         <div className="flex flex-row items-center justify-between gap-6 md:w-56 md:flex-col md:items-start">
           <div>
             <div className="font-mono text-[12px] uppercase tracking-[0.2em] text-mute">{week}</div>
             <div className="mt-2 font-mono text-[28px] tabular-nums text-ink">{String(count).padStart(2, "0")}<span className="text-mute"> / {String(n).padStart(2, "0")}</span></div>
+            <div className="mt-1 font-mono text-[11px] text-dim">Click the slide for the next one</div>
             <div className="mt-3 h-[2px] w-40 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-amber" animate={{ width: `${(count / n) * 100}%` }} /></div>
           </div>
           <div className="flex flex-col gap-2">
