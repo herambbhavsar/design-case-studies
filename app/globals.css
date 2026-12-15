@@ -141,4 +141,4 @@ body::after {
 .showreel-video::backdrop { background: #000; }
 
 /* Diagram sections already carry the grid: no paper texture on top */
-.tone-dark.grid-bg { background-image: none; }
+.tone-dark.grid-bg, .tone-dark.no-paper { background-image: none; }
