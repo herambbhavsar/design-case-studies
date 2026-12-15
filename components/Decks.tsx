@@ -103,7 +103,7 @@ function Stack({ pages, pdf, week }: { pages: string[]; pdf?: string; week: stri
   return (
     <div ref={ref} className="mx-auto max-w-6xl px-5 pb-20 pt-6 md:px-8 md:pb-24">
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
-        <div className="relative mx-auto w-full max-w-[640px] md:pl-16">
+        <div className="relative mx-auto w-full max-w-[680px] md:pl-[104px]">
         <button type="button" aria-label="Previous slide" title="Previous slide" disabled={count <= 1 || clearing}
           onClick={() => { setPlaying(false); setCount((c) => Math.max(1, c - 1)); }}
           className="absolute left-2 top-1/2 z-[60] grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-[#111]/80 text-white backdrop-blur transition hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30 md:left-0">

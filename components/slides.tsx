@@ -139,37 +139,77 @@ function Problems({ s }: { s: Of<"problems"> }) {
   );
 }
 
+/** Line-drawn face, like the ones on the Week 3 journey slide: mood 0 = upset, 1 = happy. */
+function Face({ m, on }: { m: number; on: boolean }) {
+  const curve = (m - 0.45) * 9; // mouth: frown below the middle, smile above
+  return (
+    <g>
+      <circle r={13} fill={on ? "#ffc867" : "#f6ecdd"} stroke="#4b3527" strokeWidth={1.6} />
+      <circle cx={-4.5} cy={-3} r={1.4} fill="#4b3527" /><circle cx={4.5} cy={-3} r={1.4} fill="#4b3527" />
+      <path d={`M -5.5 ${5 - curve / 3} Q 0 ${5 + curve} 5.5 ${5 - curve / 3}`} fill="none" stroke="#4b3527" strokeWidth={1.6} strokeLinecap="round" />
+    </g>
+  );
+}
+
 function Journey({ s }: { s: Of<"journey"> }) {
-  const [i, setI] = useState(1);
-  const W = 1000, H = 260, pad = 80;
-  const pts = s.stages.map((st, n) => ({ x: pad + (n * (W - pad * 2)) / (s.stages.length - 1), y: 30 + (1 - st.mood) * (H - 60) }));
-  const d = pts.map((pt, n) => { if (n === 0) return `M ${pt.x} ${pt.y}`; const pr = pts[n - 1]; const cx = (pr.x + pt.x) / 2; return `C ${cx} ${pr.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`; }).join(" ");
-  const st = s.stages[i];
-  const face = (m: number) => (m < 0.3 ? "☹" : m < 0.6 ? "😐" : "☺");
+  const [hover, setHover] = useState<number | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [vis, setVis] = useState(false);
+  useEffect(() => {
+    const el = box.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVis(true); io.disconnect(); } }, { threshold: 0.3 });
+    io.observe(el); return () => io.disconnect();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const n = s.stages.length;
+  const W = 1000, H = 120, pad = W / n / 2;
+  const pts = s.stages.map((st, k) => ({ x: pad + (k * (W - pad * 2)) / (n - 1), y: 18 + (1 - st.mood) * (H - 36) }));
+  const d = pts.map((pt, k) => { if (!k) return `M ${pt.x} ${pt.y}`; const pr = pts[k - 1]; const cx = (pr.x + pt.x) / 2; return `C ${cx} ${pr.y}, ${cx} ${pt.y}, ${pt.x} ${pt.y}`; }).join(" ");
+  const ROWS: { k: "name" | "pain" | "fix" | "feel" | "act" | "touch"; t: string }[] = [
+    { k: "name", t: "Stage" }, { k: "pain", t: "Pain points" }, { k: "fix", t: "Solution" }, { k: "feel", t: "Feelings" }, { k: "act", t: "Interaction" }, { k: "touch", t: "Touchpoint" },
+  ];
+  const col = (k: number) => ({ opacity: vis ? 1 : 0, y: vis ? 0 : 12, transition: { delay: 0.15 + k * 0.12 } });
   return (
     <Frame s={s}>
-      <div className="flex h-full flex-col gap-4">
-        <div className="rounded-3xl bg-card px-2 pt-4">
-          <svg viewBox={`0 0 ${W} ${H + 44}`} className="w-full">
-            <text x={14} y={36} fontSize={13} fill="#8f8b83">confident</text>
-            <text x={14} y={H - 14} fontSize={13} fill="#8f8b83">anxious</text>
-            <motion.path d={d} fill="none" stroke="#f7a00b" strokeWidth={4} strokeLinecap="round" initial={{ pathLength: 0 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ pathLength: 1 }} transition={{ duration: 1.4 }} />
-            {pts.map((pt, n) => (
-              <g key={n} onClick={() => setI(n)} className="cursor-pointer">
-                <line x1={pt.x} x2={pt.x} y1={pt.y} y2={H + 10} stroke={n === i ? "#f7a00b" : "#e2ddd2"} strokeDasharray="4 5" />
-                <circle cx={pt.x} cy={pt.y} r={n === i ? 24 : 18} fill={n === i ? "#f7a00b" : "#ffffff"} stroke="#f7a00b" strokeWidth={2} />
-                <text x={pt.x} y={pt.y + 7} textAnchor="middle" fontSize={20} fill={n === i ? "#000" : "#f7a00b"}>{face(s.stages[n].mood)}</text>
-                <text x={pt.x} y={H + 36} textAnchor="middle" fontSize={16} fontWeight={n === i ? 600 : 400} fill={n === i ? "#141414" : "#8f8b83"}>{s.stages[n].name}</text>
-              </g>
+      <div ref={box} className="relative pt-[52px] md:pt-[88px]">
+        {/* the slide's big ghost word, peeking above the table */}
+        <div aria-hidden className="pointer-events-none absolute left-0 right-0 top-0 select-none overflow-hidden whitespace-nowrap text-[84px] font-medium leading-[0.9] tracking-tight text-ink/[0.08] md:text-[150px]">User Journey</div>
+        <div className="no-scrollbar relative overflow-x-auto">
+          <div className="min-w-[920px] overflow-hidden rounded-[22px] border border-[#6b5545]/60 bg-[#f1f1f6]">
+            {ROWS.map((r, ri) => (
+              <div key={r.k} className={`grid grid-cols-[44px_repeat(5,1fr)] ${ri ? "border-t border-[#6b5545]/45" : ""}`} style={{ gridTemplateColumns: `44px repeat(${n}, 1fr)` }}>
+                {/* the orange rail with rotated row labels */}
+                <div className="relative flex items-center justify-center bg-gradient-to-r from-[#f7a00b] to-[#ffc867]">
+                  <span className="whitespace-nowrap text-[12px] font-semibold text-[#2b1d10] [writing-mode:vertical-rl] rotate-180">{r.t}</span>
+                </div>
+                {r.k === "feel" ? (
+                  <div className="relative col-span-full col-start-2 h-[150px]" style={{ gridColumn: `2 / span ${n}` }}>
+                    <motion.svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-[120px] w-full"
+                      initial={{ clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: vis ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)" }} transition={{ duration: 1.4, delay: 0.5, ease: "easeInOut" }}>
+                      <path d={d} fill="none" stroke="#5a3d2b" strokeWidth={1.8} vectorEffect="non-scaling-stroke" />
+                    </motion.svg>
+                    {pts.map((pt, k) => (
+                      <motion.div key={k} className="absolute flex -translate-x-1/2 flex-col items-center" style={{ left: `${(pt.x / W) * 100}%`, top: pt.y - 14 }}
+                        initial={{ scale: 0 }} animate={{ scale: vis ? 1 : 0 }} transition={{ delay: 0.7 + k * 0.2, type: "spring", stiffness: 260, damping: 16 }}>
+                        <svg width={30} height={30} viewBox="-15 -15 30 30"><Face m={s.stages[k].mood} on={hover === k} /></svg>
+                        <span className="mt-1 whitespace-nowrap text-[11.5px] font-medium text-[#5a3d2b]">{s.stages[k].feel}</span>
+                      </motion.div>
+                    ))}
+                  </div>
+                ) : (
+                  s.stages.map((st, k) => (
+                    <motion.div key={k} onMouseEnter={() => setHover(k)} onMouseLeave={() => setHover(null)} animate={col(k)}
+                      className={`px-5 py-4 transition-colors ${hover === k ? "bg-[#ffc867]/25" : ""} ${r.k === "name" ? "text-[16px] font-semibold leading-snug" : "text-[14.5px] leading-snug text-[#2a2a2a]"}`}>
+                      {r.k === "touch" ? (
+                        <div className="flex flex-wrap gap-1.5">{(st.touch ?? "").split(" · ").map((t) => <span key={t} className="rounded-full bg-[#141414] px-2.5 py-1 text-[11.5px] text-white">{t}</span>)}</div>
+                      ) : (st[r.k] as string)}
+                    </motion.div>
+                  ))
+                )}
+              </div>
             ))}
-          </svg>
+          </div>
         </div>
-        <AnimatePresence mode="wait">
-          <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="grid flex-1 gap-3 @3xl:grid-cols-2">
-            <div className="flex items-center gap-4 rounded-2xl bg-bad/10 p-6"><span className="font-mono text-[12px] uppercase tracking-[0.18em] text-bad">Pain</span><span className="text-[26px] font-semibold">{st.pain}</span></div>
-            <div className="flex items-center gap-4 rounded-2xl bg-good/10 p-6"><span className="font-mono text-[12px] uppercase tracking-[0.18em] text-good">Design</span><span className="text-[26px] font-semibold">{st.fix}</span></div>
-          </motion.div>
-        </AnimatePresence>
+        <p className="mt-4 text-[13px] text-dim">From the Week 3 deck · hover a stage to follow it down the rows.</p>
       </div>
     </Frame>
   );

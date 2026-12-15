@@ -55,7 +55,7 @@ export type Slide = Base &
     | { kind: "hypotheses"; items: { id: Trace | "H3"; problem: string; hmw: string; in?: string }[] }
     | { kind: "stats"; items: { value: number; label: string; detail?: string; source: string; type?: string }[] }
     | { kind: "problems"; statement: string; items: { title: string; answer: string }[] }
-    | { kind: "journey"; stages: { name: string; pain: string; fix: string; mood: number }[] }
+    | { kind: "journey"; stages: { name: string; pain: string; fix: string; mood: number; feel?: string; act?: string; touch?: string }[] }
     | { kind: "matrix"; cols: string[]; rows: [string, string, string][] }
     | { kind: "flow" }
     | { kind: "evolution"; tabs: { name: string; image: string }[] }
@@ -450,11 +450,11 @@ export const slides: Slide[] = [
     id: "journey", chapter: "Define", kind: "journey", secs: 60,
     label: "Week 3 · Journey map", title: "Confidence dips before it rises",
     stages: [
-      { name: "Discover wallet", pain: "Confusing UI", fix: "Clear primary actions", mood: 0.45 },
-      { name: "Understand Lightning", pain: "Lightning vs on-chain", fix: "Short in-context help", mood: 0.15 },
-      { name: "Prepare payment", pain: "Wrong address fear", fix: "QR + saved contacts", mood: 0.25 },
-      { name: "Send", pain: "Fees, routing unclear", fix: "Transparent review", mood: 0.55 },
-      { name: "Confirm", pain: "Did it complete?", fix: "Clear success + receipt", mood: 0.9 },
+      { name: "Wallet Discovery", pain: "Limited Bitcoin knowledge, confusing wallet interfaces", fix: "Simple wallet UI with clear primary actions", mood: 0.45, feel: "Curious but unsure", act: "Exploring wallet, checking balance and options", touch: "Home" },
+      { name: "Understanding Lightning", pain: "Unclear Lightning vs on-chain differences", fix: "Short explanations for Lightning network usage", mood: 0.12, feel: "Confused", act: "Reading Lightning information and guidance", touch: "Learning card · Network guidance" },
+      { name: "Preparing Payment", pain: "Fear of sending to wrong address", fix: "QR scanning and trusted contact selection", mood: 0.25, feel: "Cautious", act: "Scanning QR code or choosing contact", touch: "Recipient · Scan · Saved" },
+      { name: "Sending Payment", pain: "Uncertain fees, routing, and success", fix: "Transparent review screen before sending", mood: 0.5, feel: "Reassured", act: "Entering amount and confirming payment", touch: "Amount · Review · Swipe" },
+      { name: "Payment Confirmation", pain: "Unsure if payment completed instantly", fix: "Clear success screen with payment details", mood: 0.88, feel: "Confident", act: "Viewing confirmation and saving receipt", touch: "Sending · Success" },
     ],
     notes: ["Click the lowest point: understanding Lightning. That's the drop-off moment.", "Design goal: end on the highest emotional point."],
   },
