@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { ArrowRight, AlertCircle, CornerDownLeft } from "lucide-react";
+import { ArrowRight, AlertCircle, ChevronDown, CornerDownLeft } from "lucide-react";
 import type { Slide } from "@/content/coinup";
 import { project, img } from "@/content/coinup";
 import { Frame, ModeCtx, usePresent } from "./frame";
@@ -72,7 +72,7 @@ function Cover({ s }: { s: Of<"cover"> }) {
   const p = usePresent();
   return (
     <div className={`grain relative w-full overflow-hidden ${p ? "h-full" : ""}`}>
-    <div className={`@container relative flex w-full ${p ? "h-full items-center px-24" : "mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-8"}`}>
+    <div className={`@container relative flex w-full ${p ? "h-full items-center px-24" : "mx-auto max-w-6xl px-5 pb-28 pt-12 md:px-8"}`}>
       <div className={`grid w-full items-center gap-12 ${p ? "grid-cols-[1.15fr_1fr]" : "md:grid-cols-[1.15fr_1fr]"}`}>
         <div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.2em] text-accent">
@@ -104,6 +104,15 @@ function Cover({ s }: { s: Of<"cover"> }) {
         </div>
       </div>
     </div>
+    {!p && (
+      <button type="button" aria-label="Scroll down" onClick={() => document.getElementById("film")?.scrollIntoView({ behavior: "smooth" })}
+        className="absolute bottom-6 left-1/2 grid size-11 -translate-x-1/2 place-items-center rounded-full text-amber">
+        <motion.span className="absolute inset-0 rounded-full ring-2 ring-amber" animate={{ scale: [1, 1.5], opacity: [0.6, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }} />
+        <motion.span animate={{ y: [0, 5, 0], opacity: [1, 0.35, 1] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
+          <ChevronDown size={28} strokeWidth={2.5} />
+        </motion.span>
+      </button>
+    )}
     </div>
   );
 }
