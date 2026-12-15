@@ -53,31 +53,39 @@ function TraceTag({ t }: { t: Trace }) {
 }
 
 function FeatureCard({ ft, n, total }: { ft: Feature; n: number; total: number }) {
+  // Three groups, tight inside and clearly apart: what it is → why → evidence.
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex items-center gap-3">
-        <span className="grid size-9 place-items-center rounded-full bg-amber text-[15px] font-bold text-black">{n}</span>
-        <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-dim">Feature {n} of {total}</span>
-      </div>
-      <h3 className="text-[30px] font-semibold leading-[1.08] tracking-tight md:text-[38px]">{ft.name}</h3>
-      <p className="text-[17px] leading-relaxed text-mute md:text-[18px]">{ft.what}</p>
-      <div className="rounded-2xl border-l-4 border-amber bg-card p-5 shadow-[0_1px_0_rgba(0,0,0,.04)]">
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Why</div>
-        <p className="mt-1.5 text-[18px] leading-relaxed md:text-[20px]">{ft.why}</p>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div>
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">Principle</div>
-          <div className="mt-1 text-[16px] font-medium">{ft.principle}</div>
+    <div className="flex max-w-[560px] flex-col gap-8">
+      <div className="flex flex-col gap-2.5">
+        <div className="flex items-center gap-3">
+          <span className="grid size-8 place-items-center rounded-full bg-amber text-[14px] font-bold text-black">{n}</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">Feature {n} of {total}</span>
         </div>
-        {ft.rejected && (
-          <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-dim">Rejected</div>
-            <div className="mt-1 text-[16px] text-mute line-through decoration-bad decoration-2">{ft.rejected}</div>
-          </div>
-        )}
+        <h3 className="mt-1 text-[28px] font-semibold leading-[1.08] tracking-tight md:text-[34px]">{ft.name}</h3>
+        <p className="text-[16px] leading-relaxed text-mute md:text-[17px]">{ft.what}</p>
       </div>
-      <div className="flex flex-wrap gap-2">{ft.trace.map((t) => <TraceTag key={t} t={t} />)}</div>
+      <div className="rounded-2xl border-l-4 border-amber bg-card">
+        <div className="px-5 pb-4 pt-4">
+          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Why</div>
+          <p className="mt-2 text-[17px] leading-[1.55] md:text-[18px]">{ft.why}</p>
+        </div>
+        <div className={`grid gap-4 border-t border-line px-5 py-3.5 ${ft.rejected ? "sm:grid-cols-2" : ""}`}>
+          <div>
+            <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-dim">Principle</div>
+            <div className="mt-1 text-[15px] font-medium">{ft.principle}</div>
+          </div>
+          {ft.rejected && (
+            <div>
+              <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-dim">Rejected</div>
+              <div className="mt-1 text-[15px] text-mute line-through decoration-bad decoration-2">{ft.rejected}</div>
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="flex flex-col gap-2.5">
+        <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-dim">Evidence</div>
+        <div className="flex flex-wrap gap-2">{ft.trace.map((t) => <TraceTag key={t} t={t} />)}</div>
+      </div>
     </div>
   );
 }

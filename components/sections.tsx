@@ -9,6 +9,7 @@ import {
 import type { Slide, Trace } from "@/content/coinup";
 import { wallets, TRACE, img } from "@/content/coinup";
 import { Frame, Chip, usePresent } from "./frame";
+import { StickyNotes } from "./Sticky";
 
 type Of<K extends Slide["kind"]> = Extract<Slide, { kind: K }>;
 
@@ -285,14 +286,8 @@ export function Tradeoff({ s }: { s: Of<"tradeoff"> }) {
             <span className="mt-2 whitespace-nowrap text-[14px] font-semibold text-accent">Coin Up: usable + transparent</span>
           </motion.div>
         </div>
-        <div className="mt-auto grid gap-3 @3xl:grid-cols-3">
-          {s.takeaways.map((t, k) => (
-            <motion.button key={t.t} onClick={() => setOpen(open === k ? null : k)} initial={{ opacity: 0, y: 20 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ delay: 1.6 + k * 0.12 }}
-              className={`min-h-[150px] rounded-2xl p-6 text-left transition ${open === k ? "bg-amber text-black" : "bg-card hover:bg-[#efebe3]"}`}>
-              <div className={`font-mono text-[12px] ${open === k ? "text-black/60" : "text-dim"}`}>T{k + 1} · {open === k ? "Recommendation" : "Finding"}</div>
-              <div className="mt-3 text-[23px] font-semibold leading-tight">{open === k ? t.rec : t.t}</div>
-            </motion.button>
-          ))}
+        <div className="mt-6">
+          <StickyNotes hint="Click a finding for the recommendation" items={s.takeaways.map((t, k) => ({ tag: `T${k + 1} · Finding`, title: t.t, answerTag: `T${k + 1} · Recommendation`, answer: t.rec }))} />
         </div>
       </div>
     </Frame>
@@ -388,31 +383,9 @@ export function Personas({ s }: { s: Of<"personas"> }) {
 
 // ── Hypotheses: flip cards ─────────────────────────────────
 export function Hypotheses({ s }: { s: Of<"hypotheses"> }) {
-  const [flip, setFlip] = useState<Set<number>>(new Set());
-  const toggle = (k: number) => setFlip((f) => { const n = new Set(f); n.has(k) ? n.delete(k) : n.add(k); return n; });
   return (
-    <Frame s={s} right={<button onClick={() => setFlip(flip.size ? new Set() : new Set(s.items.map((_, k) => k)))} className="rounded-full bg-card px-4 py-2 text-[14px] text-mute hover:text-ink">{flip.size ? "Reset" : "Flip all"}</button>}>
-      <div className="grid h-full grid-cols-1 gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3" style={{ perspective: 1400 }}>
-        {s.items.map((h, k) => {
-          const on = flip.has(k);
-          const out = h.id === "H3";
-          return (
-            <button key={h.id} onClick={() => toggle(k)} className="relative min-h-[170px]" style={{ transformStyle: "preserve-3d" }}>
-              <motion.div className="absolute inset-0" animate={{ rotateY: on ? 180 : 0 }} transition={{ duration: 0.55 }} style={{ transformStyle: "preserve-3d" }}>
-                <div className="absolute inset-0 flex flex-col rounded-2xl bg-card p-6 text-left" style={{ backfaceVisibility: "hidden" }}>
-                  <span className="font-mono text-[13px] text-bad">{h.id} · problem</span>
-                  <span className="mt-auto text-[26px] font-semibold leading-tight">{h.problem}</span>
-                </div>
-                <div className={`absolute inset-0 flex flex-col rounded-2xl p-6 text-left ${out ? "bg-line" : "bg-amber text-black"}`} style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}>
-                  <span className={`font-mono text-[13px] ${out ? "text-mute" : "text-black/60"}`}>{h.id} · if we…</span>
-                  <span className="mt-2 text-[22px] font-semibold leading-tight">{h.hmw}</span>
-                  <span className={`mt-auto flex items-center gap-2 text-[15px] ${out ? "text-mute" : "text-black/75"}`}><ChevronRight size={15} />{h.in}</span>
-                </div>
-              </motion.div>
-            </button>
-          );
-        })}
-      </div>
+    <Frame s={s}>
+      <StickyNotes hint="Click a problem for its hypothesis" items={s.items.map((h) => ({ tag: `${h.id} · Problem`, title: h.problem, answerTag: `${h.id} · If we…`, answer: h.hmw, foot: h.in ? `→ ${h.in}` : undefined, muted: h.id === "H3" }))} />
     </Frame>
   );
 }

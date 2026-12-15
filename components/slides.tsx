@@ -10,6 +10,7 @@ import { Prototype } from "./Prototype";
 import { Lightning } from "./Lightning";
 import { Decisions } from "./decisions";
 import { Decks } from "./Decks";
+import { StickyNotes } from "./Sticky";
 import { UserFlow } from "./UserFlow";
 import { Brief, Arc, Wallets, Teardown, Scores, Tradeoff, Community, Personas, Hypotheses, Flow, Screens, Components } from "./sections";
 
@@ -121,30 +122,13 @@ function Stats({ s }: { s: Of<"stats"> }) {
 }
 
 function Problems({ s }: { s: Of<"problems"> }) {
-  const [open, setOpen] = useState<Set<number>>(new Set());
   return (
     <Frame s={s}>
       <div className="flex h-full flex-col gap-6">
         <motion.p initial={{ opacity: 0 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1 }} className="max-w-5xl rounded-2xl border-l-4 border-amber bg-card px-6 py-4 text-[24px] leading-snug">
           <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-amber">HMW · </span>{s.statement}
         </motion.p>
-        <div className="grid flex-1 grid-cols-1 gap-3 @2xl:grid-cols-2 @5xl:grid-cols-3">
-          {s.items.map((it, n) => {
-            const on = open.has(n);
-            return (
-              <button key={it.title} onClick={() => setOpen((o) => { const x = new Set(o); if (x.has(n)) x.delete(n); else x.add(n); return x; })}
-                className={`relative flex min-h-[120px] flex-col justify-between rounded-2xl p-5 text-left transition ${on ? "bg-amber text-black" : "bg-card hover:bg-[#efebe3]"}`}>
-                <div className={`font-mono text-[12px] ${on ? "text-black/60" : "text-dim"}`}>0{n + 1} · {on ? "design answer" : "friction"}</div>
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div key={on ? "a" : "q"} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-[23px] font-semibold leading-tight">
-                    {on ? it.answer : it.title}
-                  </motion.div>
-                </AnimatePresence>
-                {!on && <ArrowRight size={16} className="absolute bottom-4 right-4 text-dim" />}
-              </button>
-            );
-          })}
-        </div>
+        <StickyNotes hint="Click a friction point for the design answer" items={s.items.map((it, n) => ({ tag: `0${n + 1} · Friction`, title: it.title, answerTag: `0${n + 1} · Design answer`, answer: it.answer }))} />
       </div>
     </Frame>
   );
@@ -283,19 +267,8 @@ function ProtoSlide({ s }: { s: Of<"prototype"> }) {
 function Cards({ s }: { s: Of<"cards"> }) {
   return (
     <Frame s={s}>
-      <div className="flex h-full flex-col">
-        <div className={`grid flex-1 gap-3 @2xl:grid-cols-2 ${s.items.length > 4 ? "@5xl:grid-cols-3" : ""}`}>
-          {s.items.map((c, n) => (
-            <motion.div key={c.title} initial={{ opacity: 0, y: 20 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: n * 0.08 }} whileHover={{ y: -4 }}
-              className="flex min-h-[140px] flex-col rounded-2xl bg-card p-6">
-              <div className="font-mono text-[12px] text-amber">{c.tag ?? `0${n + 1}`}</div>
-              <div className="mt-auto pt-6 text-[26px] font-semibold leading-tight">{c.title}</div>
-              <div className="mt-2 text-[17px] leading-snug text-mute">{c.text}</div>
-            </motion.div>
-          ))}
-        </div>
-        {s.foot && <div className="mt-4 text-[14px] text-dim">{s.foot}</div>}
-      </div>
+      <StickyNotes cols={s.items.length > 4 ? 3 : 4} items={s.items.map((c, n) => ({ tag: c.tag ?? String(n + 1).padStart(2, "0"), title: c.title, below: c.text }))} />
+      {s.foot && <div className="mt-8 text-[14px] text-dim">{s.foot}</div>}
     </Frame>
   );
 }
