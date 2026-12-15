@@ -344,9 +344,9 @@ export const slides: Slide[] = [
     id: "community", chapter: "Research", kind: "community", secs: 60,
     label: "Week 2 · Community research", title: "Listening where users already talk",
     sources: [
-      { name: "GitHub issues", image: W2("github") },
-      { name: "Reddit threads", image: W2("reddit") },
-      { name: "Blogs & press", image: W2("zeus-laptop") },
+      { name: "GitHub issues", image: W2("github-hq") },
+      { name: "Reddit threads", image: W2("reddit-hq") },
+      { name: "Blogs & press", image: W2("press-hq") },
     ],
     stats: [
       { v: 84, t: "value self-custody & control" },

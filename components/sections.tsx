@@ -304,32 +304,35 @@ export function Community({ s }: { s: Of<"community"> }) {
   const [ref, seen] = useSeen<HTMLDivElement>();
   return (
     <Frame s={s}>
-      <div ref={ref} className="grid h-full items-center gap-10 @4xl:grid-cols-[1fr_auto_1.1fr]">
-        <div className="relative h-[380px]">
+      <div ref={ref} className="flex flex-col gap-12">
+        {/* Where I listened: the three sources, large enough to read */}
+        <div className="grid gap-5 @3xl:grid-cols-3">
           {s.sources.map((src, k) => {
             const Ic = SRC_ICON[k];
             return (
-              <motion.div key={src.name} className="absolute w-[78%] overflow-hidden rounded-2xl bg-[#111] shadow-2xl ring-1 ring-white/10"
-                style={{ top: k * 105, left: `${k * 10}%`, zIndex: k }}
-                initial={{ opacity: 0, x: -60, rotate: -6 }} animate={seen ? { opacity: 1, x: 0, rotate: k % 2 ? 2 : -2 } : {}} transition={{ delay: k * 0.2, type: "spring", stiffness: 80 }}
-                whileHover={{ rotate: 0, scale: 1.05, zIndex: 10 }}>
-                <div className="flex items-center gap-2 border-b border-white/5 px-3 py-2 text-[13px] text-white/70"><Ic size={14} />{src.name}</div>
-                <img src={src.image} alt="" className="h-[150px] w-full object-cover object-top" />
+              <motion.div key={src.name} className="overflow-hidden rounded-2xl bg-[#111] shadow-[0_24px_50px_-24px_rgba(0,0,0,.6)] ring-1 ring-white/10"
+                initial={{ opacity: 0, y: 40, rotate: 0 }} animate={seen ? { opacity: 1, y: 0, rotate: [-1.2, 0.8, -0.6][k] } : {}} transition={{ delay: k * 0.15, type: "spring", stiffness: 80 }}
+                whileHover={{ rotate: 0, y: -6 }}>
+                <div className="flex items-center gap-2 border-b border-white/5 px-4 py-2.5 text-[14px] text-white/80"><Ic size={15} />{src.name}</div>
+                <img src={src.image} alt={src.name} className="aspect-[16/10] w-full object-cover object-top" />
               </motion.div>
             );
           })}
         </div>
-        <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={seen ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 0.7 }} className="text-center">
-          <div className="text-[120px] font-semibold leading-none tracking-tight text-amber"><Count to={30} run={seen} suffix="+" /></div>
-          <div className="mt-2 text-[18px] text-mute">public discussions<br />affinity-mapped</div>
-        </motion.div>
-        <div className="flex flex-col gap-5">
-          {s.stats.map((st, k) => (
-            <motion.div key={st.t} className="flex items-center gap-5" initial={{ opacity: 0, x: 30 }} animate={seen ? { opacity: 1, x: 0 } : {}} transition={{ delay: 1 + k * 0.2 }}>
-              <Ring v={st.v} max={100} color={["#f7a00b", "#ff5a4e", "#00c2f3"][k]} size={96} label={`${st.v}%`} />
-              <div className="text-[20px] leading-snug">{st.t}</div>
-            </motion.div>
-          ))}
+        {/* What it added up to */}
+        <div className="grid items-center gap-8 @3xl:grid-cols-[auto_1fr]">
+          <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={seen ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 0.5 }} className="@3xl:pr-6">
+            <div className="text-[96px] font-semibold leading-none tracking-tight text-amber"><Count to={30} run={seen} suffix="+" /></div>
+            <div className="mt-2 text-[17px] text-mute">public discussions<br />affinity-mapped</div>
+          </motion.div>
+          <div className="grid gap-5 sm:grid-cols-3">
+            {s.stats.map((st, k) => (
+              <motion.div key={st.t} className="flex items-center gap-4" initial={{ opacity: 0, x: 30 }} animate={seen ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.8 + k * 0.15 }}>
+                <Ring v={st.v} max={100} color={["#f7a00b", "#ff5a4e", "#00c2f3"][k]} size={84} label={`${st.v}%`} />
+                <div className="text-[17px] leading-snug">{st.t}</div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </Frame>
