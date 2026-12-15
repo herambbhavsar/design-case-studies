@@ -51,7 +51,7 @@ export type Slide = Base &
     | { kind: "scores"; criteria: string[] }
     | { kind: "tradeoff"; takeaways: { t: string; rec: string }[] }
     | { kind: "community"; sources: { name: string; image: string }[]; stats: { v: number; t: string }[] }
-    | { kind: "personas"; people: { name: string; role: string; image: string; level: number; facts: string[]; needs: string[]; target?: boolean }[] }
+    | { kind: "personas"; people: { name: string; role: string; image: string; level: number; facts: string[]; needs: string[]; target?: boolean; profile?: [string, string][]; literacy?: string; behaviours?: string[] }[] }
     | { kind: "hypotheses"; items: { id: Trace | "H3"; problem: string; hmw: string; in?: string }[] }
     | { kind: "stats"; items: { value: number; label: string; detail?: string; source: string; type?: string }[] }
     | { kind: "problems"; statement: string; items: { title: string; answer: string }[] }
@@ -367,8 +367,16 @@ export const slides: Slide[] = [
     id: "personas", chapter: "Research", kind: "personas", secs: 60,
     label: "Week 2 · Proto-personas", title: "Who are we designing for?",
     people: [
-      { name: "Vijay", role: "Urban Lightning enthusiast", image: W2("vijay"), level: 0.9, facts: ["26 · Bengaluru", "Software engineer", "Runs a home node"], needs: ["Stable node connection", "Channel & liquidity visibility", "Real-time diagnostics"] },
-      { name: "Aditi", role: "Self-custody explorer", image: W2("aditi"), level: 0.45, facts: ["27 · Pune", "Financial analyst", "Just left an exchange"], needs: ["Step-by-step guidance", "Lightning in plain words", "Transparent errors"], target: true },
+      { name: "Vijay", role: "Urban Lightning enthusiast", image: W2("vijay"), level: 0.9, facts: ["26 · Bengaluru", "Software engineer", "Runs a home node"],
+        profile: [["Age", "26"], ["Location", "Bengaluru · Tier-1"], ["Education", "B.Tech, Computer Science"], ["Occupation", "Software engineer"], ["Income", "₹12–18 LPA"], ["Spends on", "Rent, SIPs, crypto, tech subscriptions"]],
+        literacy: "Advanced: understands Bitcoin custody, runs an Umbrel node at home",
+        behaviours: ["Actively invests in Bitcoin", "Runs a Lightning node", "Avoids custodial exchanges"],
+        needs: ["Stable remote node connectivity", "Advanced channel & liquidity visibility", "Secure Tor access from mobile", "Real-time transaction diagnostics"] },
+      { name: "Aditi", role: "Self-custody explorer", image: W2("aditi"), level: 0.45, facts: ["27 · Pune", "Financial analyst", "Just left an exchange"],
+        profile: [["Age", "27"], ["Location", "Pune · Tier-2"], ["Education", "B.Com graduate"], ["Occupation", "Financial analyst, private firm"], ["Income", "₹7–10 LPA (seasonal)"], ["Spends on", "Rent, family support, SIPs, small Bitcoin buys"]],
+        literacy: "Intermediate: knows Bitcoin fundamentals, still learning private keys and Lightning",
+        behaviours: ["Recently moved funds from an exchange to a hardware wallet", "Worried about custodial risk and exchange freezes", "Learns from Bitcoin Twitter, YouTube and online communities"],
+        needs: ["Clear step-by-step node connection guidance", "Simple explanation of Lightning and channels", "Confidence-building onboarding for self-custody", "Transparent error messages during setup"], target: true },
     ],
     notes: [
       "Research-based personas built from the community patterns, not interviews.",

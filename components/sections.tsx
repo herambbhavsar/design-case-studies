@@ -342,7 +342,9 @@ export function Community({ s }: { s: Of<"community"> }) {
 // ── Personas ───────────────────────────────────────────────
 export function Personas({ s }: { s: Of<"personas"> }) {
   const [target, setTarget] = useState(s.people.findIndex((p) => p.target));
+  const [open, setOpen] = useState(false);
   const [ref, seen] = useSeen<HTMLDivElement>();
+  const Label = ({ children }: { children: React.ReactNode }) => <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-dim">{children}</div>;
   return (
     <Frame s={s} right={
       <div className="flex items-center gap-2 rounded-full bg-card p-1 text-[14px]">
@@ -352,23 +354,40 @@ export function Personas({ s }: { s: Of<"personas"> }) {
         ))}
       </div>
     }>
-      <div ref={ref} className="grid h-full gap-6 @3xl:grid-cols-2">
+      <div ref={ref} className="grid items-stretch gap-6 @3xl:grid-cols-2">
         {s.people.map((p, k) => {
           const on = target === k;
           return (
-            <motion.div key={p.name} initial={{ opacity: 0, y: 30 }} animate={seen ? { opacity: on ? 1 : 0.4, y: 0, scale: on ? 1 : 0.97 } : {}} transition={{ delay: k * 0.15 }}
-              className={`relative flex gap-6 rounded-3xl p-6 ${on ? "bg-card ring-2 ring-amber" : "bg-card/70"}`}>
-              <img src={p.image} alt="" className="h-full max-h-[440px] w-[44%] rounded-2xl object-cover" />
-              <div className="flex min-w-0 flex-1 flex-col">
-                <AnimatePresence>{on && <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="mb-3 w-fit rounded-full bg-amber px-3 py-1 text-[12px] font-semibold text-black">Coin Up target user</motion.div>}</AnimatePresence>
-                <div className="text-[36px] font-semibold leading-none">{p.name}</div>
-                <div className="mt-1 text-[17px] text-accent">{p.role}</div>
-                <div className="mt-4 flex flex-wrap gap-1.5">{p.facts.map((f) => <Chip key={f}>{f}</Chip>)}</div>
-                <div className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-dim">Bitcoin expertise</div>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-amber" initial={{ width: 0 }} animate={{ width: seen ? `${p.level * 100}%` : 0 }} transition={{ delay: 0.5, duration: 1 }} /></div>
-                <div className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-dim">Needs</div>
-                <ul className="mt-2 space-y-1.5">{p.needs.map((n) => <li key={n} className="flex gap-2 text-[16px] leading-snug"><ChevronRight size={16} className="mt-0.5 shrink-0 text-amber" />{n}</li>)}</ul>
+            <motion.div key={p.name} initial={{ opacity: 0, y: 30 }} animate={seen ? { opacity: on ? 1 : 0.45, y: 0 } : {}} transition={{ delay: seen ? 0 : k * 0.15, duration: 0.35 }}
+              className={`relative flex flex-col rounded-3xl bg-card p-6 ring-2 transition-[box-shadow] ${on ? "ring-amber" : "ring-transparent"}`}>
+              <div className="flex gap-6">
+                <img src={p.image} alt="" className="aspect-[3/4] w-[40%] shrink-0 self-start rounded-2xl object-cover" />
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <div className={`mb-3 h-7 w-fit rounded-full bg-amber px-3 py-1 text-[12px] font-semibold text-black transition-opacity ${on ? "opacity-100" : "opacity-0"}`} aria-hidden={!on}>Coin Up target user</div>
+                  <div className="text-[36px] font-semibold leading-none">{p.name}</div>
+                  <div className="mt-1 text-[17px] text-accent">{p.role}</div>
+                  <div className="mt-4 flex flex-wrap gap-1.5">{p.facts.map((f) => <Chip key={f}>{f}</Chip>)}</div>
+                  <div className="mt-5"><Label>Bitcoin expertise</Label></div>
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-amber" initial={{ width: 0 }} animate={{ width: seen ? `${p.level * 100}%` : 0 }} transition={{ delay: 0.5, duration: 1 }} /></div>
+                  <div className="mt-5"><Label>Needs from the platform</Label></div>
+                  <ul className="mt-2 space-y-1.5">{p.needs.map((n) => <li key={n} className="flex gap-2 text-[15px] leading-snug"><ChevronRight size={16} className="mt-0.5 shrink-0 text-amber" />{n}</li>)}</ul>
+                </div>
               </div>
+              <AnimatePresence initial={false}>
+                {open && (
+                  <motion.div key="more" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }} className="overflow-hidden">
+                    <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 @5xl:grid-cols-3">
+                      {p.profile?.map(([l, v]) => <div key={l}><Label>{l}</Label><div className="mt-1 text-[15px] leading-snug">{v}</div></div>)}
+                    </div>
+                    {p.literacy && <div className="mt-5 rounded-2xl bg-paper p-4"><Label>Financial literacy</Label><div className="mt-1 text-[15px] leading-snug">{p.literacy}</div></div>}
+                    {p.behaviours && <div className="mt-5"><Label>Behaviours</Label>
+                      <ul className="mt-2 space-y-1.5">{p.behaviours.map((n) => <li key={n} className="flex gap-2 text-[15px] leading-snug"><span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-amber" />{n}</li>)}</ul></div>}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <button onClick={() => setOpen((o) => !o)} className="mt-auto flex w-fit items-center gap-1.5 self-start pt-5 text-[14px] text-mute hover:text-ink">
+                <ChevronRight size={15} className={`transition-transform ${open ? "-rotate-90" : "rotate-90"}`} />{open ? "Hide full profile" : "Full profile"}
+              </button>
             </motion.div>
           );
         })}
