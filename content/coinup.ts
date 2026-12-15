@@ -67,6 +67,7 @@ export type Slide = Base &
     | { kind: "prototype"; text: string }
     | { kind: "tech"; text: string }
     | { kind: "cards"; items: { title: string; text: string; tag?: string }[]; foot?: string }
+    | { kind: "fit"; bridges: { from: string; image: string; to: string; principle: string; at: string }[]; role: { ask: string; proof: string; at: string[] }[]; why: { title: string; proof: string }[]; honest: string }
     | { kind: "end"; text: string }
   );
 
@@ -588,6 +589,36 @@ export const slides: Slide[] = [
       { tag: "Week 3", title: "Design the exits", text: "Failures are part of the journey" },
     ],
     notes: ["Pick the two that matter most to this company."],
+  },
+
+  {
+    id: "youtube", chapter: "Reflect", kind: "fit", secs: 90,
+    label: "Coin Up → YouTube UX internship", title: "Why this project fits the role",
+    bridges: [
+      { from: "A first Lightning payment", image: W3("home"), to: "A creator's first upload or first Short", principle: "One decision per screen for first-timers", at: "flow" },
+      { from: "Review before an irreversible send", image: W3("review"), to: "Review visibility and audience before publishing", principle: "Prevent the error before it happens", at: "decisions" },
+      { from: "“No route” sheet with a way back", image: W3("sending"), to: "An upload that fails on patchy data and resumes", principle: "Every error ends in a next step", at: "edges" },
+      { from: "“What should I pick?” in plain words", image: W3("network"), to: "Studio analytics explained for a new creator", principle: "Teach in context, not in a manual", at: "hypotheses" },
+      { from: "₹ next to sats, a QR habit from UPI", image: W3("amount"), to: "Budget phones, mixed languages, familiar patterns", principle: "Design from what people already know", at: "personas" },
+    ],
+    role: [
+      { ask: "User flows, wireframes, visual specs, prototypes", proof: "Flow, sketches, 7 screens, clickable prototype", at: ["flow", "evolution", "decisions", "prototype"] },
+      { ask: "Use and contribute to a design system", proof: "Atoms → molecules → organisms, reused on every screen", at: ["components"] },
+      { ask: "User-centred research", proof: "Wallet walkthroughs, 30+ community threads, proto-personas", at: ["teardown", "community", "personas"] },
+      { ask: "Present designs and reasoning", proof: "A why, a principle and a rejected option for every decision", at: ["decisions", "deck-w3"] },
+      { ask: "Interaction & motion", proof: "Swipe to send, live states, failure paths", at: ["prototype", "edges"] },
+    ],
+    why: [
+      { title: "I design for the first time", proof: "Coin Up and Flotilla are both about a person's first, nervous step." },
+      { title: "I think in systems", proof: "Design systems for Project DRP. and Just Add, plus a tool that makes on-brand designs without a designer." },
+      { title: "I take work all the way to real", proof: "5+ years with real clients, budgets and deadlines. Built MAD CRM. Times of India recognition for Bhagat Tarachand." },
+    ],
+    honest: "Coin Up is built on desk and community research and isn't user-tested yet. Research at scale is exactly what I want to learn at YouTube.",
+    notes: [
+      "Walk the bridges: same user problem, different product.",
+      "Click a role line to jump back to the proof on this page.",
+      "End on the honest gap: it shows self-awareness and what you want to learn.",
+    ],
   },
 
   {

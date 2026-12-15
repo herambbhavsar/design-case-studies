@@ -12,6 +12,7 @@ import { Decisions } from "./decisions";
 import { Decks } from "./Decks";
 import { StickyNotes } from "./Sticky";
 import { UserFlow } from "./UserFlow";
+import { Fit } from "./Fit";
 import { Brief, Arc, Wallets, Teardown, Scores, Tradeoff, Community, Personas, Hypotheses, Flow, Screens, Components } from "./sections";
 
 export { ModeCtx };
@@ -38,6 +39,7 @@ export function SlideView({ s }: { s: Slide }) {
     case "flow": return <UserFlow s={s} />;
     case "evolution": return <Evolution s={s} />;
     case "decisions": return <Decisions s={s} />;
+    case "fit": return <Fit s={s} />;
     case "screens": return <Screens s={s} />;
     case "components": return <Components s={s} />;
     case "decks": return <Decks s={s} />;
