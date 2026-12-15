@@ -65,7 +65,6 @@ body {
   color: var(--color-ink);
 }
 .tone-dark .bg-white { background-color: var(--color-card); }
-.tone-dark .text-black:not(.bg-amber):not([class*="bg-amber"]) { color: var(--color-ink); }
 .tone-dark .bg-ink.text-white { color: #141414; }
 .tone-dark .bg-\[\#141414\] { background-color: #111112; }
 .tone-dark .shadow-\[0_30px_60px_-30px_rgba\(0\,0\,0\,\.35\)\] { box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }

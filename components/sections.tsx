@@ -7,7 +7,7 @@ import {
   Eye, EyeOff, ArrowDownLeft, ArrowUpRight, ArrowLeftRight, Zap, Link2, Droplet, ChevronRight, AlertCircle, Send, Target,
 } from "lucide-react";
 import type { Slide, Trace } from "@/content/coinup";
-import { wallets, TRACE } from "@/content/coinup";
+import { wallets, TRACE, img } from "@/content/coinup";
 import { Frame, Chip, usePresent } from "./frame";
 
 type Of<K extends Slide["kind"]> = Extract<Slide, { kind: K }>;
@@ -551,66 +551,70 @@ export function Screens({ s }: { s: Of<"screens"> }) {
 }
 
 // ── Component sheet (live atoms → organisms) ───────────────
+/** The real Coin Up components, cut pixel-for-pixel from the Figma screens. */
+const COMP: { level: string; items: { id: string; name: string; uses: string; span?: string }[] }[] = [
+  { level: "Atoms", items: [
+    { id: "btn-primary", name: "Primary button", uses: "Amount · Review" },
+    { id: "btn-disabled", name: "Disabled button", uses: "Amount, until a value is entered" },
+    { id: "btn-secondary", name: "Secondary button", uses: "Success" },
+    { id: "search", name: "Search / paste field", uses: "Network · Recipient" },
+    { id: "pill", name: "Balance pill + Max", uses: "Amount" },
+    { id: "chip", name: "Avatar chip", uses: "Header · Review · Success" },
+    { id: "net-icons", name: "Network icons", uses: "Home · Network" },
+  ] },
+  { level: "Molecules", items: [
+    { id: "actions", name: "Action buttons", uses: "Home" },
+    { id: "guidance", name: "Guidance card", uses: "Network" },
+    { id: "learning", name: "Learning card", uses: "Home" },
+    { id: "header", name: "Recipient header", uses: "Amount → Success" },
+    { id: "note", name: "Note row", uses: "Review" },
+    { id: "nav", name: "Bottom navigation", uses: "Home · Network · Recipient" },
+  ] },
+  { level: "Organisms", items: [
+    { id: "balance", name: "Balance card", uses: "Home" },
+    { id: "tokens", name: "Balance split by network", uses: "Home" },
+    { id: "contacts", name: "Saved addresses", uses: "Recipient" },
+    { id: "keypad", name: "Numeric keypad", uses: "Amount" },
+    { id: "details", name: "Transaction details", uses: "Review" },
+    { id: "swipe", name: "Swipe to approve", uses: "Review" },
+    { id: "swipe-done", name: "Swipe, completed", uses: "Review" },
+    { id: "sending", name: "Sending status", uses: "Sending" },
+    { id: "success", name: "Success state", uses: "Success" },
+  ] },
+];
+
 export function Components({ s }: { s: Of<"components"> }) {
-  const [ref, seen] = useSeen<HTMLDivElement>();
-  const [hidden, setHidden] = useState(false);
-  const [used, setUsed] = useState<string>("");
-  const box = (name: string, uses: string, d: number, children: React.ReactNode, cls = "") => (
-    <motion.div onMouseEnter={() => setUsed(`${name} → ${uses}`)} onMouseLeave={() => setUsed("")}
-      initial={{ opacity: 0, scale: 0.9 }} animate={seen ? { opacity: 1, scale: 1 } : {}} transition={{ delay: d }}
-      className={`group relative flex items-center justify-center rounded-2xl border border-line bg-[#141414] p-4 text-white transition hover:border-amber/60 ${cls}`}>
-      {children}
-      <span className="absolute left-3 top-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/40 group-hover:text-amber">{name}</span>
-    </motion.div>
-  );
+  const [ref, seen] = useSeen<HTMLDivElement>(0.15);
+  const [lvl, setLvl] = useState(0);
+  const [hover, setHover] = useState<string>("");
+  const items = COMP[lvl].items;
   return (
-    <Frame s={s} right={<div className="h-8 min-w-[280px] text-right text-[15px] text-accent">{used}</div>}>
-      <div ref={ref} className="grid h-full gap-4 @4xl:grid-cols-[1fr_1.2fr_1.3fr]">
-        <div className="flex flex-col gap-3">
-          <div className="font-mono text-[12px] uppercase tracking-[0.18em] text-mute">Atoms</div>
-          {box("Primary button", "Amount, Success", 0.1, <span className="rounded-full bg-amber px-6 py-2.5 text-[15px] font-semibold text-black">Continue</span>, "h-24")}
-          {box("Action chip", "Home", 0.18, <div className="flex gap-2">{[ArrowDownLeft, ArrowUpRight, ArrowLeftRight].map((I, k) => <span key={k} className="grid size-11 place-items-center rounded-xl bg-[#1d1d1d]"><I size={17} /></span>)}</div>, "h-24")}
-          {box("Network icon", "Home, Network", 0.26, <div className="flex gap-2">{[Zap, Link2, Droplet].map((I, k) => <span key={k} className="grid size-11 place-items-center rounded-full bg-amber text-black"><I size={17} /></span>)}</div>, "h-24")}
-          {box("Key", "Amount", 0.34, <div className="grid grid-cols-3 gap-1 text-[18px]">{["1", "2", "3", "4", "5", "6"].map((k) => <span key={k} className="grid size-9 place-items-center rounded-lg bg-[#ece8df]">{k}</span>)}</div>, "flex-1")}
-        </div>
-        <div className="flex flex-col gap-3">
-          <div className="font-mono text-[12px] uppercase tracking-[0.18em] text-mute">Molecules</div>
-          {box("Balance card", "Home", 0.45,
-            <div className="w-full rounded-2xl bg-gradient-to-br from-sun to-amber p-4 text-black">
-              <div className="flex items-center justify-between text-[13px] font-semibold">Heramb Wallet 1
-                <button onClick={() => setHidden((h) => !h)} aria-label="Toggle balance">{hidden ? <EyeOff size={16} /> : <Eye size={16} />}</button>
-              </div>
-              <div className="mt-3 text-[30px] font-bold">{hidden ? "$•••.••" : "$500.00"}</div>
-            </div>, "h-40")}
-          {box("Guidance card", "Home, Network", 0.53,
-            <div className="flex w-full items-center justify-between rounded-2xl bg-black px-4 py-3 ring-1 ring-white/10"><div><div className="text-[14px]">What should I pick?</div><div className="text-[12px] text-amber">Lightning for everyday payments</div></div><BookOpen size={24} /></div>, "h-28")}
-          {box("List row", "Network, Recipient", 0.61,
-            <div className="w-full">{["Lightning", "Harsh wallet 1"].map((t, k) => <div key={t} className="flex items-center gap-3 border-b border-white/10 py-2.5 text-[14px]"><span className="grid size-8 place-items-center rounded-full bg-white/10">{k ? "HW" : <Zap size={14} />}</span>{t}<ChevronRight size={14} className="ml-auto text-white/40" /></div>)}</div>, "flex-1")}
-        </div>
-        <div className="flex flex-col gap-3">
-          <div className="font-mono text-[12px] uppercase tracking-[0.18em] text-mute">Organisms</div>
-          {box("Swipe to approve", "Review", 0.72, <SwipeDemo />, "h-28")}
-          {box("Status", "Sending", 0.8,
-            <div className="flex items-center gap-4"><motion.div animate={{ x: [0, 6, 0], y: [0, -6, 0] }} transition={{ repeat: Infinity, duration: 1.2 }}><Send size={34} className="text-amber" /></motion.div><div><div className="text-[16px]">Finding route</div><div className="text-[12px] text-mute">You can safely close this screen</div></div></div>, "h-28")}
-          {box("Error sheet", "All failures", 0.88,
-            <div className="w-full rounded-2xl bg-[#1b1b1b] p-4"><div className="flex items-center gap-2 text-[15px] font-semibold"><AlertCircle size={18} className="text-bad" />No route found</div><div className="mt-1 text-[12px] text-white/60">Your money hasn’t left your wallet.</div><div className="mt-3 rounded-lg bg-amber py-2 text-center text-[13px] font-semibold text-black">Try again</div></div>, "flex-1")}
-        </div>
+    <Frame s={s} right={
+      <div className="flex gap-1 rounded-full border border-line bg-card p-1">
+        {COMP.map((c, k) => (
+          <button key={c.level} onClick={() => setLvl(k)} className={`rounded-full px-4 py-1.5 text-[14px] transition ${k === lvl ? "bg-amber text-black" : "text-mute hover:text-ink"}`}>{c.level}</button>
+        ))}
+      </div>}>
+      <div ref={ref}>
+        <div className="mb-5 h-6 text-[15px] text-accent">{hover || "Hover a component to see where it is used"}</div>
+        <AnimatePresence mode="wait">
+          <motion.div key={lvl} initial={{ opacity: 0, y: 16 }} animate={seen ? { opacity: 1, y: 0 } : {}} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}
+            className="columns-1 gap-4 sm:columns-2 @4xl:columns-3">
+            {items.map((it, k) => (
+              <motion.figure key={it.id} initial={{ opacity: 0, y: 20 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.06 * k }}
+                onMouseEnter={() => setHover(`${it.name} → ${it.uses}`)} onMouseLeave={() => setHover("")}
+                className="group mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d0d] p-5 transition hover:border-amber/70">
+                <div className="mb-4 flex items-baseline justify-between gap-3">
+                  <span className="text-[14px] font-medium text-white">{it.name}</span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/40 group-hover:text-amber">{COMP[lvl].level.slice(0, -1)}</span>
+                </div>
+                <img src={img(`comp/${it.id}.jpg`)} alt={it.name} loading="lazy" className={`mx-auto block h-auto rounded-md ${it.id === "net-icons" || it.id === "chip" ? "w-16" : it.id === "pill" ? "w-2/3" : "w-full"}`} />
+              </motion.figure>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </Frame>
-  );
-}
-function SwipeDemo() {
-  const [done, setDone] = useState(false);
-  return (
-    <div className="relative h-12 w-full overflow-hidden rounded-full bg-[#262626]">
-      <motion.div className="absolute inset-y-0 left-0 rounded-full bg-amber/90" animate={{ width: done ? "100%" : 48 }} transition={{ duration: 0.5 }} />
-      <span className="absolute inset-0 grid place-items-center text-[13px] text-white/50">{done ? "" : "Swipe to approve"}</span>
-      <motion.button drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.9} onDragEnd={(_, i) => { if (i.offset.x > 80) setDone(true); }} onClick={() => setDone((d) => !d)}
-        aria-label="Swipe demo" className="absolute left-0 top-0 grid size-12 place-items-center rounded-full bg-amber text-black" animate={{ opacity: done ? 0 : 1 }}>
-        {done ? <Check size={18} /> : <ChevronRight size={20} />}
-      </motion.button>
-      {done && <button onClick={() => setDone(false)} className="absolute inset-0 grid place-items-center text-[13px] font-semibold text-black"><span className="flex items-center gap-1"><Check size={14} />Approved · tap to reset</span></button>}
-    </div>
   );
 }
 

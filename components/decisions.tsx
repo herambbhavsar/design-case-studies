@@ -15,7 +15,7 @@ function Phone({ pos }: { pos: Pos }) {
   const scr = decisions[pos.s];
   const ft = pos.f !== null ? scr.features[pos.f] : null;
   return (
-    <div className="relative mx-auto h-full max-h-[78vh] w-auto" style={{ aspectRatio: "332 / 724" }}>
+    <div className="relative mx-auto h-full max-h-[78vh] w-auto" style={{ aspectRatio: /\/amount\.jpg/.test(scr.image) ? "713 / 1590" : "713 / 1561" }}>
       <div className="absolute inset-0 overflow-hidden rounded-[34px] bg-[#111] shadow-[0_40px_90px_-30px_rgba(0,0,0,.45)] ring-[6px] ring-[#1b1b1b]">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.img key={scr.image} src={scr.image} alt={scr.name} className="absolute inset-0 h-full w-full object-cover"
