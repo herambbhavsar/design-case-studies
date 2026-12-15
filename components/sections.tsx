@@ -197,10 +197,17 @@ export function Teardown({ s }: { s: Of<"teardown"> }) {
     }>
       <div className="grid h-full gap-8 @4xl:grid-cols-[minmax(0,330px)_1fr]">
         <div className="relative mx-auto h-[560px] w-[270px] @4xl:h-full @4xl:w-full">
-          <AnimatePresence mode="wait">
-            <motion.img key={st.image} src={st.image} alt={st.name} initial={{ opacity: 0, x: 30, rotate: 2 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -30, rotate: -2 }}
-              transition={{ duration: 0.3 }} className="absolute inset-0 m-auto max-h-full rounded-[14px] object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] ring-1 ring-white/10" />
-          </AnimatePresence>
+          {/* Phone frame: black bezel, the screenshot changes inside it */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="h-full max-h-[700px] rounded-[38px] bg-black p-[9px] shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] ring-1 ring-white/20" style={{ aspectRatio: "342 / 742" }}>
+              <div className="relative h-full w-full overflow-hidden rounded-[29px] bg-[#0b0b0b]">
+                <AnimatePresence initial={false}>
+                  <motion.img key={st.image} src={st.image} alt={st.name} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }}
+                    transition={{ duration: 0.3 }} className="absolute inset-0 h-full w-full object-cover object-top" />
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
         </div>
         <div className="flex min-h-0 flex-col">
           <div className="flex items-center gap-4">
@@ -256,14 +263,14 @@ export function Scores({ s }: { s: Of<"scores"> }) {
         {s.criteria.map((c, ci) => (
           <div key={c} className="grid items-center gap-6 @3xl:grid-cols-[260px_1fr]">
             <div className="text-[24px] font-medium">{c}</div>
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               {wallets.map((w, k) => (
                 <div key={w.key} className={`flex items-center gap-3 transition ${focus !== null && focus !== k ? "opacity-20" : ""}`}>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-paper">
                     <motion.div className="h-full rounded-full" style={{ background: w.color }} initial={{ width: 0 }}
                       animate={{ width: seen ? `${(w.scores[ci] / 5) * 100}%` : 0 }} transition={{ duration: 0.9, delay: ci * 0.15 + k * 0.08 }} />
                   </div>
-                  <span className="w-10 font-mono text-[15px] text-mute">{w.scores[ci]}/5</span>
+                  <span className="w-10 font-mono text-[12px] leading-none text-mute">{w.scores[ci]}/5</span>
                 </div>
               ))}
             </div>
