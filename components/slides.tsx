@@ -321,7 +321,8 @@ function Cards({ s }: { s: Of<"cards"> }) {
 function End({ s }: { s: Of<"end"> }) {
   const p = usePresent();
   return (
-    <div className={`grain @container flex w-full flex-col justify-center ${p ? "h-full px-24" : "mx-auto max-w-6xl px-5 py-28 md:px-8"}`}>
+    <div className={`grain w-full ${p ? "h-full" : ""}`}>
+    <div className={`@container flex w-full flex-col justify-center ${p ? "h-full px-24" : "mx-auto max-w-6xl px-5 py-28 md:px-8"}`}>
       <motion.div initial={{ opacity: 0, y: 30 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1, y: 0 }} className={`font-semibold tracking-tight ${p ? "text-[130px] leading-none" : "text-[56px] leading-none md:text-[96px]"}`}>{s.title}</motion.div>
       <p className="mt-6 max-w-2xl text-[22px] text-mute">{s.text}</p>
       <div className="mt-12 flex flex-wrap gap-x-10 gap-y-3 text-[17px]">
@@ -329,6 +330,7 @@ function End({ s }: { s: Of<"end"> }) {
         <a className="underline decoration-amber underline-offset-4" href="https://www.linkedin.com/in/heramb-bhavsar" target="_blank">LinkedIn</a>
         <a className="underline decoration-amber underline-offset-4" href={project.behance} target="_blank">Behance</a>
       </div>
+    </div>
     </div>
   );
 }
