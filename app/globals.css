@@ -135,3 +135,7 @@ body::after {
 }
 }
 
+
+/* Showcase film in full screen */
+.showreel-video:fullscreen, .showreel-video:-webkit-full-screen { background: #000 !important; object-fit: contain; width: 100%; height: 100%; aspect-ratio: auto; }
+.showreel-video::backdrop { background: #000; }

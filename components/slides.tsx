@@ -13,6 +13,7 @@ import { Decks } from "./Decks";
 import { StickyNotes } from "./Sticky";
 import { UserFlow } from "./UserFlow";
 import { Fit } from "./Fit";
+import { ShowcaseVideo } from "./ShowcaseVideo";
 import { Brief, Arc, Wallets, Teardown, Scores, Tradeoff, Community, Personas, Hypotheses, Flow, Screens, Components } from "./sections";
 
 export { ModeCtx };
@@ -40,6 +41,13 @@ export function SlideView({ s }: { s: Slide }) {
     case "evolution": return <Evolution s={s} />;
     case "decisions": return <Decisions s={s} />;
     case "fit": return <Fit s={s} />;
+    case "film": return (
+      <div className="mx-auto max-w-6xl px-5 pb-16 md:px-8 md:pb-24">
+        <div className="overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)] ring-1 ring-line">
+          <ShowcaseVideo src={project.film.src} srcMobile={project.film.srcMobile} poster={project.film.poster} title="Coin Up" />
+        </div>
+      </div>
+    );
     case "screens": return <Screens s={s} />;
     case "components": return <Components s={s} />;
     case "decks": return <Decks s={s} />;

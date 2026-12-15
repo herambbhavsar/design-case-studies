@@ -68,6 +68,7 @@ export type Slide = Base &
     | { kind: "tech"; text: string }
     | { kind: "cards"; items: { title: string; text: string; tag?: string }[]; foot?: string }
     | { kind: "fit"; bridges: { from: string; image: string; to: string; principle: string; at: string }[]; role: { ask: string; proof: string; at: string[] }[]; why: { title: string; proof: string }[]; honest: string }
+    | { kind: "film" }
     | { kind: "end"; text: string }
   );
 
@@ -76,7 +77,7 @@ export const project = {
   title: "Coin Up",
   tagline: "3-week Bitcoin wallet UX process · benchmark → research → first Lightning payment",
   cover: W3("home"),
-  film: { src: `${BASE}videos/coinup-1080.mp4`, poster: `${BASE}videos/coinup-poster.jpg` },
+  film: { src: `${BASE}videos/coinup-1080.mp4`, srcMobile: `${BASE}videos/coinup-720.mp4`, poster: `${BASE}videos/coinup-poster.jpg` },
   behance: "https://www.behance.net/gallery/256743707/COIN-UP-UI-UX-First-lightning-payment",
 };
 
@@ -222,6 +223,10 @@ export const slides: Slide[] = [
       "Three weeks, three assignments, one story: benchmark, understand, design.",
       "Promise a live prototype at the end.",
     ],
+  },
+  {
+    id: "film", chapter: "Intro", kind: "film", secs: 60,
+    notes: ["Let the film run while you introduce the project; Full screen plays it with sound."],
   },
   {
     id: "brief", chapter: "Intro", kind: "brief", secs: 40,
