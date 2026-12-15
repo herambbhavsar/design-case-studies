@@ -8,6 +8,7 @@ import { project, img } from "@/content/coinup";
 import { Frame, ModeCtx, usePresent } from "./frame";
 import { Prototype } from "./Prototype";
 import { Lightning } from "./Lightning";
+import { Decisions } from "./decisions";
 import { Brief, Arc, Wallets, Teardown, Scores, Tradeoff, Community, Personas, Hypotheses, Flow, Screens, Components } from "./sections";
 
 export { ModeCtx };
@@ -33,6 +34,7 @@ export function SlideView({ s }: { s: Slide }) {
     case "matrix": return <Matrix s={s} />;
     case "flow": return <Flow s={s} />;
     case "evolution": return <Evolution s={s} />;
+    case "decisions": return <Decisions s={s} />;
     case "screens": return <Screens s={s} />;
     case "components": return <Components s={s} />;
     case "edges": return <Edges s={s} />;
@@ -49,7 +51,7 @@ function Cover({ s }: { s: Of<"cover"> }) {
     <div className={`grain @container relative flex w-full overflow-hidden ${p ? "h-full items-center px-24" : "mx-auto max-w-6xl px-5 pb-16 pt-28 md:px-8"}`}>
       <div className={`grid w-full items-center gap-12 ${p ? "grid-cols-[1.15fr_1fr]" : "md:grid-cols-[1.15fr_1fr]"}`}>
         <div>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.2em] text-amber">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.2em] text-accent">
             <span className="size-2 rounded-full bg-amber" /> {project.title} · UX case study
           </motion.div>
           <h1 className={`font-semibold tracking-tight ${p ? "text-[78px] leading-[0.98]" : "text-[40px] leading-[1.02] md:text-[64px]"}`}>
@@ -83,7 +85,7 @@ function Cover({ s }: { s: Of<"cover"> }) {
 
 function Count({ to }: { to: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref);
+  const inView = useInView(ref, { once: true });
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!inView) return;
@@ -101,7 +103,7 @@ function Stats({ s }: { s: Of<"stats"> }) {
     <Frame s={s}>
       <div className="grid h-full gap-4 @3xl:grid-cols-3">
         {s.items.map((it, n) => (
-          <motion.div key={it.label} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: n * 0.15 }}
+          <motion.div key={it.label} initial={{ opacity: 0, y: 30 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: n * 0.15 }}
             className={`flex flex-col rounded-3xl p-8 ${n === 2 ? "bg-amber text-black" : "bg-card"}`}>
             <div className={`font-semibold tracking-tight ${p ? "text-[150px] leading-none" : "text-[90px] leading-none"}`}><Count to={it.value} />%</div>
             <div className="mt-6 text-[26px] font-semibold leading-tight">{it.label}</div>
@@ -118,7 +120,7 @@ function Problems({ s }: { s: Of<"problems"> }) {
   return (
     <Frame s={s}>
       <div className="flex h-full flex-col gap-6">
-        <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="max-w-5xl rounded-2xl border-l-4 border-amber bg-card px-6 py-4 text-[24px] leading-snug">
+        <motion.p initial={{ opacity: 0 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1 }} className="max-w-5xl rounded-2xl border-l-4 border-amber bg-card px-6 py-4 text-[24px] leading-snug">
           <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-amber">HMW · </span>{s.statement}
         </motion.p>
         <div className="grid flex-1 grid-cols-1 gap-3 @2xl:grid-cols-2 @5xl:grid-cols-3">
@@ -126,7 +128,7 @@ function Problems({ s }: { s: Of<"problems"> }) {
             const on = open.has(n);
             return (
               <button key={it.title} onClick={() => setOpen((o) => { const x = new Set(o); if (x.has(n)) x.delete(n); else x.add(n); return x; })}
-                className={`relative flex min-h-[120px] flex-col justify-between rounded-2xl p-5 text-left transition ${on ? "bg-amber text-black" : "bg-card hover:bg-line"}`}>
+                className={`relative flex min-h-[120px] flex-col justify-between rounded-2xl p-5 text-left transition ${on ? "bg-amber text-black" : "bg-card hover:bg-[#efebe3]"}`}>
                 <div className={`font-mono text-[12px] ${on ? "text-black/60" : "text-dim"}`}>0{n + 1} · {on ? "design answer" : "friction"}</div>
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div key={on ? "a" : "q"} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-[23px] font-semibold leading-tight">
@@ -155,15 +157,15 @@ function Journey({ s }: { s: Of<"journey"> }) {
       <div className="flex h-full flex-col gap-4">
         <div className="rounded-3xl bg-card px-2 pt-4">
           <svg viewBox={`0 0 ${W} ${H + 44}`} className="w-full">
-            <text x={14} y={36} fontSize={13} fill="#5f5c56">confident</text>
-            <text x={14} y={H - 14} fontSize={13} fill="#5f5c56">anxious</text>
-            <motion.path d={d} fill="none" stroke="#f7a00b" strokeWidth={4} strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} transition={{ duration: 1.4 }} />
+            <text x={14} y={36} fontSize={13} fill="#8f8b83">confident</text>
+            <text x={14} y={H - 14} fontSize={13} fill="#8f8b83">anxious</text>
+            <motion.path d={d} fill="none" stroke="#f7a00b" strokeWidth={4} strokeLinecap="round" initial={{ pathLength: 0 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ pathLength: 1 }} transition={{ duration: 1.4 }} />
             {pts.map((pt, n) => (
               <g key={n} onClick={() => setI(n)} className="cursor-pointer">
-                <line x1={pt.x} x2={pt.x} y1={pt.y} y2={H + 10} stroke={n === i ? "#f7a00b" : "#262626"} strokeDasharray="4 5" />
-                <circle cx={pt.x} cy={pt.y} r={n === i ? 24 : 18} fill={n === i ? "#f7a00b" : "#1f1f1f"} stroke="#f7a00b" strokeWidth={2} />
+                <line x1={pt.x} x2={pt.x} y1={pt.y} y2={H + 10} stroke={n === i ? "#f7a00b" : "#e2ddd2"} strokeDasharray="4 5" />
+                <circle cx={pt.x} cy={pt.y} r={n === i ? 24 : 18} fill={n === i ? "#f7a00b" : "#ffffff"} stroke="#f7a00b" strokeWidth={2} />
                 <text x={pt.x} y={pt.y + 7} textAnchor="middle" fontSize={20} fill={n === i ? "#000" : "#f7a00b"}>{face(s.stages[n].mood)}</text>
-                <text x={pt.x} y={H + 36} textAnchor="middle" fontSize={16} fontWeight={n === i ? 600 : 400} fill={n === i ? "#f4f1ea" : "#9a968e"}>{s.stages[n].name}</text>
+                <text x={pt.x} y={H + 36} textAnchor="middle" fontSize={16} fontWeight={n === i ? 600 : 400} fill={n === i ? "#141414" : "#8f8b83"}>{s.stages[n].name}</text>
               </g>
             ))}
           </svg>
@@ -181,7 +183,7 @@ function Journey({ s }: { s: Of<"journey"> }) {
 
 function Matrix({ s }: { s: Of<"matrix"> }) {
   const [r, setR] = useState<number | null>(null);
-  const tone = ["bg-card", "bg-bad/10 text-[#ffb4ad]", "bg-good/10 text-[#a6efc4]"];
+  const tone = ["bg-card", "bg-bad/10 text-[#b8302a]", "bg-good/10 text-[#127a44]"];
   return (
     <Frame s={s}>
       <div className="flex h-full flex-col gap-3">
@@ -191,7 +193,7 @@ function Matrix({ s }: { s: Of<"matrix"> }) {
         <div className="flex flex-1 flex-col gap-3">
           {s.rows.map((row, n) => (
             <motion.button key={n} onMouseEnter={() => setR(n)} onMouseLeave={() => setR(null)} onClick={() => setR(n)}
-              initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: n * 0.15 }}
+              initial={{ opacity: 0, x: -30 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: n * 0.15 }}
               className={`grid flex-1 grid-cols-3 gap-3 text-left transition ${r !== null && r !== n ? "opacity-25" : ""}`}>
               {row.map((cell, k) => (
                 <div key={k} className={`relative flex items-center rounded-2xl p-5 text-[18px] font-medium @3xl:p-6 @3xl:text-[26px] ${tone[k]}`}>
@@ -239,16 +241,16 @@ function Edges({ s }: { s: Of<"edges"> }) {
             </button>
           ))}
         </div>
-        <div className="relative flex min-h-[420px] items-end justify-center overflow-hidden rounded-[36px] bg-[#0f0f0f] ring-1 ring-white/10">
-          <div className="absolute inset-x-0 top-10 text-center text-[13px] text-dim">Coin Up · error sheet</div>
+        <div className="relative flex min-h-[420px] items-end justify-center overflow-hidden rounded-[36px] bg-[#141414] ring-1 ring-white/10">
+          <div className="absolute inset-x-0 top-10 text-center text-[13px] text-white/40">Coin Up · error sheet</div>
           <AnimatePresence mode="wait">
             <motion.div key={i} initial={{ y: 260 }} animate={{ y: 0 }} exit={{ y: 260 }} transition={{ type: "spring", damping: 24 }}
-              className="w-full rounded-t-[32px] bg-[#1b1b1b] p-8 pb-10">
+              className="w-full rounded-t-[32px] bg-[#1b1b1b] p-8 pb-10 text-white">
               <div className="grid size-14 place-items-center rounded-full bg-bad/20 text-bad"><AlertCircle size={28} /></div>
               <div className="mt-4 text-[28px] font-semibold">{it.name}</div>
               <div className="mt-2 text-[19px] leading-relaxed text-white/70">{it.message}</div>
               <div className="mt-6 rounded-2xl bg-amber py-4 text-center text-[18px] font-semibold text-black">{it.action}</div>
-              <div className="mt-4 flex items-center justify-center gap-2 text-[15px] text-[#a6efc4]"><CornerDownLeft size={16} />returns to {it.back}</div>
+              <div className="mt-4 flex items-center justify-center gap-2 text-[15px] text-[#7fe0a8]"><CornerDownLeft size={16} />returns to {it.back}</div>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -261,7 +263,7 @@ function ProtoSlide({ s }: { s: Of<"prototype"> }) {
   const p = usePresent();
   const head = (
     <div>
-      <div className="mb-3 font-mono text-[13px] uppercase tracking-[0.2em] text-amber">{s.label}</div>
+      <div className="mb-3 font-mono text-[13px] uppercase tracking-[0.2em] text-accent">{s.label}</div>
       <h2 className={`font-semibold tracking-tight ${p ? "text-[52px] leading-[1.02]" : "text-[34px] leading-[1.05] md:text-[48px]"}`}>{s.title}</h2>
       <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-mute">{s.text}</p>
     </div>
@@ -279,7 +281,7 @@ function Cards({ s }: { s: Of<"cards"> }) {
       <div className="flex h-full flex-col">
         <div className={`grid flex-1 gap-3 @2xl:grid-cols-2 ${s.items.length > 4 ? "@5xl:grid-cols-3" : ""}`}>
           {s.items.map((c, n) => (
-            <motion.div key={c.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: n * 0.08 }} whileHover={{ y: -4 }}
+            <motion.div key={c.title} initial={{ opacity: 0, y: 20 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: n * 0.08 }} whileHover={{ y: -4 }}
               className="flex min-h-[140px] flex-col rounded-2xl bg-card p-6">
               <div className="font-mono text-[12px] text-amber">{c.tag ?? `0${n + 1}`}</div>
               <div className="mt-auto pt-6 text-[26px] font-semibold leading-tight">{c.title}</div>
@@ -297,7 +299,7 @@ function End({ s }: { s: Of<"end"> }) {
   const p = usePresent();
   return (
     <div className={`grain @container flex w-full flex-col justify-center ${p ? "h-full px-24" : "mx-auto max-w-6xl px-5 py-28 md:px-8"}`}>
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} className={`font-semibold tracking-tight ${p ? "text-[130px] leading-none" : "text-[56px] leading-none md:text-[96px]"}`}>{s.title}</motion.div>
+      <motion.div initial={{ opacity: 0, y: 30 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1, y: 0 }} className={`font-semibold tracking-tight ${p ? "text-[130px] leading-none" : "text-[56px] leading-none md:text-[96px]"}`}>{s.title}</motion.div>
       <p className="mt-6 max-w-2xl text-[22px] text-mute">{s.text}</p>
       <div className="mt-12 flex flex-wrap gap-x-10 gap-y-3 text-[17px]">
         <span>herambbhavsar7@gmail.com</span>

@@ -16,7 +16,7 @@ export function Frame({ s, children, right }: { s: Slide; children: React.ReactN
       {(s.label || s.title) && (
         <div className={`flex items-end justify-between gap-6 ${p ? "mb-8 shrink-0" : "mb-10"}`}>
           <div>
-            {s.label && <div className="mb-3 font-mono text-[13px] uppercase tracking-[0.2em] text-amber">{s.label}</div>}
+            {s.label && <div className="mb-3 font-mono text-[13px] uppercase tracking-[0.2em] text-accent">{s.label}</div>}
             {s.title && <h2 className={`max-w-4xl font-semibold tracking-tight ${p ? "text-[56px] leading-[1.02]" : "text-[32px] leading-[1.05] md:text-[46px]"}`}>{s.title}</h2>}
           </div>
           {right}
@@ -28,6 +28,6 @@ export function Frame({ s, children, right }: { s: Slide; children: React.ReactN
 }
 
 export const Chip = ({ children, tone = "mute", className = "" }: { children: React.ReactNode; tone?: "mute" | "good" | "bad" | "amber"; className?: string }) => {
-  const c = { mute: "bg-card text-mute", good: "bg-good/15 text-[#8ff0b5]", bad: "bg-bad/15 text-[#ffaaa3]", amber: "bg-amber/15 text-sun" }[tone];
+  const c = { mute: "bg-card text-mute", good: "bg-good/15 text-[#127a44]", bad: "bg-bad/15 text-[#b8302a]", amber: "bg-amber/15 text-accent" }[tone];
   return <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] ${c} ${className}`}>{children}</span>;
 };

@@ -60,6 +60,7 @@ export type Slide = Base &
     | { kind: "flow" }
     | { kind: "evolution"; tabs: { name: string; image: string }[] }
     | { kind: "screens"; items: { name: string; image: string; principle: string; instead: string; chose: string; trace: Trace[] }[] }
+    | { kind: "decisions" }
     | { kind: "components" }
     | { kind: "edges"; items: { name: string; message: string; action: string; back: string }[] }
     | { kind: "prototype"; text: string }
@@ -119,6 +120,86 @@ export const wallets: Wallet[] = [
       { name: "Dashboard", image: W1("zeus-dashboard"), pins: [{ t: "Lightning / on-chain split", good: true }, { t: "Unknown nav icons" }] },
       { name: "Config", image: W1("zeus-config"), pins: [{ t: "Overwhelming settings" }] },
       { name: "Backup", image: W1("zeus-backup-warning"), pins: [{ t: "Clear risk warning", good: true }] },
+    ],
+  },
+];
+
+
+// ── Screen-by-screen design decisions ─────────────────────
+// box = [x, y, w, h] in % of the screen image: where the feature sits.
+export type Feature = { name: string; box: [number, number, number, number]; what: string; why: string; principle: string; rejected?: string; trace: Trace[] };
+export type ScreenD = { name: string; image: string; goal: string; features: Feature[] };
+export const decisions: ScreenD[] = [
+  {
+    name: "Home", image: W3("home"), goal: "Orient a first-timer: what do I have, what can I do?",
+    features: [
+      { name: "Balance card with privacy toggle", box: [2, 11, 96, 27], what: "Total balance in USD, one-tap eye icon hides it.", why: "People open wallets in public. Hiding the balance must be instant, not buried in settings.", principle: "User control & privacy", rejected: "Privacy setting inside Settings", trace: ["P1"] },
+      { name: "Primary actions", box: [2, 39, 96, 8], what: "Receive · Send · Swap as equal, large targets.", why: "Kept the one pattern every benchmarked wallet got right: the main task is one tap away.", principle: "Fitts's law · clear primary action", trace: ["T1"] },
+      { name: "In-flow learning card", box: [3, 48, 94, 12], what: "“Introduction to Bitcoin”, dismissible.", why: "Week 1 showed learning lives in help centres no one opens. Here it sits where the user already is, and closes in one tap.", principle: "Progressive disclosure", rejected: "External help centre", trace: ["T2", "H1", "H6"] },
+      { name: "Balance split by network", box: [3, 65, 94, 24], what: "On-chain and Lightning listed separately with sats + USD.", why: "Network confusion was the #1 pain point. Showing two kinds of money at a calm moment makes the later choice feel familiar.", principle: "Mental model building", rejected: "One combined balance", trace: ["P1", "T3"] },
+    ],
+  },
+  {
+    name: "Select network", image: W3("network"), goal: "Make the first decision point understandable.",
+    features: [
+      { name: "“What should I pick?” guidance", box: [3, 22, 94, 11], what: "Micro-explanation right above the options.", why: "Help appears at the exact moment of doubt, then can be dismissed by experts.", principle: "Contextual micro-education", rejected: "Onboarding tour", trace: ["H6", "T2"] },
+      { name: "Three explicit options", box: [3, 34, 94, 22], what: "Lightning · On-chain · Liquid with consistent icons.", why: "An explicit choice teaches what the user is doing; icons match the home screen so the model carries over.", principle: "Consistency & standards", rejected: "Hidden auto-selection", trace: ["P1", "H5"] },
+      { name: "Search / paste shortcut", box: [3, 14, 94, 7], what: "Experienced users can paste and skip ahead.", why: "Beginners get guidance, experts aren't slowed down: one flow serves Aditi and Vijay.", principle: "Flexibility & efficiency", trace: ["H1"] },
+    ],
+  },
+  {
+    name: "Select recipient", image: W3("recipient"), goal: "Remove the fear of sending to the wrong address.",
+    features: [
+      { name: "Saved addresses with names", box: [3, 25, 94, 31], what: "Initial avatars + human names for past recipients.", why: "A name is checkable at a glance; a 40-character address is not. One wrong character loses money.", principle: "Recognition over recall", rejected: "Typing the address", trace: ["P2"] },
+      { name: "Paste field", box: [3, 14, 94, 7], what: "Paste an address or invoice directly.", why: "Copy-paste is how people actually move addresses; typing is the risk.", principle: "Error prevention", trace: ["P2"] },
+      { name: "Scan shortcut", box: [86, 9, 12, 6], what: "QR scanner always in the top-right.", why: "Scanning removes typing entirely; same position on every send screen.", principle: "Consistency · error prevention", trace: ["P2"] },
+    ],
+  },
+  {
+    name: "Scan QR", image: W3("scan"), goal: "Capture the recipient without typing.",
+    features: [
+      { name: "Camera frame", box: [10, 30, 80, 41], what: "Large guide frame over the live camera.", why: "Clear target area makes scanning succeed first time; an invalid code gets a recovery sheet.", principle: "Affordance · error prevention", trace: ["P2", "H2"] },
+      { name: "Full-width Cancel", box: [8, 88, 84, 6], what: "Large escape at the bottom, in thumb reach.", why: "The user must always be able to back out of a camera view.", principle: "User control & freedom", trace: ["H5"] },
+    ],
+  },
+  {
+    name: "Enter amount", image: W3("amount"), goal: "Avoid the wrong amount.",
+    features: [
+      { name: "Primary value + live conversion", box: [10, 27, 80, 11], what: "Big amount in sats, USD underneath, swap icon.", why: "Beginners judge value in dollars, Bitcoin users think in sats. Both always visible lets anyone sanity-check.", principle: "Match between system & real world", rejected: "Sats only", trace: ["T3"] },
+      { name: "Balance pill + Max", box: [24, 54, 54, 7], what: "Available balance shown, Max fills it.", why: "The limit is visible before the mistake, and Max removes manual maths.", principle: "Visibility of constraints", trace: ["P2"] },
+      { name: "Numeric keypad", box: [4, 63, 92, 22], what: "Custom keypad, digits only.", why: "Invalid input is impossible; big keys reduce mis-taps.", principle: "Error prevention · Fitts's law", trace: ["H5"] },
+      { name: "Continue only when valid", box: [4, 86, 92, 7], what: "Button stays disabled at 0 or over balance.", why: "The system blocks the error instead of reporting it later.", principle: "Constraints", trace: ["H2"] },
+    ],
+  },
+  {
+    name: "Review", image: W3("review"), goal: "Full visibility before the irreversible step.",
+    features: [
+      { name: "Sheet keeps context", box: [0, 0, 100, 32], what: "Review slides up over the dimmed amount screen.", why: "The user never loses where they came from; one step back is obvious.", principle: "Context preservation", trace: ["H5"] },
+      { name: "Amount as hero", box: [25, 35, 50, 18], what: "Network icon + amount largest on screen.", why: "The one number that matters most gets the strongest hierarchy.", principle: "Visual hierarchy", trace: ["P2"] },
+      { name: "Transparent details", box: [4, 56, 92, 24], what: "To · Network · Fee · Est. time, with fee info icon.", why: "No surprises: Lightning shows 'Instant', fees are explained inline instead of hidden.", principle: "Visibility of system status", rejected: "Fees after sending", trace: ["H4", "T1", "H6"] },
+      { name: "Swipe to approve", box: [4, 88, 92, 7], what: "A swipe, not a tap, sends the payment.", why: "The only irreversible action gets a deliberate gesture that can't happen by accident. Trade-off: needs a hold-to-confirm fallback for accessibility.", principle: "Error prevention for irreversible actions", rejected: "Send button / confirm pop-up", trace: ["H4", "P2"] },
+    ],
+  },
+  {
+    name: "Add note", image: W3("review-note"), goal: "Give the payment context.",
+    features: [
+      { name: "Optional note", box: [4, 80, 92, 6], what: "“First Bitcoin Payment”, saved with the transaction.", why: "Users wanted to remember what a payment was for; optional so it never blocks the flow.", principle: "User control", trace: ["H5"] },
+      { name: "Swipe completion state", box: [4, 87, 92, 8], what: "Track fills orange as you swipe.", why: "Continuous feedback shows the gesture is working and almost done.", principle: "Feedback", trace: ["P3"] },
+    ],
+  },
+  {
+    name: "Sending", image: W3("sending"), goal: "Instant must still feel real.",
+    features: [
+      { name: "Live status", box: [20, 66, 60, 20], what: "Animated plane + “Sending…”", why: "Lightning is so fast it can feel like nothing happened. A short, meaningful status builds trust.", principle: "Visibility of system status", rejected: "Jump straight to done", trace: ["P3"] },
+      { name: "“You can safely close this screen”", box: [15, 86, 70, 4], what: "One line of reassurance.", why: "Answers the anxious question before it's asked: will leaving break my payment?", principle: "Reassuring microcopy", trace: ["H4"] },
+    ],
+  },
+  {
+    name: "Success", image: W3("success"), goal: "End on the highest point of the journey.",
+    features: [
+      { name: "Clear success state", box: [20, 27, 60, 30], what: "Large check + “Payment successfully sent”.", why: "The journey map ends here: confidence should peak, so the confirmation is unmistakable.", principle: "Closure", rejected: "Small toast", trace: ["P3"] },
+      { name: "Proof: Tx ID + receipt", box: [4, 66, 92, 11], what: "Copy the ID, open the receipt.", why: "Users need proof of payment; it's one tap, not buried in history.", principle: "Recoverability · trust", trace: ["H4"] },
+      { name: "Save address", box: [4, 79, 92, 7], what: "Save this recipient for next time.", why: "Closes the loop: the next payment uses recognition (saved name) instead of an address.", principle: "Learnability over time", trace: ["P2"] },
     ],
   },
 ];
@@ -339,27 +420,18 @@ export const slides: Slide[] = [
     notes: ["Paper first: cheap to change the order of steps.", "Same 10 steps, more fidelity."],
   },
   {
-    id: "screens", chapter: "Design", kind: "screens", secs: 150,
-    label: "UI decisions", title: "Every screen has a reason",
-    items: [
-      { name: "Home", image: W3("home"), principle: "Mental model", instead: "One combined balance", chose: "Lightning & on-chain shown apart", trace: ["P1", "T2"] },
-      { name: "Network", image: W3("network"), principle: "Progressive disclosure", instead: "Onboarding tour", chose: "Dismissible guidance card", trace: ["H6", "H1", "T2"] },
-      { name: "Recipient", image: W3("recipient"), principle: "Recognition over recall", instead: "Type an address", chose: "Saved names + paste", trace: ["P2"] },
-      { name: "Scan", image: W3("scan"), principle: "Error prevention", instead: "Manual entry", chose: "QR scan", trace: ["P2", "H2"] },
-      { name: "Amount", image: W3("amount"), principle: "Match the real world", instead: "Sats only", chose: "USD ⇄ sats + Max", trace: ["T3"] },
-      { name: "Review", image: W3("review"), principle: "Visibility before commitment", instead: "Send button", chose: "Full review + swipe", trace: ["H4", "P2"] },
-      { name: "Note", image: W3("review-note"), principle: "User control", instead: "No context", chose: "Optional note", trace: ["H5"] },
-      { name: "Sending", image: W3("sending"), principle: "System status", instead: "Jump to done", chose: "Live status · safe to close", trace: ["P3"] },
-      { name: "Success", image: W3("success"), principle: "Closure", instead: "Toast only", chose: "Tx ID · receipt · save", trace: ["P3", "H4"] },
-    ],
+    id: "decisions", chapter: "Design", kind: "decisions", secs: 360,
+    label: "UI design decisions", title: "Screen by screen, feature by feature",
     notes: [
-      "Click through the screens. For each: the principle, what I rejected, what I chose, and the evidence tags from weeks 1–3.",
-      "Strongest story: Review. The one irreversible step gets a deliberate gesture (swipe) after full visibility.",
-      "Raise the swipe accessibility trade-off yourself: a hold-to-confirm fallback is needed.",
+      "Scroll slowly: the phone stays pinned and the feature being discussed lights up.",
+      "For each feature say: what it does, why (the evidence), the principle, and what you rejected.",
+      "Strongest stories: balance split (P1), guidance card (T2/H6), saved names (recognition over recall), swipe to approve (irreversible action).",
+      "Raise the swipe accessibility trade-off yourself.",
     ],
     ask: [
       { q: "Isn't swipe bad for accessibility?", a: "On its own, yes. It needs a hold-to-confirm alternative and screen-reader support. I'd add that before shipping." },
       { q: "Why not auto-detect the network?", a: "Good next step: invoices and addresses identify the network. I kept an explicit choice because the brief was about first-timers understanding what they do." },
+      { q: "How did you decide the order of screens?", a: "One decision per screen, ordered by the task analysis: network → recipient → amount → review. Paper wireframes let me test the order cheaply first." },
     ],
   },
   {

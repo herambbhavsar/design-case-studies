@@ -15,7 +15,7 @@ type Of<K extends Slide["kind"]> = Extract<Slide, { kind: K }>;
 /** Replays an entrance each time the element scrolls into view. */
 function useSeen<T extends Element>(amount = 0.4) {
   const ref = useRef<T>(null);
-  const seen = useInView(ref, { amount });
+  const seen = useInView(ref, { amount, once: true });
   return [ref, seen] as const;
 }
 
@@ -68,17 +68,17 @@ export function Arc({ s }: { s: Of<"arc"> }) {
         <div className="relative">
           <svg viewBox="0 0 1200 220" className="w-full">
             {[["M20 110 L220 20 L420 110 L220 200 Z", 0], ["M420 110 L620 20 L820 110 L620 200 Z", 1], ["M820 110 L1000 20 L1180 110 L1000 200 Z", 2]].map(([d, k]) => (
-              <motion.path key={k as number} d={d as string} fill={i === k ? "rgba(247,160,11,.12)" : "rgba(255,255,255,.02)"} stroke={i === k ? "#f7a00b" : "#333"} strokeWidth={2.5}
+              <motion.path key={k as number} d={d as string} fill={i === k ? "rgba(247,160,11,.14)" : "#ffffff"} stroke={i === k ? "#f7a00b" : "#d8d3c8"} strokeWidth={2.5}
                 initial={{ pathLength: 0 }} animate={seen ? { pathLength: 1 } : {}} transition={{ duration: 1, delay: (k as number) * 0.35 }} />
             ))}
             {["Discover · diverge", "Define · converge", "Develop → Deliver"].map((t, k) => (
-              <text key={t} x={220 + k * 400 - (k === 2 ? 20 : 0)} y={116} textAnchor="middle" fontSize={20} fill={i === k ? "#ffc94d" : "#5f5c56"} fontWeight={600}>{t}</text>
+              <text key={t} x={220 + k * 400 - (k === 2 ? 20 : 0)} y={116} textAnchor="middle" fontSize={20} fill={i === k ? "#9a5400" : "#8f8b83"} fontWeight={600}>{t}</text>
             ))}
           </svg>
         </div>
         <div className="grid grid-cols-3 gap-3">
           {s.weeks.map((wk, k) => (
-            <button key={wk.name} onClick={() => setI(k)} className={`rounded-2xl p-5 text-left transition ${k === i ? "bg-amber text-black" : "bg-card hover:bg-line"}`}>
+            <button key={wk.name} onClick={() => setI(k)} className={`rounded-2xl p-5 text-left transition ${k === i ? "bg-amber text-black" : "bg-card hover:bg-[#efebe3]"}`}>
               <div className={`font-mono text-[12px] ${k === i ? "text-black/60" : "text-dim"}`}>{wk.name} · {wk.phase}</div>
               <div className="mt-2 text-[28px] font-semibold">{wk.verb}</div>
             </button>
@@ -111,11 +111,11 @@ function Ring({ v, max = 5, color, size = 84, label }: { v: number; max?: number
   const r = size / 2 - 7, c = 2 * Math.PI * r;
   return (
     <svg ref={ref} width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#262626" strokeWidth={7} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#ece8df" strokeWidth={7} />
       <motion.circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={7} strokeLinecap="round" strokeDasharray={c}
         initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: seen ? c * (1 - v / max) : c }} transition={{ duration: 1.1, ease: "easeOut" }}
         transform={`rotate(-90 ${size / 2} ${size / 2})`} />
-      <text x="50%" y="54%" textAnchor="middle" fontSize={size * 0.24} fontWeight={700} fill="#f4f1ea">{label}</text>
+      <text x="50%" y="54%" textAnchor="middle" fontSize={size * 0.24} fontWeight={700} fill="#141414">{label}</text>
     </svg>
   );
 }
@@ -146,7 +146,7 @@ export function Wallets({ s }: { s: Of<"wallets"> }) {
             <AnimatePresence>
               {hover === i && (
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}
-                  className="absolute inset-x-4 bottom-4 rounded-2xl bg-black/85 p-4 text-[15px] backdrop-blur">
+                  className="absolute inset-x-4 bottom-4 rounded-2xl bg-black/85 p-4 text-[15px] text-white backdrop-blur">
                   <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-amber">Why this one · </span>{w.why}
                 </motion.div>
               )}
@@ -175,7 +175,7 @@ export function Teardown({ s }: { s: Of<"teardown"> }) {
     <Frame s={s} right={
       <div className="flex gap-2">
         {wallets.map((x, k) => (
-          <button key={x.key} onClick={() => pickW(k)} className={`flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-[15px] transition ${k === wi ? "bg-ink text-black" : "bg-card text-mute hover:text-ink"}`}>
+          <button key={x.key} onClick={() => pickW(k)} className={`flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-[15px] transition ${k === wi ? "bg-ink text-white" : "bg-card text-mute hover:text-ink"}`}>
             <img src={x.icon} alt="" className="size-7 rounded-full object-cover" />{x.name}
           </button>
         ))}
@@ -201,7 +201,7 @@ export function Teardown({ s }: { s: Of<"teardown"> }) {
               <motion.div key={w.key + si} className="flex flex-col gap-3">
                 {st.pins.map((p, k) => (
                   <motion.div key={p.t} initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ delay: 0.15 + k * 0.15 }}
-                    className={`flex w-fit items-center gap-3 rounded-2xl px-5 py-3.5 text-[21px] ${p.good ? "bg-good/12 text-[#9df2bf]" : "bg-bad/12 text-[#ffb0a9]"}`}>
+                    className={`flex w-fit items-center gap-3 rounded-2xl px-5 py-3.5 text-[21px] ${p.good ? "bg-good/12 text-[#127a44]" : "bg-bad/12 text-[#b8302a]"}`}>
                     <span className={`grid size-7 place-items-center rounded-full ${p.good ? "bg-good text-black" : "bg-bad text-black"}`}>{p.good ? <Check size={16} /> : <X size={16} />}</span>
                     {p.t}
                   </motion.div>
@@ -245,7 +245,7 @@ export function Scores({ s }: { s: Of<"scores"> }) {
             <div className="flex flex-col gap-2">
               {wallets.map((w, k) => (
                 <div key={w.key} className={`flex items-center gap-3 transition ${focus !== null && focus !== k ? "opacity-20" : ""}`}>
-                  <div className="h-5 flex-1 overflow-hidden rounded-full bg-[#1a1a1a]">
+                  <div className="h-5 flex-1 overflow-hidden rounded-full bg-[#ece8df]">
                     <motion.div className="h-full rounded-full" style={{ background: w.color }} initial={{ width: 0 }}
                       animate={{ width: seen ? `${(w.scores[ci] / 5) * 100}%` : 0 }} transition={{ duration: 0.9, delay: ci * 0.15 + k * 0.08 }} />
                   </div>
@@ -274,20 +274,20 @@ export function Tradeoff({ s }: { s: Of<"tradeoff"> }) {
           {wallets.map((w, k) => (
             <motion.div key={w.key} className="absolute -top-14 flex -translate-x-1/2 flex-col items-center" style={{ left: `calc(2.5rem + (100% - 5rem) * ${pos[k]})` }}
               initial={{ y: -40, opacity: 0 }} animate={seen ? { y: 0, opacity: 1 } : {}} transition={{ delay: 0.3 + k * 0.25, type: "spring" }}>
-              <img src={w.icon} alt={w.name} className="size-12 rounded-xl ring-2 ring-black" />
+              <img src={w.icon} alt={w.name} className="size-12 rounded-xl ring-2 ring-white" />
               <div className="h-4 w-0.5 bg-white/40" />
             </motion.div>
           ))}
           <motion.div className="absolute -bottom-16 flex -translate-x-1/2 flex-col items-center" style={{ left: "calc(2.5rem + (100% - 5rem) * 0.34)" }}
             initial={{ opacity: 0, scale: 0.5 }} animate={seen ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 1.4 }}>
             <motion.div animate={{ scale: [1, 1.25, 1] }} transition={{ repeat: Infinity, duration: 1.8 }} className="grid size-9 place-items-center rounded-full bg-amber text-black"><Target size={18} /></motion.div>
-            <span className="mt-1 whitespace-nowrap text-[14px] font-semibold text-sun">Coin Up: usable + transparent</span>
+            <span className="mt-1 whitespace-nowrap text-[14px] font-semibold text-accent">Coin Up: usable + transparent</span>
           </motion.div>
         </div>
         <div className="mt-auto grid gap-3 @3xl:grid-cols-3">
           {s.takeaways.map((t, k) => (
             <motion.button key={t.t} onClick={() => setOpen(open === k ? null : k)} initial={{ opacity: 0, y: 20 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ delay: 1.6 + k * 0.12 }}
-              className={`min-h-[150px] rounded-2xl p-6 text-left transition ${open === k ? "bg-amber text-black" : "bg-card hover:bg-line"}`}>
+              className={`min-h-[150px] rounded-2xl p-6 text-left transition ${open === k ? "bg-amber text-black" : "bg-card hover:bg-[#efebe3]"}`}>
               <div className={`font-mono text-[12px] ${open === k ? "text-black/60" : "text-dim"}`}>T{k + 1} · {open === k ? "Recommendation" : "Finding"}</div>
               <div className="mt-3 text-[23px] font-semibold leading-tight">{open === k ? t.rec : t.t}</div>
             </motion.button>
@@ -324,7 +324,7 @@ export function Community({ s }: { s: Of<"community"> }) {
                 style={{ top: k * 105, left: `${k * 10}%`, zIndex: k }}
                 initial={{ opacity: 0, x: -60, rotate: -6 }} animate={seen ? { opacity: 1, x: 0, rotate: k % 2 ? 2 : -2 } : {}} transition={{ delay: k * 0.2, type: "spring", stiffness: 80 }}
                 whileHover={{ rotate: 0, scale: 1.05, zIndex: 10 }}>
-                <div className="flex items-center gap-2 border-b border-white/5 px-3 py-2 text-[13px] text-mute"><Ic size={14} />{src.name}</div>
+                <div className="flex items-center gap-2 border-b border-white/5 px-3 py-2 text-[13px] text-white/70"><Ic size={14} />{src.name}</div>
                 <img src={src.image} alt="" className="h-[150px] w-full object-cover object-top" />
               </motion.div>
             );
@@ -365,12 +365,12 @@ export function Personas({ s }: { s: Of<"personas"> }) {
           const on = target === k;
           return (
             <motion.div key={p.name} initial={{ opacity: 0, y: 30 }} animate={seen ? { opacity: on ? 1 : 0.4, y: 0, scale: on ? 1 : 0.97 } : {}} transition={{ delay: k * 0.15 }}
-              className={`relative flex gap-6 rounded-3xl p-6 ${on ? "bg-card ring-2 ring-amber" : "bg-card/60"}`}>
+              className={`relative flex gap-6 rounded-3xl p-6 ${on ? "bg-card ring-2 ring-amber" : "bg-card/70"}`}>
               <img src={p.image} alt="" className="h-full max-h-[440px] w-[44%] rounded-2xl object-cover" />
               <div className="flex min-w-0 flex-1 flex-col">
                 <AnimatePresence>{on && <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="mb-3 w-fit rounded-full bg-amber px-3 py-1 text-[12px] font-semibold text-black">Coin Up target user</motion.div>}</AnimatePresence>
                 <div className="text-[36px] font-semibold leading-none">{p.name}</div>
-                <div className="mt-1 text-[17px] text-sun">{p.role}</div>
+                <div className="mt-1 text-[17px] text-accent">{p.role}</div>
                 <div className="mt-4 flex flex-wrap gap-1.5">{p.facts.map((f) => <Chip key={f}>{f}</Chip>)}</div>
                 <div className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-dim">Bitcoin expertise</div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-amber" initial={{ width: 0 }} animate={{ width: seen ? `${p.level * 100}%` : 0 }} transition={{ delay: 0.5, duration: 1 }} /></div>
@@ -451,7 +451,7 @@ export function Flow({ s }: { s: Of<"flow"> }) {
     }>
       <div ref={vref} className="h-full w-full">
         <svg viewBox="0 0 1410 520" className="h-full w-full">
-          <line x1={80} y1={Y} x2={1330} y2={Y} stroke="#262626" strokeWidth={4} />
+          <line x1={80} y1={Y} x2={1330} y2={Y} stroke="#e2ddd2" strokeWidth={4} />
           <motion.line x1={80} y1={Y} y2={Y} stroke="#f7a00b" strokeWidth={4} animate={{ x2: step < 0 ? 80 : NODES[step].x }} transition={{ duration: 0.45 }} />
           {fails && FAILS.map((f, i) => {
             const loop = f.from === f.to;
@@ -461,8 +461,8 @@ export function Flow({ s }: { s: Of<"flow"> }) {
               <g key={f.t}>
                 <motion.path d={d} fill="none" stroke="#ff5a4e" strokeWidth={2.5} strokeDasharray="7 6" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7, delay: i * 0.15 }} markerEnd="url(#arr)" />
                 <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 + i * 0.15 }}>
-                  <rect x={f.x - 78} y={loop ? Y - 200 : Y - 182 - (i % 2) * 34} width={156} height={30} rx={15} fill="#2a1513" stroke="#ff5a4e" />
-                  <text x={f.x} y={(loop ? Y - 200 : Y - 182 - (i % 2) * 34) + 20} textAnchor="middle" fontSize={14} fill="#ffb0a9">{f.t}</text>
+                  <rect x={f.x - 78} y={loop ? Y - 200 : Y - 182 - (i % 2) * 34} width={156} height={30} rx={15} fill="#fff1ef" stroke="#ff5a4e" />
+                  <text x={f.x} y={(loop ? Y - 200 : Y - 182 - (i % 2) * 34) + 20} textAnchor="middle" fontSize={14} fill="#b8302a">{f.t}</text>
                 </motion.g>
               </g>
             );
@@ -472,13 +472,13 @@ export function Flow({ s }: { s: Of<"flow"> }) {
             const on = i <= step;
             return (
               <g key={n.k} onClick={() => setStep(i)} className="cursor-pointer">
-                <motion.circle cx={n.x} cy={Y} r={34} animate={{ fill: on ? "#f7a00b" : "#161616", scale: i === step ? 1.15 : 1 }} stroke={on ? "#ffc94d" : "#3a3a3a"} strokeWidth={2} style={{ transformOrigin: `${n.x}px ${Y}px` }} />
-                <text x={n.x} y={Y + 6} textAnchor="middle" fontSize={17} fontWeight={700} fill={on ? "#000" : "#9a968e"}>{i + 1}</text>
-                <text x={n.x} y={Y + 64} textAnchor="middle" fontSize={19} fontWeight={600} fill={on ? "#f4f1ea" : "#9a968e"}>{n.t}</text>
+                <motion.circle cx={n.x} cy={Y} r={34} animate={{ fill: on ? "#f7a00b" : "#ffffff", scale: i === step ? 1.15 : 1 }} stroke={on ? "#c06a00" : "#cfc9bd"} strokeWidth={2} style={{ transformOrigin: `${n.x}px ${Y}px` }} />
+                <text x={n.x} y={Y + 6} textAnchor="middle" fontSize={17} fontWeight={700} fill={on ? "#000" : "#8f8b83"}>{i + 1}</text>
+                <text x={n.x} y={Y + 64} textAnchor="middle" fontSize={19} fontWeight={600} fill={on ? "#141414" : "#8f8b83"}>{n.t}</text>
                 {(OPTS[n.k] ?? []).map((o, j) => (
                   <motion.g key={o} animate={{ opacity: i === step || (step >= 0 && i < step) ? 1 : 0.25 }}>
-                    <rect x={n.x - 52} y={Y + 84 + j * 34} width={104} height={26} rx={13} fill="#1d1d1d" />
-                    <text x={n.x} y={Y + 102 + j * 34} textAnchor="middle" fontSize={13} fill="#c9c5bd">{o}</text>
+                    <rect x={n.x - 52} y={Y + 84 + j * 34} width={104} height={26} rx={13} fill="#ffffff" stroke="#e2ddd2" />
+                    <text x={n.x} y={Y + 102 + j * 34} textAnchor="middle" fontSize={13} fill="#57544e">{o}</text>
                   </motion.g>
                 ))}
               </g>
@@ -558,20 +558,20 @@ export function Components({ s }: { s: Of<"components"> }) {
   const box = (name: string, uses: string, d: number, children: React.ReactNode, cls = "") => (
     <motion.div onMouseEnter={() => setUsed(`${name} → ${uses}`)} onMouseLeave={() => setUsed("")}
       initial={{ opacity: 0, scale: 0.9 }} animate={seen ? { opacity: 1, scale: 1 } : {}} transition={{ delay: d }}
-      className={`group relative flex items-center justify-center rounded-2xl border border-line bg-[#0f0f0f] p-4 transition hover:border-amber/60 ${cls}`}>
+      className={`group relative flex items-center justify-center rounded-2xl border border-line bg-[#141414] p-4 text-white transition hover:border-amber/60 ${cls}`}>
       {children}
-      <span className="absolute left-3 top-2 font-mono text-[10px] uppercase tracking-[0.14em] text-dim group-hover:text-amber">{name}</span>
+      <span className="absolute left-3 top-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/40 group-hover:text-amber">{name}</span>
     </motion.div>
   );
   return (
-    <Frame s={s} right={<div className="h-8 min-w-[280px] text-right text-[15px] text-sun">{used}</div>}>
+    <Frame s={s} right={<div className="h-8 min-w-[280px] text-right text-[15px] text-accent">{used}</div>}>
       <div ref={ref} className="grid h-full gap-4 @4xl:grid-cols-[1fr_1.2fr_1.3fr]">
         <div className="flex flex-col gap-3">
           <div className="font-mono text-[12px] uppercase tracking-[0.18em] text-mute">Atoms</div>
           {box("Primary button", "Amount, Success", 0.1, <span className="rounded-full bg-amber px-6 py-2.5 text-[15px] font-semibold text-black">Continue</span>, "h-24")}
           {box("Action chip", "Home", 0.18, <div className="flex gap-2">{[ArrowDownLeft, ArrowUpRight, ArrowLeftRight].map((I, k) => <span key={k} className="grid size-11 place-items-center rounded-xl bg-[#1d1d1d]"><I size={17} /></span>)}</div>, "h-24")}
           {box("Network icon", "Home, Network", 0.26, <div className="flex gap-2">{[Zap, Link2, Droplet].map((I, k) => <span key={k} className="grid size-11 place-items-center rounded-full bg-amber text-black"><I size={17} /></span>)}</div>, "h-24")}
-          {box("Key", "Amount", 0.34, <div className="grid grid-cols-3 gap-1 text-[18px]">{["1", "2", "3", "4", "5", "6"].map((k) => <span key={k} className="grid size-9 place-items-center rounded-lg bg-[#1a1a1a]">{k}</span>)}</div>, "flex-1")}
+          {box("Key", "Amount", 0.34, <div className="grid grid-cols-3 gap-1 text-[18px]">{["1", "2", "3", "4", "5", "6"].map((k) => <span key={k} className="grid size-9 place-items-center rounded-lg bg-[#ece8df]">{k}</span>)}</div>, "flex-1")}
         </div>
         <div className="flex flex-col gap-3">
           <div className="font-mono text-[12px] uppercase tracking-[0.18em] text-mute">Molecules</div>

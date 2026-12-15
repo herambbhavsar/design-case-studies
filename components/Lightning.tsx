@@ -87,7 +87,7 @@ export function Lightning() {
               <span className="w-28 shrink-0 text-mute">{a}</span><span>{b}</span>
             </div>
           ))}
-          <div className="mt-auto rounded-2xl bg-amber/10 p-4 pt-4 text-[14px] leading-snug text-sun">
+          <div className="mt-auto rounded-2xl bg-amber/15 p-4 pt-4 text-[14px] leading-snug text-[#7a4300]">
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-amber">In the design · </span>{C.design}
           </div>
         </motion.div>
@@ -105,7 +105,7 @@ export function Lightning() {
             const lit = onPath(a, b);
             return (
               <g key={a + b}>
-                <line x1={N[a].x} y1={N[a].y} x2={N[b].x} y2={N[b].y} stroke={dead ? "#3a2220" : "#333"} strokeWidth={3} strokeDasharray={dead ? "6 6" : undefined} />
+                <line x1={N[a].x} y1={N[a].y} x2={N[b].x} y2={N[b].y} stroke={dead ? "#f3c9c5" : "#d8d3c8"} strokeWidth={3} strokeDasharray={dead ? "6 6" : undefined} />
                 {lit && (
                   <motion.line key={tick} x1={N[a].x} y1={N[a].y} x2={N[b].x} y2={N[b].y} stroke="#f7a00b" strokeWidth={4} strokeLinecap="round"
                     initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.35, delay: run!.path!.indexOf(a) * 0.3 }} />
@@ -119,8 +119,8 @@ export function Lightning() {
             const end = k === "you" || k === "to";
             return (
               <g key={k} onClick={() => toggle(k)} className={k === "you" ? "" : "cursor-pointer"}>
-                <circle cx={n.x} cy={n.y} r={end ? 34 : 26} fill={dead ? "#2a1513" : end ? "#f7a00b" : "#1f1f1f"} stroke={dead ? "#ff5a4e" : end ? "#ffc94d" : "#444"} strokeWidth={2} />
-                <text x={n.x} y={n.y + 5} textAnchor="middle" fontSize={end ? 15 : 16} fontWeight={600} fill={dead ? "#ff5a4e" : end ? "#000" : "#ddd"}>{dead ? "off" : n.label}</text>
+                <circle cx={n.x} cy={n.y} r={end ? 34 : 26} fill={dead ? "#fff1ef" : end ? "#f7a00b" : "#ffffff"} stroke={dead ? "#ff5a4e" : end ? "#c06a00" : "#cfc9bd"} strokeWidth={2} />
+                <text x={n.x} y={n.y + 5} textAnchor="middle" fontSize={end ? 15 : 16} fontWeight={600} fill={dead ? "#ff5a4e" : end ? "#000" : "#141414"}>{dead ? "off" : n.label}</text>
               </g>
             );
           })}

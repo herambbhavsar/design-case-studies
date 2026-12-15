@@ -3,12 +3,13 @@
 @theme {
   --font-sans: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --color-ink: #f4f1ea;
-  --color-mute: #9a968e;
-  --color-dim: #5f5c56;
-  --color-bg: #0b0b0b;
-  --color-card: #151515;
-  --color-line: #262626;
+  --color-ink: #141414;
+  --color-mute: #57544e;
+  --color-dim: #8f8b83;
+  --color-bg: #f5f3ee;
+  --color-card: #ffffff;
+  --color-line: #e2ddd2;
+  --color-accent: #c06a00;
   --color-amber: #f7a00b;
   --color-sun: #ffc94d;
   --color-paper: #eeeeee;
@@ -39,7 +40,7 @@ body {
   outline-offset: 2px;
 }
 .grain {
-  background-image: radial-gradient(120% 120% at 85% 10%, rgba(247, 160, 11, 0.16), transparent 55%),
+  background-image: radial-gradient(120% 120% at 85% 10%, rgba(247, 160, 11, 0.22), transparent 55%),
     radial-gradient(80% 80% at 0% 100%, rgba(255, 201, 77, 0.07), transparent 60%);
 }
 @keyframes pulse-route {
