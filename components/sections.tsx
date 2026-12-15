@@ -203,10 +203,10 @@ export function Teardown({ s }: { s: Of<"teardown"> }) {
               </motion.div>
             </AnimatePresence>
           </div>
-          <div className="no-scrollbar mt-auto flex gap-3 overflow-x-auto pb-1 pt-6">
+          <div className="no-scrollbar -mx-1.5 mt-auto flex gap-3 overflow-x-auto px-1.5 pb-1.5 pt-6">
             {w.steps.map((x, k) => (
               <button key={x.name} onClick={() => { setSi(k); setAuto(false); }} className={`shrink-0 text-left transition ${k === si ? "" : "opacity-45 hover:opacity-80"}`}>
-                <img src={x.image} alt="" className={`h-[150px] rounded-xl object-cover ${k === si ? "ring-2" : ""}`} style={{ ["--tw-ring-color" as string]: w.color }} />
+                <img src={x.image} alt="" className={`h-[150px] rounded-xl object-cover ${k === si ? "ring-2 ring-offset-[3px] ring-offset-bg" : ""}`} style={{ ["--tw-ring-color" as string]: w.color }} />
                 <div className="mt-1.5 text-[13px] text-mute">{k + 1}. {x.name}</div>
               </button>
             ))}
