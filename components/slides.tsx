@@ -107,14 +107,15 @@ function Stats({ s }: { s: Of<"stats"> }) {
   const p = usePresent();
   return (
     <Frame s={s}>
-      <div className="grid h-full gap-4 @3xl:grid-cols-3">
+      {/* Subgrid: number, title, text and source sit on shared rows across all three cards */}
+      <div className="grid h-full gap-x-4 @3xl:grid-cols-3">
         {s.items.map((it, n) => (
           <motion.div key={it.label} initial={{ opacity: 0, y: 30 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: n * 0.15 }}
-            className={`flex flex-col rounded-3xl p-8 ${n === 2 ? "bg-amber text-black" : "bg-card"}`}>
+            className={`row-span-4 mb-4 grid grid-rows-subgrid rounded-3xl p-8 @3xl:mb-0 ${n === 2 ? "bg-amber text-black" : "bg-card"}`}>
             <div className={`font-semibold tracking-tight ${p ? "text-[150px] leading-none" : "text-[90px] leading-none"}`}><Count to={it.value} />%</div>
-            <div className="mt-6 text-[24px] font-semibold leading-tight">{it.label}</div>
-            {it.detail && <p className={`mt-3 text-[15px] leading-relaxed ${n === 2 ? "text-black/75" : "text-mute"}`}>{it.detail}</p>}
-            <div className={`mt-auto border-t pt-4 ${n === 2 ? "border-black/15" : "border-line"} mt-6`}>
+            <div className="pt-6 text-[24px] font-semibold leading-tight">{it.label}</div>
+            {it.detail ? <p className={`pt-3 text-[15px] leading-relaxed ${n === 2 ? "text-black/75" : "text-mute"}`}>{it.detail}</p> : <div />}
+            <div className={`mt-6 self-start border-t pt-4 ${n === 2 ? "border-black/15" : "border-line"}`}>
               <div className={`font-mono text-[10.5px] uppercase tracking-[0.18em] ${n === 2 ? "text-black/55" : "text-dim"}`}>Source{it.type ? ` · ${it.type}` : ""}</div>
               <div className={`mt-1 text-[14px] font-medium ${n === 2 ? "text-black/85" : "text-ink"}`}>{it.source}</div>
             </div>

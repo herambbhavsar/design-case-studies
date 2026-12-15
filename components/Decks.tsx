@@ -112,14 +112,20 @@ function Stack({ pages, pdf, week }: { pages: string[]; pdf?: string; week: stri
         <button type="button" aria-label="Next slide" title="Click for the next slide"
           onClick={() => { if (clearing) return; if (count < n) { if (ready[count]) setCount((c) => c + 1); } else { setClearing(true); setTimeout(() => { setCount(1); setClearing(false); }, 700); } }}
           className="relative block aspect-[16/10] w-full cursor-pointer">
-          <AnimatePresence initial={false}>
+          <AnimatePresence initial={false} custom={count}>
           {pages.map((src, i) => i < count && i >= count - 7 && ready[i] && (
             <motion.img key={i} src={src} alt={`${week}, page ${i + 1}`} draggable={false}
               className="absolute inset-0 h-full w-full rounded-[6px] object-cover shadow-[0_30px_60px_-24px_rgba(0,0,0,0.85),0_6px_18px_-6px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
               initial={i === 0 && count === 1 ? false : { y: "-140%", x: `${DRIFT[i % 20] * 4}%`, rotate: REST[i % 20] * 5, opacity: 1 }}
               animate={clearing ? { y: "60%", opacity: 0, rotate: REST[i % 20] * 2 } : { y: "0%", x: `${DRIFT[i % 20] * 0.25}%`, rotate: REST[i % 20], opacity: 1 }}
               transition={clearing ? { duration: 0.6, ease: "easeIn" } : { type: "spring", stiffness: 140, damping: 17, mass: 0.9 }}
-              exit={{ y: "-130%", rotate: REST[i % 20] * 5, opacity: 0, transition: { duration: 0.45, ease: "easeIn" } }}
+              // Only a page taken off the top (back) flies away. A page that just drops
+              // out of the 7-page window sits under the pile, so it leaves instantly.
+              custom={count}
+              variants={{ out: (c: number) => i >= c
+                ? { y: "-130%", rotate: REST[i % 20] * 5, opacity: 0, transition: { duration: 0.45, ease: "easeIn" } }
+                : { opacity: 0, transition: { duration: 0 } } }}
+              exit="out"
               style={{ zIndex: i + 1 }} />
           ))}
           </AnimatePresence>
