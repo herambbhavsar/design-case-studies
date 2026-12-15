@@ -581,19 +581,7 @@ export const slides: Slide[] = [
     ],
     notes: ["Pick the two that matter most to this company."],
   },
-  {
-    id: "next", chapter: "Reflect", kind: "cards", secs: 40,
-    label: "Next iteration", title: "If this were shipping",
-    items: [
-      { title: "Usability test", text: "5 first-timers · completion, time, hesitation" },
-      { title: "Auto-detect network", text: "From the pasted invoice" },
-      { title: "Accessible confirm", text: "Hold-to-confirm + screen reader" },
-      { title: "Fees in fiat", text: "Before the review screen" },
-    ],
-    foot: "Concept stage: not yet validated with users.",
-    notes: ["Honesty builds trust: say clearly what hasn't been validated.", "These are proposals; keep only the ones you agree with."],
-    ask: [{ q: "How would you measure success?", a: "First-payment completion rate, time on task, guidance-card opens, and fewer 'did my payment go through?' support questions." }],
-  },
+
   {
     id: "end", chapter: "Reflect", kind: "end", secs: 30,
     title: "Thank you",
