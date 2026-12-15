@@ -179,7 +179,7 @@ export function Teardown({ s }: { s: Of<"teardown"> }) {
         <div className="relative mx-auto h-[560px] w-[270px] @4xl:h-full @4xl:w-full">
           <AnimatePresence mode="wait">
             <motion.img key={st.image} src={st.image} alt={st.name} initial={{ opacity: 0, x: 30, rotate: 2 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -30, rotate: -2 }}
-              transition={{ duration: 0.3 }} className="absolute inset-0 m-auto max-h-full rounded-[28px] object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] ring-1 ring-white/10" />
+              transition={{ duration: 0.3 }} className="absolute inset-0 m-auto max-h-full rounded-[14px] object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] ring-1 ring-white/10" />
           </AnimatePresence>
         </div>
         <div className="flex min-h-0 flex-col">
@@ -206,7 +206,7 @@ export function Teardown({ s }: { s: Of<"teardown"> }) {
           <div className="no-scrollbar -mx-1.5 mt-auto flex gap-3 overflow-x-auto px-1.5 pb-1.5 pt-6">
             {w.steps.map((x, k) => (
               <button key={x.name} onClick={() => { setSi(k); setAuto(false); }} className={`shrink-0 text-left transition ${k === si ? "" : "opacity-45 hover:opacity-80"}`}>
-                <img src={x.image} alt="" className={`h-[150px] rounded-xl object-cover ${k === si ? "ring-2 ring-offset-[3px] ring-offset-bg" : ""}`} style={{ ["--tw-ring-color" as string]: w.color }} />
+                <img src={x.image} alt="" className={`h-[150px] rounded-md object-cover ${k === si ? "ring-2 ring-offset-[3px] ring-offset-bg" : ""}`} style={{ ["--tw-ring-color" as string]: w.color }} />
                 <div className="mt-1.5 text-[13px] text-mute">{k + 1}. {x.name}</div>
               </button>
             ))}
