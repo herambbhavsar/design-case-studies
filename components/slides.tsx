@@ -42,7 +42,7 @@ export function SlideView({ s }: { s: Slide }) {
     case "decisions": return <Decisions s={s} />;
     case "fit": return <Fit s={s} />;
     case "film": return (
-      <div className="w-full bg-black text-[#f2efe8]">
+      <div className="tone-dark w-full">
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
