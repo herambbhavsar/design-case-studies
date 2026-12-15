@@ -18,7 +18,7 @@ const CHAPTER: Record<string, { n: string; title: string; sub: string }> = {
 /** Sections on dark grey: the ones built around dark UI screens, spaced out for rhythm. */
 /** Sections that explain through diagrams get the drafting grid. */
 const GRID = new Set(["arc", "tradeoff", "scores", "journey", "matrix", "flow", "evolution", "edges", "tech"]);
-const DARK = new Set(["decks", "teardown", "scores", "stats", "decisions", "prototype", "end"]);
+const DARK = new Set(["deck-w1", "deck-w2", "deck-w3", "teardown", "scores", "stats", "decisions", "end"]);
 
 function Band({ c }: { c: string }) {
   const m = CHAPTER[c];

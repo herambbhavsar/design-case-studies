@@ -249,33 +249,6 @@ export const slides: Slide[] = [
       "Click each week. Week 1 diverges wide (three wallet types), week 2 narrows to real users, week 3 converges on one flow.",
       "Point out: every week's output became the next week's input.",
     ],
-  },  {
-    id: "decks", chapter: "Intro", kind: "decks", secs: 40,
-    label: "The work, as presented", title: "Three weeks, three decks",
-    grid: [img("decks/grid/w1-00.jpg"), img("decks/grid/w1-01.jpg"), img("decks/grid/w1-02.jpg"), img("decks/grid/w1-03.jpg"), img("decks/grid/w1-04.jpg"), img("decks/grid/w1-05.jpg"), img("decks/grid/w1-06.jpg"), img("decks/grid/w1-07.jpg"), img("decks/grid/w1-08.jpg"), img("decks/grid/w1-09.jpg"), img("decks/grid/w1-10.jpg"), img("decks/grid/w1-11.jpg"), img("decks/grid/w1-13.jpg"), img("decks/grid/w1-14.jpg"), img("decks/grid/w1-15.jpg"), img("decks/grid/w1-16.jpg"), img("decks/grid/w1-17.jpg"), img("decks/grid/w1-18.jpg"), img("decks/grid/w1-19.jpg"), img("decks/grid/w1-20.jpg"), img("decks/grid/w1-21.jpg"), img("decks/grid/w1-22.jpg"), img("decks/grid/w1-23.jpg"), img("decks/grid/w1-25.jpg"), img("decks/grid/w1-26.jpg"), img("decks/grid/w1-27.jpg"), img("decks/grid/w1-28.jpg"), img("decks/grid/w1-29.jpg"), img("decks/grid/w1-30.jpg"), img("decks/grid/w1-31.jpg"), img("decks/grid/w1-32.jpg"), img("decks/grid/w1-33.jpg"), img("decks/grid/w2-00.jpg"), img("decks/grid/w2-01.jpg"), img("decks/grid/w2-02.jpg"), img("decks/grid/w2-03.jpg"), img("decks/grid/w2-04.jpg"), img("decks/grid/w2-05.jpg"), img("decks/grid/w2-06.jpg"), img("decks/grid/w2-07.jpg"), img("decks/grid/w2-08.jpg"), img("decks/grid/w2-09.jpg"), img("decks/grid/w2-10.jpg"), img("decks/grid/w2-11.jpg"), img("decks/grid/w2-12.jpg"), img("decks/grid/w2-13.jpg"), img("decks/grid/w2-14.jpg"), img("decks/grid/w2-15.jpg"), img("decks/grid/w2-16.jpg"), img("decks/grid/w2-17.jpg"), img("decks/grid/w2-18.jpg"), img("decks/grid/w2-19.jpg"), img("decks/grid/w2-20.jpg"), img("decks/grid/w2-21.jpg"), img("decks/grid/w3-00.jpg"), img("decks/grid/w3-01.jpg"), img("decks/grid/w3-02.jpg"), img("decks/grid/w3-03.jpg"), img("decks/grid/w3-04.jpg"), img("decks/grid/w3-05.jpg"), img("decks/grid/w3-06.jpg"), img("decks/grid/w3-07.jpg"), img("decks/grid/w3-08.jpg"), img("decks/grid/w3-09.jpg"), img("decks/grid/w3-10.jpg"), img("decks/grid/w3-11.jpg"), img("decks/grid/w3-12.jpg"), img("decks/grid/w3-13.jpg"), img("decks/grid/w3-14.jpg"), img("decks/grid/w3-15.jpg"), img("decks/grid/w3-16.jpg"), img("decks/grid/w3-17.jpg"), img("decks/grid/w3-19.jpg"), img("decks/grid/w3-20.jpg")],
-    pages: [
-      { image: img("decks/stack/w1-0.jpg"), week: "Week 1 · Benchmark" },
-      { image: img("decks/stack/w1-1.jpg"), week: "Week 1 · Benchmark" },
-      { image: img("decks/stack/w1-2.jpg"), week: "Week 1 · Benchmark" },
-      { image: img("decks/stack/w1-3.jpg"), week: "Week 1 · Benchmark" },
-      { image: img("decks/stack/w1-4.jpg"), week: "Week 1 · Benchmark" },
-      { image: img("decks/stack/w1-5.jpg"), week: "Week 1 · Benchmark" },
-      { image: img("decks/stack/w2-0.jpg"), week: "Week 2 · Understand" },
-      { image: img("decks/stack/w2-1.jpg"), week: "Week 2 · Understand" },
-      { image: img("decks/stack/w2-2.jpg"), week: "Week 2 · Understand" },
-      { image: img("decks/stack/w2-3.jpg"), week: "Week 2 · Understand" },
-      { image: img("decks/stack/w2-4.jpg"), week: "Week 2 · Understand" },
-      { image: img("decks/stack/w2-5.jpg"), week: "Week 2 · Understand" },
-      { image: img("decks/stack/w3-0.jpg"), week: "Week 3 · Design" },
-      { image: img("decks/stack/w3-1.jpg"), week: "Week 3 · Design" },
-      { image: img("decks/stack/w3-2.jpg"), week: "Week 3 · Design" },
-      { image: img("decks/stack/w3-3.jpg"), week: "Week 3 · Design" },
-      { image: img("decks/stack/w3-4.jpg"), week: "Week 3 · Design" },
-      { image: img("decks/stack/w3-5.jpg"), week: "Week 3 · Design" },
-      { image: img("decks/stack/w3-6.jpg"), week: "Week 3 · Design" },
-      { image: img("decks/stack/w3-7.jpg"), week: "Week 3 · Design" },
-    ],
-    notes: ["Every slide from the three weekly presentations.", "Scroll: the key pages land one on another, week by week."],
   },
 
 
@@ -323,7 +296,21 @@ export const slides: Slide[] = [
       "Drag the slider: WoS sits at usability, Zeus at control, Aqua in between.",
       "Every wallet relies on the user to go and learn. That insight (T2) shaped Coin Up most.",
     ],
+  },  {
+    id: "deck-w1", chapter: "Discover", kind: "decks", secs: 30,
+    label: "Week 1 · As presented", title: "Bitcoin wallet first-time UX analysis",
+    grid: [img("decks/grid/w1-00.jpg"), img("decks/grid/w1-01.jpg"), img("decks/grid/w1-02.jpg"), img("decks/grid/w1-03.jpg"), img("decks/grid/w1-04.jpg"), img("decks/grid/w1-05.jpg"), img("decks/grid/w1-06.jpg"), img("decks/grid/w1-07.jpg"), img("decks/grid/w1-08.jpg"), img("decks/grid/w1-09.jpg"), img("decks/grid/w1-10.jpg"), img("decks/grid/w1-11.jpg"), img("decks/grid/w1-13.jpg"), img("decks/grid/w1-14.jpg"), img("decks/grid/w1-15.jpg"), img("decks/grid/w1-16.jpg"), img("decks/grid/w1-17.jpg"), img("decks/grid/w1-18.jpg"), img("decks/grid/w1-19.jpg"), img("decks/grid/w1-20.jpg"), img("decks/grid/w1-21.jpg"), img("decks/grid/w1-22.jpg"), img("decks/grid/w1-23.jpg"), img("decks/grid/w1-25.jpg"), img("decks/grid/w1-26.jpg"), img("decks/grid/w1-27.jpg"), img("decks/grid/w1-28.jpg"), img("decks/grid/w1-29.jpg"), img("decks/grid/w1-30.jpg"), img("decks/grid/w1-31.jpg"), img("decks/grid/w1-32.jpg"), img("decks/grid/w1-33.jpg")],
+    pages: [
+      { image: img("decks/stack/w1-0.jpg"), week: "Week 1 · Benchmark" },
+      { image: img("decks/stack/w1-1.jpg"), week: "Week 1 · Benchmark" },
+      { image: img("decks/stack/w1-2.jpg"), week: "Week 1 · Benchmark" },
+      { image: img("decks/stack/w1-3.jpg"), week: "Week 1 · Benchmark" },
+      { image: img("decks/stack/w1-4.jpg"), week: "Week 1 · Benchmark" },
+      { image: img("decks/stack/w1-5.jpg"), week: "Week 1 · Benchmark" },
+    ],
+    notes: ["The Week 1 deck exactly as presented.", "Scroll: its key pages land one on another."],
   },
+
 
   // ── Week 2 · Discover → Define: user research ───────────
   {
@@ -378,7 +365,21 @@ export const slides: Slide[] = [
       "Flip each card: problem → 'If we…' hypothesis → where it shows up in Coin Up.",
       "H3 is deliberately out of scope: it serves Vijay, not a first payment.",
     ],
+  },  {
+    id: "deck-w2", chapter: "Research", kind: "decks", secs: 30,
+    label: "Week 2 · As presented", title: "Zeus: user research & personal finance",
+    grid: [img("decks/grid/w2-00.jpg"), img("decks/grid/w2-01.jpg"), img("decks/grid/w2-02.jpg"), img("decks/grid/w2-03.jpg"), img("decks/grid/w2-04.jpg"), img("decks/grid/w2-05.jpg"), img("decks/grid/w2-06.jpg"), img("decks/grid/w2-07.jpg"), img("decks/grid/w2-08.jpg"), img("decks/grid/w2-09.jpg"), img("decks/grid/w2-10.jpg"), img("decks/grid/w2-11.jpg"), img("decks/grid/w2-12.jpg"), img("decks/grid/w2-13.jpg"), img("decks/grid/w2-14.jpg"), img("decks/grid/w2-15.jpg"), img("decks/grid/w2-16.jpg"), img("decks/grid/w2-17.jpg"), img("decks/grid/w2-18.jpg"), img("decks/grid/w2-19.jpg"), img("decks/grid/w2-20.jpg"), img("decks/grid/w2-21.jpg")],
+    pages: [
+      { image: img("decks/stack/w2-0.jpg"), week: "Week 2 · Understand" },
+      { image: img("decks/stack/w2-1.jpg"), week: "Week 2 · Understand" },
+      { image: img("decks/stack/w2-2.jpg"), week: "Week 2 · Understand" },
+      { image: img("decks/stack/w2-3.jpg"), week: "Week 2 · Understand" },
+      { image: img("decks/stack/w2-4.jpg"), week: "Week 2 · Understand" },
+      { image: img("decks/stack/w2-5.jpg"), week: "Week 2 · Understand" },
+    ],
+    notes: ["The Week 2 deck exactly as presented.", "Scroll: its key pages land one on another."],
   },
+
 
   // ── Week 3 · Define ─────────────────────────────────────
   {
@@ -479,7 +480,23 @@ export const slides: Slide[] = [
       { name: "User cancels", message: "Payment cancelled. Nothing was sent.", action: "Back home", back: "Home" },
     ],
     notes: ["Key microcopy: 'Your money hasn't left your wallet.'", "Each case: what went wrong, what to do, where you go (from hypothesis H2)."],
+  },  {
+    id: "deck-w3", chapter: "Design", kind: "decks", secs: 30,
+    label: "Week 3 · As presented", title: "Coin Up: the first Lightning payment",
+    grid: [img("decks/grid/w3-00.jpg"), img("decks/grid/w3-01.jpg"), img("decks/grid/w3-02.jpg"), img("decks/grid/w3-03.jpg"), img("decks/grid/w3-04.jpg"), img("decks/grid/w3-05.jpg"), img("decks/grid/w3-06.jpg"), img("decks/grid/w3-07.jpg"), img("decks/grid/w3-08.jpg"), img("decks/grid/w3-09.jpg"), img("decks/grid/w3-10.jpg"), img("decks/grid/w3-11.jpg"), img("decks/grid/w3-12.jpg"), img("decks/grid/w3-13.jpg"), img("decks/grid/w3-14.jpg"), img("decks/grid/w3-15.jpg"), img("decks/grid/w3-16.jpg"), img("decks/grid/w3-17.jpg"), img("decks/grid/w3-19.jpg"), img("decks/grid/w3-20.jpg")],
+    pages: [
+      { image: img("decks/stack/w3-0.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-1.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-2.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-3.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-4.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-5.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-6.jpg"), week: "Week 3 · Design" },
+      { image: img("decks/stack/w3-7.jpg"), week: "Week 3 · Design" },
+    ],
+    notes: ["The Week 3 deck exactly as presented.", "Scroll: its key pages land one on another."],
   },
+
   {
     id: "prototype", chapter: "Build", kind: "prototype", secs: 120,
     label: "Live prototype", title: "Try the first payment",

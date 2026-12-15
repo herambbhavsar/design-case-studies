@@ -23,7 +23,6 @@ export function Decks({ s }: { s: S }) {
           <h2 className="text-[32px] font-semibold leading-[1.05] tracking-tight md:text-[46px]">{s.title}</h2>
           <div className="flex gap-6 font-mono text-[13px] text-mute">
             <span><b className="text-[20px] font-semibold text-ink">{s.grid.length}</b> slides</span>
-            <span><b className="text-[20px] font-semibold text-ink">3</b> decks</span>
           </div>
         </div>
       </div>
@@ -35,18 +34,18 @@ export function Decks({ s }: { s: S }) {
 
 /** Tilted, endlessly drifting wall of slides. Columns alternate direction. */
 function Grid({ images }: { images: string[] }) {
-  const COLS = 7;
+  const COLS = 6;
   const cols = Array.from({ length: COLS }, (_, c) => images.filter((_, i) => i % COLS === c));
   return (
     <div className="relative mt-10 h-[78vh] min-h-[520px] overflow-hidden md:mt-14">
-      <div className="absolute inset-0" style={{ perspective: "2200px" }}>
+      <div className="absolute inset-0" style={{ perspective: "4000px" }}>
         <div className="absolute left-1/2 top-1/2 flex gap-5"
           style={{ width: "220vw", transform: "translate(-50%, -50%) rotateX(48deg) rotateZ(-32deg)", transformStyle: "preserve-3d" }}>
           {cols.map((col, c) => (
-            <div key={c} className="relative flex-1 overflow-visible">
+            <div key={c} className="relative h-[230vh] flex-1 overflow-hidden">
               <div className={`flex flex-col gap-5 ${c % 2 ? "deck-down" : "deck-up"}`} style={{ animationDuration: `${70 + (c % 3) * 14}s` }}>
-                {[...col, ...col].map((src, i) => (
-                  <img key={i} src={src} alt="" loading="lazy" draggable={false}
+                {[...col, ...col, ...col, ...col].map((src, i) => (
+                  <img key={i} src={src} alt="" decoding="async" draggable={false}
                     className="aspect-[16/10] w-full rounded-[6px] object-cover shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)] ring-1 ring-white/5" />
                 ))}
               </div>
