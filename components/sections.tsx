@@ -64,7 +64,6 @@ export function Brief({ s }: { s: Of<"brief"> }) {
                 {g.d && (
                   <motion.div initial={false} animate={{ opacity: on ? 1 : 0, y: on ? 0 : 6 }} transition={{ duration: 0.25 }} aria-hidden={!on}>
                     <p className="pt-2 text-[14.5px] leading-snug text-mute">{g.d}</p>
-                    {g.in && <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">→ {g.in}</div>}
                   </motion.div>
                 )}
                 </div>
