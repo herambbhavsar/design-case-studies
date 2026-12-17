@@ -119,8 +119,8 @@ function Process({ s }: { s: MS }) {
           {D.stages.map((x, k) => (
             <button key={x.t} onMouseEnter={() => setI(k)} onClick={() => setI(k)} className={`flex flex-col justify-start rounded-2xl p-4 text-left transition ${k === i ? "bg-[#1B1A18] text-white" : "hover:bg-black/5"}`}>
               <div className={`text-[clamp(36px,4vw,56px)] font-semibold leading-none tabular-nums ${k === i ? "text-[#F4EC6B]" : ""}`}>0{k + 1}</div>
-              <div className="mt-2 text-[20px] font-semibold">{x.t}</div>
-              <ul className={`mt-4 space-y-3 text-[13.5px] leading-snug ${k === i ? "text-white/75" : "text-black/65"}`}>{x.did.map((d) => <li key={d}>{d}</li>)}</ul>
+              <div className="mt-2 text-[20px] font-bold">{x.t}</div>
+              <ul className={`mt-3 divide-y border-t text-[13.5px] leading-snug ${k === i ? "divide-white/15 border-white/25 text-white/75" : "divide-black/10 border-black/20 text-black/65"}`}>{x.did.map((d) => <li key={d} className="py-2.5">{d}</li>)}</ul>
             </button>
           ))}
         </div>
