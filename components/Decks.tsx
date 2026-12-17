@@ -5,6 +5,8 @@ import { AnimatePresence, motion, useInView } from "motion/react";
 import { ArrowUpRight, ChevronLeft, Pause, Play } from "lucide-react";
 import type { Slide } from "@/content/coinup";
 import { usePresent } from "./frame";
+import { M } from "@/content/mad";
+import { DocViewer } from "./DocViewer";
 
 type S = Extract<Slide, { kind: "decks" }>;
 
@@ -13,8 +15,12 @@ type S = Extract<Slide, { kind: "decks" }>;
  * 1. title on top, then a tilted grid of every slide drifting, with no text on it;
  * 2. a scroll stack where the key pages fall one on another, week by week.
  */
+/** "pack:<key>" images ship inside a packed JSON (see content/mad.ts). */
+const res = (src: string) => (src.startsWith("pack:") ? M(src.slice(5)) : src);
+
 export function Decks({ s }: { s: S }) {
   const present = usePresent();
+  const a4 = s.ratio === "a4";
   return (
     <div className="w-full">
       <div className={`mx-auto max-w-6xl px-5 md:px-8 ${present ? "pt-14" : "pt-20 md:pt-24"}`}>
@@ -26,22 +32,27 @@ export function Decks({ s }: { s: S }) {
           </div>
         </div>
       </div>
-      <Grid images={s.grid} />
-      <Stack pages={s.pages.map((p) => p.image)} pdf={s.pdf} week={s.pages[0]?.week ?? ""} />
+      {s.stats && (
+        <div className="mx-auto mt-8 grid max-w-6xl grid-cols-3 gap-y-6 px-5 md:px-8 lg:grid-cols-6">
+          {s.stats.map((b, k) => <div key={b.t} className="border-l border-line px-4 first:border-l-0 first:pl-0 max-lg:[&:nth-child(4)]:border-l-0 max-lg:[&:nth-child(4)]:pl-0"><div className={`text-[26px] font-semibold leading-none ${k === s.stats!.length - 1 ? "text-amber" : ""}`}>{b.v}</div><div className="mt-2 text-[12.5px] leading-snug text-mute">{b.t}</div></div>)}
+        </div>
+      )}
+      <Grid images={s.grid.map(res)} a4={a4} />
+      <Stack pages={s.pages.map((p) => res(p.image))} title={s.title ?? ""} week={s.pages[0]?.week ?? ""} a4={a4} />
     </div>
   );
 }
 
 /** Tilted, endlessly drifting wall of slides. Columns alternate direction. */
-function Grid({ images }: { images: string[] }) {
-  const COLS = 11;
+function Grid({ images, a4 }: { images: string[]; a4?: boolean }) {
+  const COLS = a4 ? 15 : 11;
   const n = images.length;
   // Every column runs the whole deck, moving together, each starting at a far-apart
   // point (a golden-ratio step), so repeats on screen are never neighbours.
   const step = Math.max(1, Math.round(n * 0.382));
   const cols = Array.from({ length: COLS }, (_, c) => Array.from({ length: n }, (_, k) => images[(k + c * step) % n]));
   return (
-    <div className="relative mt-10 h-[60vh] min-h-[420px] overflow-hidden md:mt-14">
+    <div className="pointer-events-none relative mt-10 h-[60vh] min-h-[420px] overflow-hidden [contain:paint] md:mt-14">
       <div className="absolute inset-0" style={{ perspective: "4000px" }}>
         <div className="absolute left-1/2 top-1/2 flex gap-3"
           style={{ width: "max(300vw, 2400px)", transform: "translate(-50%, -50%) rotateX(48deg) rotateZ(-32deg)", transformStyle: "preserve-3d" }}>
@@ -50,7 +61,7 @@ function Grid({ images }: { images: string[] }) {
               <div className="deck-up flex flex-col gap-3" style={{ animationDuration: `${n * 8}s` }}>
                 {[...col, ...col].map((src, i) => (
                   <img key={i} src={src} alt="" decoding="async" draggable={false}
-                    className="aspect-[16/10] w-full rounded-[6px] object-cover shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)] ring-1 ring-white/5" />
+                    className={`${a4 ? "aspect-[1/1.414]" : "aspect-[16/10]"} w-full rounded-[6px] object-cover shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)] ring-1 ring-white/5`} />
                 ))}
               </div>
             </div>
@@ -70,7 +81,8 @@ function Grid({ images }: { images: string[] }) {
  * The deck playing like a video: every page falls onto the pile in turn, on a loop,
  * while the section is on screen. Pause and "view full presentation" sit beside it.
  */
-function Stack({ pages, pdf, week }: { pages: string[]; pdf?: string; week: string }) {
+function Stack({ pages, title, week, a4 }: { pages: string[]; title: string; week: string; a4?: boolean }) {
+  const [doc, setDoc] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
   const [count, setCount] = useState(1);
@@ -103,7 +115,7 @@ function Stack({ pages, pdf, week }: { pages: string[]; pdf?: string; week: stri
   return (
     <div ref={ref} className="mx-auto max-w-6xl px-5 pb-20 pt-6 md:px-8 md:pb-24">
       <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
-        <div className="relative mx-auto w-full max-w-[680px] md:pl-[104px]">
+        <div className={`relative mx-auto w-full md:pl-[104px] ${a4 ? "max-w-[480px]" : "max-w-[680px]"}`}>
         <button type="button" aria-label="Previous slide" title="Previous slide" disabled={count <= 1 || clearing}
           onClick={() => { setPlaying(false); setCount((c) => Math.max(1, c - 1)); }}
           className="absolute left-2 top-1/2 z-[60] grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-[#111]/80 text-white backdrop-blur transition hover:border-amber hover:text-amber disabled:pointer-events-none disabled:opacity-30 md:left-0">
@@ -111,7 +123,7 @@ function Stack({ pages, pdf, week }: { pages: string[]; pdf?: string; week: stri
         </button>
         <button type="button" aria-label="Next slide" title="Click for the next slide"
           onClick={() => { if (clearing) return; if (count < n) { if (ready[count]) setCount((c) => c + 1); } else { setClearing(true); setTimeout(() => { setCount(1); setClearing(false); }, 700); } }}
-          className="relative block aspect-[16/10] w-full cursor-pointer">
+          className={`relative block w-full cursor-pointer ${a4 ? "aspect-[1/1.414]" : "aspect-[16/10]"}`}>
           <AnimatePresence initial={false} custom={count}>
           {pages.map((src, i) => i < count && i >= count - 7 && ready[i] && (
             <motion.img key={i} src={src} alt={`${week}, page ${i + 1}`} draggable={false}
@@ -142,11 +154,10 @@ function Stack({ pages, pdf, week }: { pages: string[]; pdf?: string; week: stri
             <button onClick={() => setPlaying((p) => !p)} className="flex w-fit items-center gap-2 rounded-full border border-line px-4 py-2 text-[14px] text-mute transition hover:text-ink">
               {playing ? <Pause size={14} /> : <Play size={14} />}{playing ? "Pause" : "Play"}
             </button>
-            {pdf && (
-              <a href={pdf} target="_blank" rel="noopener noreferrer" className="flex w-fit items-center gap-2 rounded-full bg-amber px-4 py-2 text-[14px] font-medium text-black transition hover:brightness-105">
-                View full presentation <ArrowUpRight size={15} />
-              </a>
-            )}
+            <button onClick={() => { setPlaying(false); setDoc(true); }} className="flex w-fit items-center gap-2 rounded-full bg-amber px-4 py-2 text-[14px] font-medium text-black transition hover:brightness-105">
+              View full presentation <ArrowUpRight size={15} />
+            </button>
+            {doc && <DocViewer title={title} pages={pages} a4={a4} onClose={() => setDoc(false)} />}
           </div>
         </div>
       </div>

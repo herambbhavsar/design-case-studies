@@ -47,16 +47,16 @@ function Card({ p }: { p: HomeProject }) {
   const t = p.theme;
   const line = `color-mix(in srgb, ${t.fg} 22%, transparent)`;
   return (
-    <section id={p.slug} className="scroll-mt-0" style={{ background: t.bg, color: t.fg }}>
-      <div className="mx-auto grid min-h-[100svh] max-w-7xl items-center gap-10 px-5 py-20 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:px-10">
+    <section id={p.slug} className={`scroll-mt-0 overflow-x-clip ${p.slug === "mad-spaces" ? "paper-light" : ""}`} style={{ background: t.bg, color: t.fg }}>
+      <div className="mx-auto grid min-h-[100svh] max-w-7xl items-center gap-10 px-5 [&>*]:min-w-0 py-20 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:px-10">
         <motion.a href={p.present ?? p.website} {...(p.present ? {} : { target: "_blank", rel: "noopener" })} aria-label={`${p.title}`}
           initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
           className="group block overflow-hidden rounded-[28px] shadow-[0_40px_80px_-30px_rgba(0,0,0,.5)]">
           <img src={p.cover} alt={`${p.title} thumbnail`} className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
         </motion.a>
         <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.6, delay: 0.1 }}>
-          <div className="flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.2em]" style={{ color: t.accent }}>
-            <span>{p.n}</span><span className="h-px w-10" style={{ background: t.accent }} /><span>{p.kind} · {p.year}</span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[13px] uppercase tracking-[0.2em]" style={{ color: t.eyebrow ?? t.accent }}>
+            <span>{p.n}</span><span className="h-px w-10" style={{ background: t.eyebrow ?? t.accent }} /><span>{p.kind} · {p.year}</span>
           </div>
           <h2 className="mt-5 text-[48px] font-semibold leading-[0.95] tracking-tight md:text-[72px]">{p.title}</h2>
           <p className="mt-4 text-[21px] font-medium leading-snug md:text-[24px]">{p.line}</p>
@@ -75,7 +75,7 @@ function Card({ p }: { p: HomeProject }) {
               </span>
             )}
             <a href={p.website} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border px-6 py-3.5 text-[16px] font-medium transition-colors hover:bg-[color-mix(in_srgb,currentColor_8%,transparent)]" style={{ borderColor: line }}>
-              <Globe size={18} /> Website <ArrowUpRight size={17} />
+              <Globe size={18} /> {p.websiteLabel ?? "Website"} <ArrowUpRight size={17} />
             </a>
           </div>
         </motion.div>
@@ -128,7 +128,7 @@ export function Home() {
         <footer className="tone-dark no-paper">
           <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
             <div className="font-mono text-[13px] uppercase tracking-[0.2em] text-accent">Let's talk</div>
-            <a href={`mailto:${EMAIL}`} className="mt-5 block text-[34px] font-semibold tracking-tight hover:text-amber md:text-[64px]">{EMAIL}</a>
+            <a href={`mailto:${EMAIL}`} className="mt-5 block break-all text-[26px] font-semibold tracking-tight sm:text-[34px] hover:text-amber md:text-[64px]">{EMAIL}</a>
             <p className="mt-6 max-w-xl text-[16px] text-mute">Tell me where your users get stuck.</p>
           </div>
         </footer>

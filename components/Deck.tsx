@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { LayoutGrid, Maximize, StickyNote, MonitorUp, X, Home } from "lucide-react";
-import { slides, chapters } from "@/content/coinup";
+import { useDeck } from "./deckdata";
 import { ModeCtx, SlideView } from "./slides";
 
 const W = 1600, H = 900;
@@ -24,6 +24,7 @@ function useFit(pad = 0) {
 }
 
 export function Stage({ i, interactive = true }: { i: number; interactive?: boolean }) {
+  const { slides, chapters, home, presenter } = useDeck();
   const { ref, s } = useFit();
   return (
     <div ref={ref} className="relative h-full w-full overflow-hidden">
@@ -44,6 +45,7 @@ export function Stage({ i, interactive = true }: { i: number; interactive?: bool
 
 /** One full-screen scroll section holding a scaled slide. */
 function Section({ i, onRef }: { i: number; onRef: (el: HTMLElement | null) => void }) {
+  const { slides, chapters, home, presenter } = useDeck();
   const { ref, s } = useFit();
   return (
     <section ref={onRef} data-i={i} id={slides[i].id} className="relative h-full w-full shrink-0 snap-start snap-always">
@@ -60,6 +62,7 @@ function Section({ i, onRef }: { i: number; onRef: (el: HTMLElement | null) => v
 
 /** A still, non-interactive small render of a slide. */
 export function Thumb({ i }: { i: number }) {
+  const { slides, chapters, home, presenter } = useDeck();
   const { ref, s } = useFit();
   return (
     <div ref={ref} className="relative aspect-video w-full overflow-hidden rounded-lg bg-bg">
@@ -71,6 +74,7 @@ export function Thumb({ i }: { i: number }) {
 }
 
 export function Deck() {
+  const { slides, chapters, home, presenter } = useDeck();
   const [i, setI] = useState(0);
   const [grid, setGrid] = useState(false);
   const [notes, setNotes] = useState(false);
@@ -126,7 +130,7 @@ export function Deck() {
       else if (k === "o" || k === "O" || k === "g") setGrid((g) => !g);
       else if (k === "n" || k === "N") setNotes((v) => !v);
       else if (k === "f" || k === "F") toggleFull();
-      else if (k === "p" || k === "P") openPresenter();
+      else if ((k === "p" || k === "P") && presenter) openPresenter(presenter);
       else if (k === "Escape") { setGrid(false); setNotes(false); }
     };
     window.addEventListener("keydown", onKey);
@@ -153,7 +157,7 @@ export function Deck() {
 
       {/* Bar */}
       <div className="flex h-12 shrink-0 items-center gap-4 border-t border-white/5 bg-[#070707] px-4 text-[13px] text-mute">
-        <Link href="/" aria-label="Home" className="hover:text-ink"><Home size={16} /></Link>
+        <Link href={home} aria-label="Home" className="hover:text-ink"><Home size={16} /></Link>
         <div className="flex flex-1 items-center gap-1.5 overflow-hidden">
           {chapters.map((c, n) => {
             const first = slides.findIndex((x) => x.chapter === c);
@@ -170,7 +174,7 @@ export function Deck() {
         <span className="w-14 text-right font-mono tabular-nums">{i + 1}/{slides.length}</span>
         <button aria-label="Overview" onClick={() => setGrid(true)} className="hover:text-ink"><LayoutGrid size={16} /></button>
         <button aria-label="Notes" onClick={() => setNotes((v) => !v)} className={notes ? "text-amber" : "hover:text-ink"}><StickyNote size={16} /></button>
-        <button aria-label="Presenter window" onClick={openPresenter} className="hover:text-ink"><MonitorUp size={16} /></button>
+        {presenter && <button aria-label="Presenter window" onClick={() => openPresenter(presenter)} className="hover:text-ink"><MonitorUp size={16} /></button>}
         <button aria-label="Fullscreen" onClick={toggleFull} className="hover:text-ink"><Maximize size={16} /></button>
       </div>
 
@@ -223,6 +227,6 @@ function toggleFull() {
   if (document.fullscreenElement) document.exitFullscreen();
   else document.documentElement.requestFullscreen?.();
 }
-function openPresenter() {
-  window.open("/presenter", "coinup-presenter", "width=1100,height=760");
+function openPresenter(href = "/presenter") {
+  window.open(href, "coinup-presenter", "width=1100,height=760");
 }

@@ -3,26 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useSpring } from "motion/react";
-import { slides, chapters } from "@/content/coinup";
+import { useDeck } from "./deckdata";
 import { ModeCtx, SlideView } from "./slides";
 
-/** Chapter bands shown between sections: number, name, what happened. */
-const CHAPTER: Record<string, { n: string; title: string; sub: string }> = {
-  Discover: { n: "01", title: "Discover", sub: "Week 1 · Competitive benchmark of three wallets" },
-  Research: { n: "02", title: "Research", sub: "Week 2 · Community research, personas, hypotheses" },
-  Define: { n: "03", title: "Define", sub: "Week 3 · Framing the problem" },
-  Design: { n: "04", title: "Develop & deliver", sub: "Week 3 · From task flow to UI" },
-  Build: { n: "05", title: "Build", sub: "Working prototype and the technology under it" },
-  Reflect: { n: "06", title: "Reflect", sub: "What I learned and what comes next" },
-};
-
-/** Sections on dark grey: the ones built around dark UI screens, spaced out for rhythm. */
-/** Sections that explain through diagrams get the drafting grid. */
-const GRID = new Set(["arc", "tradeoff", "scores", "journey", "matrix", "flow", "evolution", "edges", "tech"]);
-const DARK = new Set(["deck-w1", "deck-w2", "deck-w3", "teardown", "scores", "stats", "decisions", "youtube"]);
-
 function Band({ c }: { c: string }) {
-  const m = CHAPTER[c];
+  const m = useDeck().bands[c];
   if (!m) return null;
   return (
     <div className="relative overflow-hidden border-y border-line bg-white">
@@ -42,6 +27,8 @@ function Band({ c }: { c: string }) {
 }
 
 export function ReadView() {
+  const deck = useDeck();
+  const { slides, chapters, bands: CHAPTER, dark: DARK, grid: GRID, home, className } = deck;
   const [ch, setCh] = useState(chapters[0]);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
@@ -54,10 +41,13 @@ export function ReadView() {
   }, []);
   const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
   return (
-    <ModeCtx.Provider value="read">
+    <ModeCtx.Provider value="read"><div className={className}>
       <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3 md:px-8">
-          <Link href="/" className="shrink-0 text-[15px] font-semibold"><span className="text-dim">←</span> Heramb Bhavsar<span className="text-amber">.</span></Link>
+          <div className="flex shrink-0 items-center gap-2 text-[15px] font-semibold">
+            <Link href={home} className="hover:opacity-70">Heramb Bhavsar</Link>
+            {deck.name && <><span className="text-dim">/</span><a href={`#${slides[0].id}`} onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="hover:opacity-70" style={{ color: deck.nameColor }}>{deck.name}</a></>}
+          </div>
           <nav className="no-scrollbar flex flex-1 justify-end gap-1 overflow-x-auto">
             {chapters.filter((c) => c !== "Intro").map((c) => {
               const id = slides.find((s) => s.chapter === c)!.id;
@@ -77,13 +67,13 @@ export function ReadView() {
           return (
             <div key={s.id}>
               {first && <div id={`ch-${s.chapter}`} className="scroll-mt-14"><Band c={s.chapter} /></div>}
-              <section id={s.id} data-ch={s.chapter} className={`scroll-mt-16 ${DARK.has(s.id) ? `tone-dark ${s.id === "end" ? "" : "py-6 md:py-10"}` : ""} ${GRID.has(s.id) ? "grid-bg" : ""}`}>
+              <section id={s.id} data-ch={s.chapter} className={`scroll-mt-16 overflow-x-clip ${DARK.has(s.id) ? `tone-dark ${s.id === "end" ? "" : "py-6 md:py-10"}` : ""} ${GRID.has(s.id) ? "grid-bg" : ""} ${s.kind === "decks" ? "no-paper" : ""}`}>
                 <SlideView s={s} />
               </section>
             </div>
           );
         })}
       </main>
-    </ModeCtx.Provider>
+    </div></ModeCtx.Provider>
   );
 }

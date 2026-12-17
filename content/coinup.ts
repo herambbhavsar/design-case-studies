@@ -35,6 +35,8 @@ type Base = {
   notes: string[];
   ask?: QA[];
   secs: number;
+  /** Small source line under a section (replaces the Coin Up default). */
+  note?: string;
 };
 
 export type Pin = { t: string; good?: boolean };
@@ -50,11 +52,11 @@ export type Slide = Base &
     | { kind: "teardown" }
     | { kind: "scores"; criteria: string[] }
     | { kind: "tradeoff"; takeaways: { t: string; rec: string }[] }
-    | { kind: "community"; sources: { name: string; image: string }[]; stats: { v: number; t: string }[] }
-    | { kind: "personas"; people: { name: string; role: string; image: string; level: number; facts: string[]; needs: string[]; target?: boolean; profile?: [string, string][]; literacy?: string; behaviours?: string[] }[] }
+    | { kind: "community"; sources: { name: string; image: string; icon?: string; caption?: string; bg?: string }[]; stats?: { v: number; t: string }[]; count?: number; countLabel?: string; found?: { t: string; d: string }[] }
+    | { kind: "personas"; targetLabel?: string; levelLabel?: string; literacyLabel?: string; people: { name: string; role: string; image: string; level: number; facts: string[]; needs: string[]; target?: boolean; profile?: [string, string][]; literacy?: string; behaviours?: string[] }[] }
     | { kind: "hypotheses"; items: { id: Trace | "H3"; problem: string; hmw: string; in?: string }[] }
     | { kind: "stats"; items: { value: number; label: string; detail?: string; source: string; type?: string }[] }
-    | { kind: "problems"; statement: string; items: { title: string; answer: string }[] }
+    | { kind: "problems"; statement: string; items: { title: string; answer: string }[]; source?: string }
     | { kind: "journey"; stages: { name: string; pain: string; fix: string; mood: number; feel?: string; act?: string; touch?: string }[] }
     | { kind: "matrix"; cols: string[]; rows: [string, string, string][] }
     | { kind: "flow" }
@@ -62,14 +64,16 @@ export type Slide = Base &
     | { kind: "screens"; items: { name: string; image: string; principle: string; instead: string; chose: string; trace: Trace[] }[] }
     | { kind: "decisions" }
     | { kind: "components" }
-    | { kind: "decks"; grid: string[]; pages: { image: string; week: string }[]; pdf?: string }
-    | { kind: "edges"; items: { name: string; message: string; action: string; back: string }[] }
+    | { kind: "decks"; grid: string[]; pages: { image: string; week: string }[]; pdf?: string; ratio?: "a4"; stats?: { v: string; t: string }[] }
+    | { kind: "edges"; sheet?: string; items: { name: string; message: string; action: string; back: string }[] }
     | { kind: "prototype"; text: string }
     | { kind: "tech"; text: string }
     | { kind: "cards"; items: { title: string; text: string; tag?: string }[]; foot?: string }
     | { kind: "fit"; bridges: { from: string; image: string; to: string; principle: string; at: string }[]; role: { ask: string; proof: string; at: string[] }[]; why: { title: string; proof: string }[]; honest: string }
     | { kind: "film" }
-    | { kind: "end"; text: string }
+    | { kind: "end"; text: string; links?: { t: string; href: string }[] }
+    | { kind: "flotilla"; part: string; [k: string]: unknown }
+    | { kind: "mad"; part: string; [k: string]: unknown }
   );
 
 export const project = {

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import {
   BookOpen, ListOrdered, ShieldCheck, Lock, Check, X, Play, Pause, GitBranch, MessageSquare, Newspaper,
-  Eye, EyeOff, ArrowDownLeft, ArrowUpRight, ArrowLeftRight, Zap, Link2, Droplet, ChevronRight, AlertCircle, Send, Target,
+  Mic, Globe, Eye, EyeOff, ArrowDownLeft, ArrowUpRight, ArrowLeftRight, Zap, Link2, Droplet, ChevronRight, AlertCircle, Send, Target,
 } from "lucide-react";
 import type { Slide, Trace } from "@/content/coinup";
 import { wallets, TRACE, img } from "@/content/coinup";
@@ -43,10 +43,10 @@ export function Brief({ s }: { s: Of<"brief"> }) {
           </p>
         </div>
         {/* Four goals on a cross: two lines split the space, each quadrant opens on hover or tap */}
-        <div className="relative grid grid-cols-2" onMouseLeave={() => setHover(null)}>
-          <motion.span className="absolute left-1/2 top-0 h-full w-px origin-top bg-ink/25" initial={{ scaleY: 0 }} animate={seen ? { scaleY: 1 } : {}} transition={{ delay: 0.7, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }} />
-          <motion.span className="absolute left-0 top-1/2 h-px w-full origin-left bg-ink/25" initial={{ scaleX: 0 }} animate={seen ? { scaleX: 1 } : {}} transition={{ delay: 0.85, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }} />
-          <motion.span className="absolute left-1/2 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber" initial={{ scale: 0 }} animate={seen ? { scale: 1 } : {}} transition={{ delay: 1.4, type: "spring" }} />
+        <div className="relative grid auto-rows-fr grid-cols-2" onMouseLeave={() => setHover(null)}>
+          <motion.span className="pointer-events-none absolute left-1/2 top-0 z-10 h-full w-px origin-top bg-ink/25" initial={{ scaleY: 0 }} animate={seen ? { scaleY: 1 } : {}} transition={{ delay: 0.7, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }} />
+          <motion.span className="pointer-events-none absolute left-0 top-1/2 z-10 h-px w-full origin-left bg-ink/25" initial={{ scaleX: 0 }} animate={seen ? { scaleX: 1 } : {}} transition={{ delay: 0.85, duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }} />
+          <motion.span className="pointer-events-none absolute left-1/2 top-1/2 z-10 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber" initial={{ scale: 0 }} animate={seen ? { scale: 1 } : {}} transition={{ delay: 1.4, type: "spring" }} />
           {s.goals.map((g, i) => {
             const Ic = GOAL_ICON[g.icon as keyof typeof GOAL_ICON] ?? Check;
             const on = (hover ?? pick) === i;
@@ -54,7 +54,7 @@ export function Brief({ s }: { s: Of<"brief"> }) {
               <motion.button key={g.t} type="button" onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onClick={() => setPick(i)}
                 initial={{ opacity: 0 }} animate={seen ? { opacity: 1 } : {}} transition={{ delay: 1 + i * 0.12 }}
                 className={`group relative flex flex-col gap-6 p-6 text-left @5xl:p-8 ${i % 2 ? "items-end text-right" : ""}`}>
-                <motion.span className="absolute inset-2 rounded-2xl bg-amber/10" initial={false} animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 0.92 }} transition={{ duration: 0.3 }} />
+                <motion.span className="absolute inset-4 rounded-2xl bg-amber/10" initial={false} animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 0.92 }} transition={{ duration: 0.3 }} />
                 <motion.span className="relative" animate={{ scale: on ? 1.15 : 1, rotate: on ? -6 : 0 }} transition={{ type: "spring", stiffness: 300, damping: 18 }}>
                   <Ic size={32} className={on ? "text-amber" : "text-dim"} />
                 </motion.span>
@@ -64,7 +64,6 @@ export function Brief({ s }: { s: Of<"brief"> }) {
                 {g.d && (
                   <motion.div initial={false} animate={{ opacity: on ? 1 : 0, y: on ? 0 : 6 }} transition={{ duration: 0.25 }} aria-hidden={!on}>
                     <p className="pt-2 text-[14.5px] leading-snug text-mute">{g.d}</p>
-                    {g.in && <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">→ {g.in}</div>}
                   </motion.div>
                 )}
                 </div>
@@ -98,7 +97,7 @@ export function Arc({ s }: { s: Of<"arc"> }) {
         </div>
         <div className="grid grid-cols-3 gap-3">
           {s.weeks.map((wk, k) => (
-            <button key={wk.name} onClick={() => setI(k)} className={`rounded-2xl p-5 text-left transition ${k === i ? "bg-amber text-black" : "bg-card hover:bg-[#efebe3]"}`}>
+            <button key={wk.name} onClick={() => setI(k)} className={`rounded-2xl bg-gradient-to-br p-5 text-left shadow-[0_1px_0_rgba(255,255,255,.6)_inset] transition ${k === i ? "from-[#ffbb3d] via-amber to-[#e08a00] text-black" : "from-white to-[#efebe3] hover:to-[#e6e1d6]"}`}>
               <div className={`font-mono text-[12px] ${k === i ? "text-black/60" : "text-dim"}`}>{wk.name} · {wk.phase}</div>
               <div className="mt-2 text-[28px] font-semibold">{wk.verb}</div>
             </button>
@@ -352,40 +351,51 @@ function Count({ to, run, suffix = "" }: { to: number; run: boolean; suffix?: st
   return <>{n}{suffix}</>;
 }
 const SRC_ICON = [GitBranch, MessageSquare, Newspaper];
+const ICONS: Record<string, typeof GitBranch> = { git: GitBranch, chat: MessageSquare, news: Newspaper, mic: Mic, globe: Globe };
 export function Community({ s }: { s: Of<"community"> }) {
   const [ref, seen] = useSeen<HTMLDivElement>();
   return (
     <Frame s={s}>
       <div ref={ref} className="flex flex-col gap-12">
         {/* Where I listened: the three sources, large enough to read */}
-        <div className="grid gap-5 @3xl:grid-cols-3">
+        <div className={`grid gap-5 ${s.sources.length > 3 ? "@3xl:grid-cols-2 @5xl:grid-cols-4" : "@3xl:grid-cols-3"}`}>
           {s.sources.map((src, k) => {
-            const Ic = SRC_ICON[k];
+            const Ic = (src.icon && ICONS[src.icon]) || SRC_ICON[k % 3];
             return (
               <motion.div key={src.name} className="overflow-hidden rounded-2xl bg-[#111] shadow-[0_24px_50px_-24px_rgba(0,0,0,.6)] ring-1 ring-white/10"
                 initial={{ opacity: 0, y: 40, rotate: 0 }} animate={seen ? { opacity: 1, y: 0, rotate: [-1.2, 0.8, -0.6][k] } : {}} transition={{ delay: k * 0.15, type: "spring", stiffness: 80 }}
                 whileHover={{ rotate: 0, y: -6 }}>
                 <div className="flex items-center gap-2 border-b border-white/5 px-4 py-2.5 text-[14px] text-white/80"><Ic size={15} />{src.name}</div>
-                <img src={src.image} alt={src.name} className="aspect-[16/10] w-full object-cover object-top" />
+                <img src={src.image} alt={src.name} className={`aspect-[16/10] w-full ${src.bg ? "object-contain" : "object-cover object-top"}`} style={src.bg ? { background: src.bg } : undefined} />
+                {src.caption && <p className="border-t border-white/5 px-4 py-3 text-[13.5px] leading-snug text-white/70">{src.caption}</p>}
               </motion.div>
             );
           })}
         </div>
         {/* What it added up to */}
-        <div className="grid items-center gap-8 @3xl:grid-cols-[auto_1fr]">
+        {s.found && (
+          <div className="grid gap-4 @3xl:grid-cols-3">
+            {s.found.map((f, k) => (
+              <motion.div key={f.t} initial={{ opacity: 0, y: 20 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.6 + k * 0.12 }} className="rounded-2xl border-l-4 border-amber bg-card p-5">
+                <div className="text-[18px] font-semibold">{f.t}</div><p className="mt-1.5 text-[15px] leading-relaxed text-mute">{f.d}</p>
+              </motion.div>
+            ))}
+          </div>
+        )}
+        {s.stats && <div className="grid items-center gap-8 @3xl:grid-cols-[auto_1fr]">
           <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={seen ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 0.5 }} className="@3xl:pr-6">
-            <div className="text-[96px] font-semibold leading-none tracking-tight text-amber"><Count to={30} run={seen} suffix="+" /></div>
-            <div className="mt-2 text-[17px] text-mute">public discussions<br />affinity-mapped</div>
+            <div className="text-[96px] font-semibold leading-none tracking-tight text-amber"><Count to={s.count ?? 30} run={seen} suffix="+" /></div>
+            <div className="mt-2 text-[17px] text-mute">{s.countLabel ?? <>public discussions<br />affinity-mapped</>}</div>
           </motion.div>
           <div className="grid gap-5 sm:grid-cols-3">
-            {s.stats.map((st, k) => (
+            {s.stats!.map((st, k) => (
               <motion.div key={st.t} className="flex items-center gap-4" initial={{ opacity: 0, x: 30 }} animate={seen ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.8 + k * 0.15 }}>
                 <Ring v={st.v} max={100} color={["#f7a00b", "#ff5a4e", "#00c2f3"][k]} size={84} label={`${st.v}%`} />
                 <div className="text-[17px] leading-snug">{st.t}</div>
               </motion.div>
             ))}
           </div>
-        </div>
+        </div>}
       </div>
     </Frame>
   );
@@ -406,20 +416,20 @@ export function Personas({ s }: { s: Of<"personas"> }) {
         ))}
       </div>
     }>
-      <div ref={ref} className="grid items-stretch gap-6 @3xl:grid-cols-2">
+      <div ref={ref} className={`grid items-stretch gap-6 ${s.people.length === 3 ? "@3xl:grid-cols-3" : "@3xl:grid-cols-2"}`}>
         {s.people.map((p, k) => {
           const on = target === k;
           return (
             <motion.div key={p.name} initial={{ opacity: 0, y: 30 }} animate={seen ? { opacity: on ? 1 : 0.45, y: 0 } : {}} transition={{ delay: seen ? 0 : k * 0.15, duration: 0.35 }}
               className={`relative flex flex-col rounded-3xl bg-card p-6 ring-2 transition-[box-shadow] ${on ? "ring-amber" : "ring-transparent"}`}>
-              <div className="flex gap-6">
-                <img src={p.image} alt="" className="aspect-[3/4] w-[40%] shrink-0 self-start rounded-2xl object-cover" />
+              <div className={`flex gap-6 ${s.people.length === 3 ? "flex-col gap-5" : ""}`}>
+                <img src={p.image} alt="" className={`shrink-0 self-start rounded-2xl object-cover ${s.people.length === 3 ? "aspect-[4/3] w-full object-[50%_25%]" : "aspect-[3/4] w-[40%]"}`} />
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <div className={`mb-3 h-7 w-fit rounded-full bg-amber px-3 py-1 text-[12px] font-semibold text-black transition-opacity ${on ? "opacity-100" : "opacity-0"}`} aria-hidden={!on}>Coin Up target user</div>
+                  <div className={`mb-3 h-7 w-fit rounded-full bg-amber px-3 py-1 text-[12px] font-semibold text-black transition-opacity ${on ? "opacity-100" : "opacity-0"}`} aria-hidden={!on}>{s.targetLabel ?? "Coin Up target user"}</div>
                   <div className="text-[36px] font-semibold leading-none">{p.name}</div>
                   <div className="mt-1 text-[17px] text-accent">{p.role}</div>
                   <div className="mt-4 flex flex-wrap gap-1.5">{p.facts.map((f) => <Chip key={f}>{f}</Chip>)}</div>
-                  <div className="mt-5"><Label>Bitcoin expertise</Label></div>
+                  <div className="mt-5"><Label>{s.levelLabel ?? "Bitcoin expertise"}</Label></div>
                   <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-line"><motion.div className="h-full bg-amber" initial={{ width: 0 }} animate={{ width: seen ? `${p.level * 100}%` : 0 }} transition={{ delay: 0.5, duration: 1 }} /></div>
                   <div className="mt-5"><Label>Needs from the platform</Label></div>
                   <ul className="mt-2 space-y-1.5">{p.needs.map((n) => <li key={n} className="flex gap-2 text-[15px] leading-snug"><ChevronRight size={16} className="mt-0.5 shrink-0 text-amber" />{n}</li>)}</ul>
@@ -431,7 +441,7 @@ export function Personas({ s }: { s: Of<"personas"> }) {
                     <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 @5xl:grid-cols-3">
                       {p.profile?.map(([l, v]) => <div key={l}><Label>{l}</Label><div className="mt-1 text-[15px] leading-snug">{v}</div></div>)}
                     </div>
-                    {p.literacy && <div className="mt-5 rounded-2xl bg-paper p-4"><Label>Financial literacy</Label><div className="mt-1 text-[15px] leading-snug">{p.literacy}</div></div>}
+                    {p.literacy && <div className="mt-5 rounded-2xl bg-paper p-4"><Label>{s.literacyLabel ?? "Financial literacy"}</Label><div className="mt-1 text-[15px] leading-snug">{p.literacy}</div></div>}
                     {p.behaviours && <div className="mt-5"><Label>Behaviours</Label>
                       <ul className="mt-2 space-y-1.5">{p.behaviours.map((n) => <li key={n} className="flex gap-2 text-[15px] leading-snug"><span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-amber" />{n}</li>)}</ul></div>}
                   </motion.div>

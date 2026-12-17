@@ -14,6 +14,8 @@ import { StickyNotes } from "./Sticky";
 import { UserFlow } from "./UserFlow";
 import { Fit } from "./Fit";
 import { ShowcaseVideo } from "./ShowcaseVideo";
+import { FlotillaSlide } from "./flotilla/slides";
+import { MadSlide } from "./mad/slides";
 import { Brief, Arc, Wallets, Teardown, Scores, Tradeoff, Community, Personas, Hypotheses, Flow, Screens, Components } from "./sections";
 
 export { ModeCtx };
@@ -65,6 +67,8 @@ export function SlideView({ s }: { s: Slide }) {
     case "tech": return <Frame s={s}><div className="flex h-full flex-col gap-5"><p className="shrink-0 text-[18px] text-mute">{s.text}</p><div className="min-h-0 flex-1"><Lightning /></div></div></Frame>;
     case "cards": return <Cards s={s} />;
     case "end": return <End s={s} />;
+    case "flotilla": return <FlotillaSlide s={s} />;
+    case "mad": return <MadSlide s={s} />;
   }
 }
 
@@ -150,7 +154,7 @@ function Stats({ s }: { s: Of<"stats"> }) {
           </motion.div>
         ))}
       </div>
-      <p className="mt-5 text-[13px] text-dim">Secondary research, as cited in the Week 3 deck · used to frame the problem, not as my own findings.</p>
+      <p className="mt-5 text-[13px] text-dim">{s.note ?? "Secondary research, as cited in the Week 3 deck · used to frame the problem, not as my own findings."}</p>
     </Frame>
   );
 }
@@ -162,6 +166,7 @@ function Problems({ s }: { s: Of<"problems"> }) {
         <motion.p initial={{ opacity: 0 }} viewport={{ once: true, amount: 0.3 }} whileInView={{ opacity: 1 }} className="max-w-5xl rounded-2xl border-l-4 border-amber bg-card px-6 py-4 text-[24px] leading-snug">
           <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-amber">HMW · </span>{s.statement}
         </motion.p>
+        {s.source && <p className="-mt-2 flex max-w-5xl items-start gap-2 text-[15px] leading-relaxed text-mute"><span className="mt-[7px] size-2 shrink-0 rounded-full bg-amber" />{s.source}</p>}
         <StickyNotes hint="Click a friction point for the design answer" items={s.items.map((it, n) => ({ tag: `0${n + 1} · Friction`, title: it.title, answerTag: `0${n + 1} · Design answer`, answer: it.answer }))} />
       </div>
     </Frame>
@@ -173,7 +178,7 @@ function Face({ m, on }: { m: number; on: boolean }) {
   const curve = (m - 0.45) * 9; // mouth: frown below the middle, smile above
   return (
     <g>
-      <circle r={13} fill={on ? "#ffc867" : "#f6ecdd"} stroke="#4b3527" strokeWidth={1.6} />
+      <circle r={13} fill={on ? "var(--note-a, #ffc867)" : "#f6ecdd"} stroke="#4b3527" strokeWidth={1.6} />
       <circle cx={-4.5} cy={-3} r={1.4} fill="#4b3527" /><circle cx={4.5} cy={-3} r={1.4} fill="#4b3527" />
       <path d={`M -5.5 ${5 - curve / 3} Q 0 ${5 + curve} 5.5 ${5 - curve / 3}`} fill="none" stroke="#4b3527" strokeWidth={1.6} strokeLinecap="round" />
     </g>
@@ -207,7 +212,7 @@ function Journey({ s }: { s: Of<"journey"> }) {
             {ROWS.map((r, ri) => (
               <div key={r.k} className={`grid grid-cols-[44px_repeat(5,1fr)] ${ri ? "border-t border-[#6b5545]/45" : ""}`} style={{ gridTemplateColumns: `44px repeat(${n}, 1fr)` }}>
                 {/* the orange rail with rotated row labels */}
-                <div className="relative flex items-center justify-center bg-gradient-to-r from-[#f7a00b] to-[#ffc867]">
+                <div className="relative flex items-center justify-center bg-gradient-to-r from-[var(--j-a,#f7a00b)] to-[var(--note-a,#ffc867)]">
                   <span className="whitespace-nowrap text-[12px] font-semibold text-[#2b1d10] [writing-mode:vertical-rl] rotate-180">{r.t}</span>
                 </div>
                 {r.k === "feel" ? (
@@ -227,7 +232,7 @@ function Journey({ s }: { s: Of<"journey"> }) {
                 ) : (
                   s.stages.map((st, k) => (
                     <motion.div key={k} onMouseEnter={() => setHover(k)} onMouseLeave={() => setHover(null)} animate={col(k)}
-                      className={`px-5 py-4 transition-colors ${hover === k ? "bg-[#ffc867]/25" : ""} ${r.k === "name" ? "text-[16px] font-semibold leading-snug" : "text-[14.5px] leading-snug text-[#2a2a2a]"}`}>
+                      className={`px-5 py-4 transition-colors ${hover === k ? "bg-[color-mix(in_srgb,var(--note-a,#ffc867)_25%,transparent)]" : ""} ${r.k === "name" ? "text-[16px] font-semibold leading-snug" : "text-[14.5px] leading-snug text-[#2a2a2a]"}`}>
                       {r.k === "touch" ? (
                         <div className="flex flex-wrap gap-1.5">{(st.touch ?? "").split(" · ").map((t) => <span key={t} className="rounded-full bg-[#141414] px-2.5 py-1 text-[11.5px] text-white">{t}</span>)}</div>
                       ) : (st[r.k] as string)}
@@ -238,7 +243,7 @@ function Journey({ s }: { s: Of<"journey"> }) {
             ))}
           </div>
         </div>
-        <p className="mt-4 text-[13px] text-dim">From the Week 3 deck · hover a stage to follow it down the rows.</p>
+        <p className="mt-4 text-[13px] text-dim">{s.note ?? "From the Week 3 deck · hover a stage to follow it down the rows."}</p>
       </div>
     </Frame>
   );
@@ -305,7 +310,7 @@ function Edges({ s }: { s: Of<"edges"> }) {
           ))}
         </div>
         <div className="relative mx-auto flex min-h-[330px] w-full max-w-[380px] items-end justify-center overflow-hidden rounded-[32px] bg-[#141414] ring-1 ring-white/10">
-          <div className="absolute inset-x-0 top-10 text-center text-[13px] text-white/40">Coin Up · error sheet</div>
+          <div className="absolute inset-x-0 top-10 text-center text-[13px] text-white/40">{s.sheet ?? "Coin Up · error sheet"}</div>
           <AnimatePresence mode="wait">
             <motion.div key={i} initial={{ y: 260 }} animate={{ y: 0 }} exit={{ y: 260 }} transition={{ type: "spring", damping: 24 }}
               className="w-full rounded-t-[28px] bg-[#1b1b1b] p-6 pb-7 text-white">
@@ -356,8 +361,9 @@ function End({ s }: { s: Of<"end"> }) {
       <p className="mt-6 max-w-2xl text-[22px] text-black/70">{s.text}</p>
       <div className="mt-12 flex flex-wrap gap-x-10 gap-y-3 text-[17px]">
         <span>herambbhavsar7@gmail.com</span>
-        <a className="underline decoration-black/40 underline-offset-4 hover:decoration-black" href="https://www.linkedin.com/in/heramb-bhavsar" target="_blank">LinkedIn</a>
-        <a className="underline decoration-black/40 underline-offset-4 hover:decoration-black" href={project.behance} target="_blank">Behance</a>
+        {(s.links ?? [{ t: "LinkedIn", href: "https://www.linkedin.com/in/heramb-bhavsar" }, { t: "Behance", href: project.behance }]).map((l) => (
+          <a key={l.t} className="underline decoration-black/40 underline-offset-4 hover:decoration-black" href={l.href} target="_blank">{l.t}</a>
+        ))}
       </div>
     </div>
     </div>

@@ -12,7 +12,7 @@ export const usePresent = () => useContext(ModeCtx) === "present";
 export function Frame({ s, children, right }: { s: Slide; children: React.ReactNode; right?: React.ReactNode }) {
   const p = usePresent();
   return (
-    <div className={`@container flex w-full flex-col ${p ? "h-full px-24 pb-14 pt-14" : "mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24"}`}>
+    <div className={`@container flex w-full flex-col ${p ? "h-full px-24 pb-14 pt-14" : "mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16"}`}>
       {(s.label || s.title) && (
         <div className={`flex ${p ? "items-end justify-between" : "flex-col items-start md:flex-row md:items-end md:justify-between"} gap-6 ${p ? "mb-8 shrink-0" : "mb-10"}`}>
           <div>

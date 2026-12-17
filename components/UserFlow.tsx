@@ -12,8 +12,8 @@ import { Frame } from "./frame";
  * failure triggers, joined by grey paths. Happy path draws in step by step; each
  * scenario tab lights up its failure branch and the route back.
  */
-type N = { id: string; t: string; x: number; y: number; w: number; h: number; opts?: string[]; pick?: number; kind?: "screen" | "ui" | "fail" };
-const W = 1240, H = 500;
+export type N = { id: string; t: string; x: number; y: number; w: number; h: number; opts?: string[]; pick?: number; kind?: "screen" | "ui" | "fail" };
+const W0 = 1240, H0 = 500;
 
 // Positions follow the Figma diagram: main path left → right, alternatives below,
 // failures above/below the screen where they happen.
@@ -44,15 +44,15 @@ const LIST: N[] = [
 ];
 const L: Record<string, N> = Object.fromEntries(LIST.map((n) => [n.id, n]));
 
-const cx = (n: N) => n.x + n.w / 2, cy = (n: N) => n.y + n.h / 2;
-const R = (n: N) => n.x + n.w, B = (n: N) => n.y + n.h;
-const mid = (a: N, b: N) => (R(a) + b.x) / 2;
+export const cx = (n: N) => n.x + n.w / 2, cy = (n: N) => n.y + n.h / 2;
+export const R = (n: N) => n.x + n.w, B = (n: N) => n.y + n.h;
+export const mid = (a: N, b: N) => (R(a) + b.x) / 2;
 /** Orthogonal path from the right edge of a to the left edge of b. */
-const hv = (a: N, b: N) => `M${R(a)},${cy(a)} H${mid(a, b)} V${cy(b)} H${b.x}`;
-const vUp = (a: N, b: N) => `M${cx(a)},${a.y} V${B(b)}`;
-const vDown = (a: N, b: N) => `M${cx(a)},${B(a)} V${b.y}`;
+export const hv = (a: N, b: N) => `M${R(a)},${cy(a)} H${mid(a, b)} V${cy(b)} H${b.x}`;
+export const vUp = (a: N, b: N) => `M${cx(a)},${a.y} V${B(b)}`;
+export const vDown = (a: N, b: N) => `M${cx(a)},${B(a)} V${b.y}`;
 
-type E = { d: string; s: string[] };
+export type E = { d: string; s: string[] };
 const HAPPY = ["home", "net", "rec", "scan", "amt", "amtU", "conf", "send", "stat"];
 const EDGES: E[] = [
   { d: hv(L.home, L.net), s: ["happy"] },
@@ -94,13 +94,18 @@ const SCEN: { id: string; t: string; nodes: string[]; note: string }[] = [
   { id: "cancel", t: "User cancels", nodes: ["conf", "fCan", "back", "home"], note: "Cancelling at confirm is always one step, and it returns home." },
 ];
 
-const LIGHT = "#ffd54f", ORANGE = "#f7a00b";
+const LIGHT0 = "#ffd54f", ORANGE0 = "#f7a00b";
 
-export function UserFlow({ s }: { s: Extract<Slide, { kind: "flow" }> }) {
+export type FlowData = { list: N[]; edges: E[]; scen: { id: string; t: string; nodes: string[]; note: string }[]; happy: string[]; w: number; h: number; light: string; orange: string; pickText?: string; lightText?: string; legend?: [string, string, string] };
+const COIN: FlowData = { list: LIST, edges: EDGES, scen: SCEN, happy: HAPPY, w: W0, h: H0, light: LIGHT0, orange: ORANGE0 };
+
+export function UserFlow({ s, data = COIN }: { s: Slide; data?: FlowData }) {
+  const { list: LISTd, edges: EDGESd, scen: SCENd, happy: HAPPYd, w: W, h: H, light: LIGHT, orange: ORANGE } = data;
+  const Ld: Record<string, N> = Object.fromEntries(LISTd.map((n) => [n.id, n]));
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [scen, setScen] = useState("happy");
-  const [step, setStep] = useState(HAPPY.length);
+  const [step, setStep] = useState(HAPPYd.length);
   const [seen, setSeen] = useState(false);
   useLayoutEffect(() => {
     const el = box.current; if (!el) return;
@@ -114,16 +119,16 @@ export function UserFlow({ s }: { s: Extract<Slide, { kind: "flow" }> }) {
   });
   const play = () => { setScen("happy"); setStep(0); };
   useEffect(() => {
-    if (scen !== "happy" || step >= HAPPY.length) return;
+    if (scen !== "happy" || step >= HAPPYd.length) return;
     const t = setTimeout(() => setStep((v) => v + 1), 420); return () => clearTimeout(t);
   }, [scen, step]);
 
-  const cur = SCEN.find((x) => x.id === scen)!;
-  const lit = (id: string) => scen === "happy" ? HAPPY.indexOf(id) > -1 && HAPPY.indexOf(id) < step : cur.nodes.includes(id);
+  const cur = SCENd.find((x) => x.id === scen)!;
+  const lit = (id: string) => scen === "happy" ? HAPPYd.indexOf(id) > -1 && HAPPYd.indexOf(id) < step : cur.nodes.includes(id);
   const edgeOn = (e: E) => {
     if (scen === "happy") {
       if (!e.s.includes("happy")) return false;
-      const k = EDGES.filter((x) => x.s.includes("happy")).indexOf(e);
+      const k = EDGESd.filter((x) => x.s.includes("happy")).indexOf(e);
       return k < step - 1;
     }
     return e.s.includes(scen);
@@ -133,7 +138,7 @@ export function UserFlow({ s }: { s: Extract<Slide, { kind: "flow" }> }) {
   return (
     <Frame s={s} right={
       <div className="flex flex-wrap gap-1 rounded-full border border-line bg-card p-1">
-        {SCEN.map((x) => (
+        {SCENd.map((x) => (
           <button key={x.id} onClick={() => (x.id === "happy" ? play() : setScen(x.id))}
             className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[14px] transition ${scen === x.id ? (x.id === "happy" ? "bg-amber text-black" : "bg-ink text-white") : "text-mute hover:text-ink"}`}>
             {x.id === "happy" && <Play size={12} />}{x.t}
@@ -141,25 +146,25 @@ export function UserFlow({ s }: { s: Extract<Slide, { kind: "flow" }> }) {
         ))}
       </div>}>
       <motion.p key={scen} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mb-6 max-w-2xl text-[17px] leading-relaxed text-mute">{cur.note}</motion.p>
-      <div ref={box} className="no-scrollbar w-full overflow-x-auto rounded-3xl border border-line bg-[#ededea] p-4 md:p-6">
+      <div ref={box} className="no-scrollbar w-full overflow-x-auto rounded-3xl border border-line bg-[var(--flow-bg,#ededea)] p-4 md:p-6">
         <div className="relative origin-top-left" style={{ width: W * scale, height: H * scale }}>
           <div className="absolute left-0 top-0" style={{ width: W, height: H, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
             <svg width={W} height={H} className="absolute inset-0" fill="none">
-              {EDGES.map((e, k) => (
-                <path key={k} d={e.d} stroke="#cfcfcb" strokeWidth={6} strokeLinejoin="round" opacity={e.s.includes("happy") || e.s.includes("alt") ? 1 : 0.35} />
+              {EDGESd.map((e, k) => (
+                <path key={k} d={e.d} stroke={data.lightText ? "#c9c3e6" : "#cfcfcb"} strokeWidth={6} strokeLinejoin="round" opacity={e.s.includes("happy") || e.s.includes("alt") ? 1 : 0.35} />
               ))}
-              {EDGES.map((e, k) => (
+              {EDGESd.map((e, k) => (
                 <motion.path key={`on${k}`} d={e.d} stroke={scen === "happy" ? ORANGE : e.s.includes(scen) && scen !== "happy" ? "#141414" : ORANGE} strokeWidth={3} strokeLinejoin="round"
                   initial={false} animate={{ pathLength: edgeOn(e) ? 1 : 0, opacity: edgeOn(e) ? 1 : 0 }} transition={{ duration: 0.4, ease: "easeInOut" }} />
               ))}
             </svg>
-            {Object.values(L).map((n) => {
+            {Object.values(Ld).map((n) => {
               const on = lit(n.id);
               if (n.kind) {
                 const vis = failVisible(n);
                 return (
-                  <motion.div key={n.id} className="absolute flex items-center rounded-xl px-3 text-[13.5px] font-medium leading-tight text-black"
-                    style={{ left: n.x, top: n.y, width: n.w, height: n.h, background: n.kind === "fail" ? ORANGE : LIGHT }}
+                  <motion.div key={n.id} className="absolute flex items-center rounded-xl px-3 text-[13.5px] font-medium leading-tight" data-k={n.kind}
+                    style={{ left: n.x, top: n.y, width: n.w, height: n.h, background: n.kind === "fail" ? ORANGE : LIGHT, color: n.kind === "fail" ? (data.lightText ? "#fff" : "#000") : (data.lightText ?? "#000") }}
                     animate={{ opacity: vis ? 1 : 0.28, scale: vis ? 1 : 0.97 }} transition={{ duration: 0.3 }}>
                     {n.t}
                   </motion.div>
@@ -168,11 +173,11 @@ export function UserFlow({ s }: { s: Extract<Slide, { kind: "flow" }> }) {
               return (
                 <motion.div key={n.id} className="absolute rounded-xl bg-[#0d0d0d] p-2.5 text-white"
                   style={{ left: n.x, top: n.y, width: n.w, minHeight: n.h }}
-                  animate={{ opacity: on || scen !== "happy" ? 1 : 0.35, boxShadow: on ? "0 0 0 2px #f7a00b, 0 12px 30px -12px rgba(0,0,0,.5)" : "0 0 0 0px #f7a00b" }} transition={{ duration: 0.3 }}>
+                  animate={{ opacity: on || scen !== "happy" ? 1 : 0.35, boxShadow: on ? `0 0 0 2px ${ORANGE}, 0 12px 30px -12px rgba(0,0,0,.5)` : `0 0 0 0px ${ORANGE}` }} transition={{ duration: 0.3 }}>
                   <div className="text-[15px] font-semibold leading-tight">{n.t}</div>
                   <div className="mt-2 flex flex-col items-start gap-1.5">
                     {n.opts?.map((o, k) => (
-                      <span key={o} className={`whitespace-nowrap rounded-full px-2 py-[3px] text-[12px] ${k === n.pick ? "text-[#f7c35a] ring-1 ring-[#f7a00b]" : "bg-[#262626] text-white/60"}`}>{o}</span>
+                      <span key={o} className={`whitespace-nowrap rounded-full px-2 py-[3px] text-[12px] ${k === n.pick ? "ring-1" : "bg-[#262626] text-white/60"}`} style={k === n.pick ? { color: data.pickText ?? "#f7c35a", boxShadow: `inset 0 0 0 1px ${ORANGE}` } : undefined}>{o}</span>
                     ))}
                   </div>
                 </motion.div>
@@ -182,9 +187,9 @@ export function UserFlow({ s }: { s: Extract<Slide, { kind: "flow" }> }) {
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-5 text-[13px] text-mute">
-        <span className="flex items-center gap-2"><span className="size-3 rounded bg-[#0d0d0d]" />Screen · chosen option outlined</span>
-        <span className="flex items-center gap-2"><span className="size-3 rounded" style={{ background: LIGHT }} />What the user sees</span>
-        <span className="flex items-center gap-2"><span className="size-3 rounded" style={{ background: ORANGE }} />What went wrong</span>
+        <span className="flex items-center gap-2"><span className="size-3 rounded bg-[#0d0d0d]" />{data.legend?.[0] ?? "Screen · chosen option outlined"}</span>
+        <span className="flex items-center gap-2"><span className="size-3 rounded" style={{ background: LIGHT }} />{data.legend?.[1] ?? "What the user sees"}</span>
+        <span className="flex items-center gap-2"><span className="size-3 rounded" style={{ background: ORANGE }} />{data.legend?.[2] ?? "What went wrong"}</span>
       </div>
     </Frame>
   );

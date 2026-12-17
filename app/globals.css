@@ -167,10 +167,15 @@ body::after {
   --color-bg: #f3f1fb;
   --color-card: #ffffff;
   --color-line: #dcd7ef;
-  --color-paper: #ecE9f8;
+  --color-paper: #e9e6f6;
   --color-accent: #5646d6;
-  --color-amber: #6b5af0;
-  --color-sun: #a99cff;
+  --color-amber: #9a8cff;
+  --color-sun: #c4bcff;
+  --note-a: #c9c0ff;
+  --note-b: #221d3f;
+  --note-m: #332d58;
+  --j-a: #7a6af5;
+  --flow-bg: #ebe8f6;
   background: var(--color-bg);
   color: var(--color-ink);
 }
@@ -182,6 +187,61 @@ body::after {
   --color-card: #1e1b3c;
   --color-line: #2f2b55;
   --color-paper: #29254d;
-  --color-accent: #a99cff;
+  --color-accent: #b3a8ff;
 }
-.flo ::selection { background: #6b5af0; color: #fff; }
+.flo .grain { background-image: radial-gradient(120% 120% at 85% 10%, rgba(122,106,245,.22), transparent 55%), radial-gradient(80% 80% at 0% 100%, rgba(196,188,255,.12), transparent 60%); }
+.flo ::selection { background: #9a8cff; color: #000; }
+
+/* Flotilla hero: dark grey, with a soft violet glow */
+.hero-grey {
+  --color-ink: #f4f4f6; --color-mute: #b4b4bd; --color-dim: #8a8a94; --color-line: #34343a;
+  --color-accent: #b3a8ff; --color-amber: #8c80ff;
+  color: var(--color-ink);
+  background: radial-gradient(90% 90% at 85% 15%, rgba(122,106,245,.22), transparent 60%), #1b1b1e;
+}
+
+/* MAD Spaces: tokens from mad-spaces/design-system/tokens.json */
+.mad {
+  --color-ink: #1b1a18;
+  --color-mute: #5f5a52;
+  --color-dim: #8c857a;
+  --color-bg: #f6f3ee;
+  --color-card: #ffffff;
+  --color-line: #e4ded4;
+  --color-paper: #efeae1;
+  --color-accent: #c29102;
+  --color-amber: #fae01a;
+  --color-sun: #fae01a;
+  --note-a: #fae01a;
+  --note-b: #1b1a18;
+  --note-m: #2c2a27;
+  --j-a: #fae01a;
+  --flow-bg: #efeae1;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+.mad .tone-dark {
+  --color-ink: #f6f3ee;
+  --color-mute: #c9c2b6;
+  --color-dim: #8c857a;
+  --color-bg: #121212;
+  --color-card: #1e1e1e;
+  --color-line: #2c2c2c;
+  --color-accent: #fae01a;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+.mad ::selection { background: #fae01a; color: #1b1a18; }
+
+/* Paper grain and fibres on a light home section (MAD Spaces) */
+.paper-light { position: relative; isolation: isolate; }
+.paper-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .14' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .34 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
