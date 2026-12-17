@@ -95,17 +95,33 @@ function ScrollStory({ s }: { s: Of<"decisions"> }) {
   const [pos, setPos] = useState<Pos>({ s: 0, f: null });
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const els = root.current?.querySelectorAll<HTMLElement>("[data-pos]");
-    if (!els) return;
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const [a, b] = (e.target as HTMLElement).dataset.pos!.split(":");
-        setPos({ s: +a, f: b === "-" ? null : +b });
-      });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    // The active card is the one whose content sits nearest the middle of the screen,
+    // so the spotlight always matches the card being read.
+    const els = Array.from(root.current?.querySelectorAll<HTMLElement>("[data-pos]") ?? []);
+    if (!els.length) return;
+    let raf = 0, last = "";
+    const pick = () => {
+      raf = 0;
+      const mid = window.innerHeight * 0.5;
+      let best: HTMLElement | null = null, bd = Infinity;
+      for (const el of els) {
+        const c = (el.firstElementChild as HTMLElement | null) ?? el;
+        const r = c.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) continue;
+        const d = Math.abs((r.top + r.bottom) / 2 - mid);
+        if (d < bd) { bd = d; best = el; }
+      }
+      const key = best?.dataset.pos;
+      if (!key || key === last) return;
+      last = key;
+      const [a, b] = key.split(":");
+      setPos({ s: +a, f: b === "-" ? null : +b });
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(pick); };
+    pick();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
   }, []);
   const total = decisions.reduce((a, d) => a + d.features.length, 0);
   return (

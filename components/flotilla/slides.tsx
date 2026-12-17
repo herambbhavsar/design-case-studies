@@ -40,8 +40,18 @@ export function FlotillaSlide({ s }: { s: FS }) {
 }
 
 // ── Cover ─────────────────────────────────────────────────────
+const HERO = ["a2", "b5", "b8"];
 function Cover() {
   const p = usePresent();
+  // Play the fan only once all three screens are decoded, so no phone ever moves with a half-drawn screen.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let on = true;
+    Promise.all(HERO.map((k) => { const im = new Image(); im.src = D.clean(k); return (im.decode ? im.decode() : Promise.resolve()).catch(() => {}); }))
+      .then(() => on && setReady(true));
+    const t = setTimeout(() => on && setReady(true), 2500);
+    return () => { on = false; clearTimeout(t); };
+  }, []);
   return (
     <div className={`hero-grey relative w-full overflow-hidden ${p ? "h-full" : ""}`}>
       <div className={`@container relative flex w-full ${p ? "h-full items-center px-24" : "mx-auto max-w-6xl px-5 pb-28 pt-12 md:px-8"}`}>
@@ -66,11 +76,15 @@ function Cover() {
           </div>
           {/* phones are sized from this column's width, so the fanned stack never spills onto the headline */}
           <div className={`@container/ph relative flex min-w-0 items-center justify-center ${p ? "h-[min(640px,80vh)]" : "h-[min(440px,118vw)] md:h-[580px]"}`}>
-            {["a2", "b5", "b8"].map((k, i) => (
-              <motion.img key={k} src={D.clean(k)} alt=""
-                className="absolute w-auto rounded-[30px] shadow-[0_40px_100px_-30px_rgba(0,0,0,.7)] ring-[6px] ring-[#0b0a10]"
-                initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: i === 1 ? -10 : 20, rotate: (i - 1) * 9, x: `${(i - 1) * 76}%` }}
-                transition={{ delay: 0.3 + i * 0.15, type: "spring", stiffness: 70 }} style={{ zIndex: i === 1 ? 2 : 1, height: `min(${p ? 560 : 490}px, 78cqw)` }} />
+            {HERO.map((k, i) => (
+              <motion.div key={k}
+                className="absolute overflow-hidden rounded-[30px] bg-[#0b0a10] shadow-[0_40px_100px_-30px_rgba(0,0,0,.7)] ring-[6px] ring-[#0b0a10] will-change-transform"
+                initial={{ opacity: 0, y: 60, rotate: 0, x: "0%" }}
+                animate={ready ? { opacity: 1, y: i === 1 ? -10 : 20, rotate: (i - 1) * 9, x: `${(i - 1) * 76}%` } : {}}
+                transition={{ delay: 0.15 + i * 0.12, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                style={{ zIndex: i === 1 ? 2 : 1, height: `min(${p ? 560 : 490}px, 78cqw)`, aspectRatio: "752 / 1664" }}>
+                <img src={D.clean(k)} alt="" decoding="sync" draggable={false} className="block size-full object-cover" />
+              </motion.div>
             ))}
           </div>
         </div>
