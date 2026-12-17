@@ -497,22 +497,45 @@ export const madSlides: Slide[] = [
     links: [{ t: "Live prototype", href: "https://mad-spaces-prototype.vercel.app/" }, { t: "LinkedIn", href: "https://www.linkedin.com/in/heramb-bhavsar" }], notes: [] },
 ];
 
-// ── Interview guide: the questions we took into homes, each block tied to what it tests ──
-export const guide: { t: string; rq: string; qs: string[]; connect: string }[] = [
-  { t: "Opening", rq: "Orientation, not data", qs: ["How long have you lived here, and who lives with you?", "What has been changed in this home so far?"],
-    connect: "Kept factual and quick, so the real questions start from the person's own home." },
-  { t: "A · The last real decision", rq: "RQ1", qs: ["Tell me about the last change you made to this home. Start from the beginning.", "What made you decide to do it then rather than earlier or later?", "Who else was involved in deciding? What did they want?", "Walk me through what you did first, then next. How long did it take?", "Where did the budget number come from? Before or after you knew what you wanted?", "What did you take to the shop or show the vendor? What happened to it?", "At what point did you feel sure? What made you sure?"],
-    connect: "Retrospective and concrete: we ask what happened, not what they would like. Past behaviour gives evidence; future questions give politeness." },
-  { t: "B · Inspiration and translation", rq: "RQ2", qs: ["Do you save home images anywhere? Can you show me?", "Pick one you like. What do you like about it? What would that mean in this room?", "Have you ever shown one of these to anyone who could make it happen? What did they say?", "Is there something you have wanted for a long time and not done? What stopped it?"],
-    connect: "Tests where a saved picture stops being useful: between liking it and someone being able to build it." },
-  { t: "C · Describing feel without design words", rq: "RQ3", qs: ["If someone walked into this room, what would you want them to feel?", "Is there a room anywhere that feels the way you want yours to feel? Describe it.", "What kind of home would you never want? Why?", "Card sort: twelve unlabelled room photos into yes, no and not sure, then explain the piles."],
-    connect: "If people sort fast but explain slowly, they recognise what they like but can't name it. That gap became vibes as photos of real rooms, not style names." },
-  { t: "D · Coherence and regret", rq: "RQ4", qs: ["Is there anything in this home that doesn't sit right with the rest? Who noticed first?", "If you could undo one decision, which one?", "When did you realise: immediately, or later?"],
-    connect: "Regret shows what a preview has to catch before money is spent, which is why the design sits on the person's own wall." },
-  { t: "E · Renting", rq: "RQ5", qs: ["What are you allowed to change here? How do you know?", "Have you done anything you'd have to undo when you leave?", "If something could go up and come down cleanly, what would you put up?", "How long do you expect to stay? Does that change what you'd spend?"],
-    connect: "Renters were a separate group because permission, not taste, decides for them. This is why removable wallpaper is a first-class option." },
-  { t: "Vendor and expert guide", rq: "RQ6 · RQ7", qs: ["Describe a customer who came in this week. What did they want and how did they say it?", "What do customers bring with them, and what do you do with it?", "How do you show them what the result will look like?", "How often do customers change their mind after work starts? What does it cost you?", "Who measures, and when? What happens when the measurement is wrong?"],
-    connect: "The vendor side of the same decision: where wrong measurements and late changes cost money. It led to exact wall size and a fixed, GST-inclusive quote in the app." },
+// ── Interview guide: the questions we took into homes, each tied to what it tests and where it led ──
+export type GuideQ = { q: string; c: string };
+export const guide: { t: string; rq: string; qs: GuideQ[]; connect: string }[] = [
+  { t: "Opening", rq: "Orientation, not data", connect: "Kept factual and quick, so the real questions start from the person's own home.", qs: [
+    { q: "How long have you lived here, and who lives with you?", c: "Sorts owners, renters and family homes, which became the three personas." },
+    { q: "What has been changed in this home so far?", c: "Shows how much people have already done, so the app starts from their current wall, not a blank room." }] },
+  { t: "A · The last real decision", rq: "RQ1", connect: "Retrospective and concrete: we ask what happened, not what they would like. Past behaviour gives evidence; future questions give politeness.", qs: [
+    { q: "Tell me about the last change you made to this home. Start from the beginning.", c: "The story gives the real journey map: trigger, search, vendor, doubt, install." },
+    { q: "What made you decide to do it then rather than earlier or later?", c: "Triggers were festivals, guests and moving in, so the app opens with occasions, not styles." },
+    { q: "Who else was involved in deciding? What did they want?", c: "Decisions were shared, which led to the share link so family can see the same design." },
+    { q: "Walk me through what you did first, then next. How long did it take?", c: "Weeks went on going back and forth, so design, size and price sit on one screen." },
+    { q: "Where did the budget number come from? Before or after you knew what you wanted?", c: "Budgets came first and were vague, so a GST-inclusive price shows up as soon as a design is picked." },
+    { q: "What did you take to the shop or show the vendor? What happened to it?", c: "Phone photos got lost in translation, so the app sends the vendor the exact wall, size and design." },
+    { q: "At what point did you feel sure? What made you sure?", c: "People felt sure only after seeing it in place, which is why the preview is on their own wall." }] },
+  { t: "B · Inspiration and translation", rq: "RQ2", connect: "Tests where a saved picture stops being useful: between liking it and someone being able to build it.", qs: [
+    { q: "Do you save home images anywhere? Can you show me?", c: "Most saved on Instagram and Pinterest, so a saved photo can be the starting point for a design." },
+    { q: "Pick one you like. What do you like about it? What would that mean in this room?", c: "People liked a feeling, not an object, so the app picks out the vibe, not a product." },
+    { q: "Have you ever shown one of these to anyone who could make it happen? What did they say?", c: "Vendors replied with their stock, not the picture, so the design is printed to order." },
+    { q: "Is there something you have wanted for a long time and not done? What stopped it?", c: "Fear of a costly mistake stopped them, which is why you see it on your wall before you pay." }] },
+  { t: "C · Describing feel without design words", rq: "RQ3", connect: "If people sort fast but explain slowly, they recognise what they like but can't name it.", qs: [
+    { q: "If someone walked into this room, what would you want them to feel?", c: "Answers were feelings like calm or warm, so the search takes feelings as well as styles." },
+    { q: "Is there a room anywhere that feels the way you want yours to feel? Describe it.", c: "Everyone pointed to a real room, so vibes are photos of real rooms, not style names." },
+    { q: "What kind of home would you never want? Why?", c: "Dislikes were clearer than likes, so you can rule things out as well as pick." },
+    { q: "Card sort: twelve unlabelled room photos into yes, no and not sure, then explain the piles.", c: "Fast sorting with slow explaining became the tap-to-pick vibe board in onboarding." }] },
+  { t: "D · Coherence and regret", rq: "RQ4", connect: "Regret shows what a preview has to catch before money is spent.", qs: [
+    { q: "Is there anything in this home that doesn't sit right with the rest? Who noticed first?", c: "Clashes showed up later, so the preview shows the new wall next to what is already in the room." },
+    { q: "If you could undo one decision, which one?", c: "Regrets were mostly colour and scale, the two things the preview shows true to size." },
+    { q: "When did you realise: immediately, or later?", c: "Most realised only after install, which made the before-you-pay preview the core of the app." }] },
+  { t: "E · Renting", rq: "RQ5", connect: "Renters were a separate group because permission, not taste, decides for them.", qs: [
+    { q: "What are you allowed to change here? How do you know?", c: "Rules were unclear and verbal, so there is a renter-safe filter that shows only removable options." },
+    { q: "Have you done anything you'd have to undo when you leave?", c: "Lost deposits came up often, so removable wallpaper is a first-class option, not an extra." },
+    { q: "If something could go up and come down cleanly, what would you put up?", c: "Renters wanted one big statement wall, which became the default single-wall flow." },
+    { q: "How long do you expect to stay? Does that change what you'd spend?", c: "Short stays meant small budgets, so prices start low and are shown per wall." }] },
+  { t: "Vendor and expert guide", rq: "RQ6 · RQ7", connect: "The vendor side of the same decision: where wrong measurements and late changes cost money.", qs: [
+    { q: "Describe a customer who came in this week. What did they want and how did they say it?", c: "Customers described feelings vendors couldn't use, so the app hands vendors a finished design." },
+    { q: "What do customers bring with them, and what do you do with it?", c: "Screenshots with no sizes, so every job reaches the vendor with exact measurements." },
+    { q: "How do you show them what the result will look like?", c: "Mostly with a catalogue, which is the gap the on-wall preview fills." },
+    { q: "How often do customers change their mind after work starts? What does it cost you?", c: "Late changes cost vendors money, so the design is locked before the job is sent." },
+    { q: "Who measures, and when? What happens when the measurement is wrong?", c: "Wrong sizes meant reprints, so the wall is measured in the app from the photo and checked on site." }] },
 ];
 
 // ── Strategy map: the same stakeholders by power over the decision and interest in it ──

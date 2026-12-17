@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { X } from "lucide-react";
 
-type Block = { t: string; rq: string; qs: string[]; connect: string };
+type Block = { t: string; rq: string; qs: { q: string; c: string }[]; connect: string };
 
 /** The interview guide opened inside the page: each block's questions, then what it tests and where it led. */
 export function GuideViewer({ title, blocks, onClose }: { title: string; blocks: Block[]; onClose: () => void }) {
@@ -28,9 +28,14 @@ export function GuideViewer({ title, blocks, onClose }: { title: string; blocks:
             <section key={b.t} className="mt-8 border-t border-black/10 pt-6">
               <div className="flex items-baseline justify-between gap-4"><h3 className="text-[20px] font-bold">{b.t}</h3><span className="shrink-0 font-mono text-[12px] text-[#C29102]">{b.rq}</span></div>
               <ol className="mt-3 divide-y divide-black/10">
-                {b.qs.map((q, i) => <li key={q} className="flex gap-4 py-2.5 text-[15px] leading-snug"><span className="w-5 shrink-0 font-mono text-[12px] leading-[22px] text-black/40">{String(i + 1).padStart(2, "0")}</span>{q}</li>)}
+                {b.qs.map((x, i) => (
+                  <li key={x.q} className="flex gap-4 py-3">
+                    <span className="w-5 shrink-0 font-mono text-[12px] leading-[22px] text-black/40">{String(i + 1).padStart(2, "0")}</span>
+                    <div className="min-w-0"><div className="text-[15px] leading-snug">{x.q}</div>
+                      <div className="mt-1.5 border-l-2 border-[#FAE01A] pl-3 text-[13.5px] leading-relaxed text-black/65"><span className="font-semibold text-[#1B1A18]">Design connect · </span>{x.c}</div></div>
+                  </li>))}
               </ol>
-              <div className="mt-3 border-t-2 border-[#FAE01A] pt-3 text-[14px] leading-relaxed"><span className="font-semibold">Design connect · </span><span className="text-black/70">{b.connect}</span></div>
+              <div className="mt-1 border-t border-black/10 pt-3 text-[13.5px] italic leading-relaxed text-black/55">{b.connect}</div>
             </section>
           ))}
         </div>
