@@ -496,3 +496,21 @@ export const madSlides: Slide[] = [
   { id: "end", chapter: "Reflect", kind: "end", secs: 20, title: "Thank you.", text: "MAD Spaces · your wall, made to measure.",
     links: [{ t: "Live prototype", href: "https://mad-spaces-prototype.vercel.app/" }, { t: "LinkedIn", href: "https://www.linkedin.com/in/heramb-bhavsar" }], notes: [] },
 ];
+
+// ── Interview guide: the questions we took into homes, each block tied to what it tests ──
+export const guide: { t: string; rq: string; qs: string[]; connect: string }[] = [
+  { t: "Opening", rq: "Orientation, not data", qs: ["How long have you lived here, and who lives with you?", "What has been changed in this home so far?"],
+    connect: "Kept factual and quick, so the real questions start from the person's own home." },
+  { t: "A · The last real decision", rq: "RQ1", qs: ["Tell me about the last change you made to this home. Start from the beginning.", "What made you decide to do it then rather than earlier or later?", "Who else was involved in deciding? What did they want?", "Walk me through what you did first, then next. How long did it take?", "Where did the budget number come from? Before or after you knew what you wanted?", "What did you take to the shop or show the vendor? What happened to it?", "At what point did you feel sure? What made you sure?"],
+    connect: "Retrospective and concrete: we ask what happened, not what they would like. Past behaviour gives evidence; future questions give politeness." },
+  { t: "B · Inspiration and translation", rq: "RQ2", qs: ["Do you save home images anywhere? Can you show me?", "Pick one you like. What do you like about it? What would that mean in this room?", "Have you ever shown one of these to anyone who could make it happen? What did they say?", "Is there something you have wanted for a long time and not done? What stopped it?"],
+    connect: "Tests where a saved picture stops being useful: between liking it and someone being able to build it." },
+  { t: "C · Describing feel without design words", rq: "RQ3", qs: ["If someone walked into this room, what would you want them to feel?", "Is there a room anywhere that feels the way you want yours to feel? Describe it.", "What kind of home would you never want? Why?", "Card sort: twelve unlabelled room photos into yes, no and not sure, then explain the piles."],
+    connect: "If people sort fast but explain slowly, they recognise what they like but can't name it. That gap became vibes as photos of real rooms, not style names." },
+  { t: "D · Coherence and regret", rq: "RQ4", qs: ["Is there anything in this home that doesn't sit right with the rest? Who noticed first?", "If you could undo one decision, which one?", "When did you realise: immediately, or later?"],
+    connect: "Regret shows what a preview has to catch before money is spent, which is why the design sits on the person's own wall." },
+  { t: "E · Renting", rq: "RQ5", qs: ["What are you allowed to change here? How do you know?", "Have you done anything you'd have to undo when you leave?", "If something could go up and come down cleanly, what would you put up?", "How long do you expect to stay? Does that change what you'd spend?"],
+    connect: "Renters were a separate group because permission, not taste, decides for them. This is why removable wallpaper is a first-class option." },
+  { t: "Vendor and expert guide", rq: "RQ6 · RQ7", qs: ["Describe a customer who came in this week. What did they want and how did they say it?", "What do customers bring with them, and what do you do with it?", "How do you show them what the result will look like?", "How often do customers change their mind after work starts? What does it cost you?", "Who measures, and when? What happens when the measurement is wrong?"],
+    connect: "The vendor side of the same decision: where wrong measurements and late changes cost money. It led to exact wall size and a fixed, GST-inclusive quote in the app." },
+];

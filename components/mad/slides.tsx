@@ -13,6 +13,7 @@ import {
 import type { Slide } from "@/content/coinup";
 import * as D from "@/content/mad";
 import { DocViewer } from "../DocViewer";
+import { GuideViewer } from "../GuideViewer";
 import { Frame, usePresent } from "../frame";
 
 type MS = Extract<Slide, { kind: "mad" }>;
@@ -191,6 +192,7 @@ function Context({ s }: { s: MS }) {
 function Study({ s }: { s: MS }) {
   const [i, setI] = useState(0);
   const [doc, setDoc] = useState(false);
+  const [guide, setGuide] = useState(false);
   return (
     <Frame s={s}>
       <div className="grid gap-5 @4xl:grid-cols-[1.15fr_0.85fr]">
@@ -212,7 +214,12 @@ function Study({ s }: { s: MS }) {
           <div className="mt-2 divide-y divide-line">
             {D.surveyHead.map((x) => <div key={x.t} className="flex items-baseline gap-4 py-3"><div className="w-[76px] shrink-0 text-[26px] font-semibold leading-none">{x.v}</div><div className="text-[13.5px] leading-snug text-mute">{x.t}</div></div>)}
           </div>
-          <button onClick={() => setDoc(true)} className="mt-auto flex items-center justify-between gap-3 rounded-2xl bg-[#FAE01A] px-4 py-3 text-left text-[#1B1A18] transition hover:brightness-105 [margin-top:max(12px,auto)]">
+          <button onClick={() => setGuide(true)} className="mt-auto flex items-center justify-between gap-3 rounded-2xl border border-[#1B1A18]/15 bg-white px-4 py-3 text-left text-[#1B1A18] transition hover:border-[#1B1A18]/40 [margin-top:max(12px,auto)]">
+            <span><span className="block text-[15px] font-semibold">Open the interview guide</span><span className="block text-[12.5px] text-mute">The questions we asked in homes, with the design connect for each</span></span>
+            <ArrowUpRight size={18} className="shrink-0" />
+          </button>
+          {guide && <GuideViewer title="Interview guide · homes, renters and vendors" blocks={D.guide} onClose={() => setGuide(false)} />}
+          <button onClick={() => setDoc(true)} className="mt-2.5 flex items-center justify-between gap-3 rounded-2xl bg-[#FAE01A] px-4 py-3 text-left text-[#1B1A18] transition hover:brightness-105">
             <span><span className="block text-[15px] font-semibold">Open the survey responses</span><span className="block text-[12.5px]">26 answers, 12 questions, results by home and age</span></span>
             <ArrowUpRight size={18} className="shrink-0" />
           </button>
