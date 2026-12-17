@@ -14,6 +14,7 @@ import type { Slide } from "@/content/coinup";
 import * as D from "@/content/mad";
 import { DocViewer } from "../DocViewer";
 import { GuideViewer } from "../GuideViewer";
+import { createPortal } from "react-dom";
 import { Frame, usePresent } from "../frame";
 
 type MS = Extract<Slide, { kind: "mad" }>;
@@ -395,6 +396,7 @@ const RR = [0.155, 0.265, 0.37, 0.462]; // chip radius per ring (fraction of the
 const RB = [0.1, 0.21, 0.32, 0.42, 0.5]; // ring band edges
 function Stakeholders({ s }: { s: MS }) {
   const [on, setOn] = useState<string>("Makes the decision");
+  const [map, setMap] = useState(false);
   const [ref, seen] = useSeen<HTMLDivElement>();
   const sel = D.rings.flatMap((r) => r.groups.map((g) => ({ ...g, ring: r.r, sub: r.sub }))).find((g) => g.t === on)!;
   return (
@@ -438,9 +440,52 @@ function Stakeholders({ s }: { s: MS }) {
               <div className="mt-3 flex flex-wrap gap-1.5">{sel.who.map((w) => <span key={w} className="rounded-full bg-white/10 px-2.5 py-1 text-[12.5px]">{w}</span>)}</div>
             </motion.div>
           </AnimatePresence>
+          <button onClick={() => setMap(true)} className="group flex items-center gap-4 rounded-2xl border border-[#1B1A18]/15 bg-white p-3 text-left transition hover:border-[#1B1A18]/40">
+            <div className="grid size-16 shrink-0 grid-cols-2 gap-0.5 overflow-hidden rounded-lg">{D.strategy.map((q) => <span key={q.k} style={{ background: q.bg }} />)}</div>
+            <span className="min-w-0 flex-1"><span className="block text-[15px] font-semibold">Open the strategy map</span><span className="block text-[12.5px] text-mute">The same people by power and interest, and how the design treats each group</span></span>
+            <ArrowUpRight size={18} className="shrink-0" />
+          </button>
         </div>
       </div>
+      {map && <StrategyMap onClose={() => setMap(false)} />}
     </Frame>
+  );
+}
+
+/** Power × interest grid, opened over the page. */
+function StrategyMap({ onClose }: { onClose: () => void }) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", k);
+    const o = document.body.style.overflow; document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", k); document.body.style.overflow = o; };
+  }, [onClose]);
+  return createPortal(
+    <motion.div className="fixed inset-0 z-[200] flex flex-col bg-[#111]/92 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose}>
+      <div className="flex shrink-0 items-center justify-between gap-4 px-5 py-3 text-white" onClick={(e) => e.stopPropagation()}>
+        <div className="min-w-0"><div className="truncate text-[16px] font-semibold">Stakeholder strategy map · power and interest</div><div className="font-mono text-[12px] text-white/55">Esc to close</div></div>
+        <button onClick={onClose} aria-label="Close" className="grid size-11 shrink-0 place-items-center rounded-full border border-white/20 hover:border-white/60"><X size={20} /></button>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-10" onClick={(e) => e.stopPropagation()}>
+        <div className="mx-auto max-w-[1040px] rounded-2xl bg-[#FAF8F4] p-5 text-[#1B1A18] md:p-8">
+          <div className="grid grid-cols-[28px_1fr] gap-3">
+            <div className="relative flex items-center justify-center"><div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#1B1A18]/30" /><span className="relative -rotate-90 whitespace-nowrap bg-[#FAF8F4] px-2 font-mono text-[11.5px] uppercase tracking-[0.14em] text-black/55">Power over the decision →</span></div>
+            <div className="grid gap-3 md:grid-cols-2">
+              {D.strategy.map((q, i) => (
+                <motion.div key={q.k} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 * i }} className="flex flex-col rounded-2xl p-5" style={{ background: q.bg, color: q.fg }}>
+                  <div className="font-mono text-[11.5px] uppercase tracking-[0.14em] opacity-70">{q.sub}</div>
+                  <div className="mt-1 text-[24px] font-bold leading-tight">{q.t}</div>
+                  <div className="mt-3 flex flex-wrap gap-1.5">{q.who.map((w) => <span key={w} className="rounded-full bg-white/85 px-2.5 py-1 text-[12.5px] text-[#1B1A18]">{w}</span>)}</div>
+                  <p className="mt-4 border-t border-current/25 pt-3 text-[14px] leading-relaxed opacity-90">{q.how}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+          <div className="ml-[40px] mt-3 flex items-center gap-3"><div className="h-px flex-1 bg-[#1B1A18]/30" /><span className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-black/55">Interest in the outcome →</span><div className="h-px flex-1 bg-[#1B1A18]/30" /></div>
+        </div>
+      </div>
+    </motion.div>,
+    document.body,
   );
 }
 

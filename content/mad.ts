@@ -514,3 +514,15 @@ export const guide: { t: string; rq: string; qs: string[]; connect: string }[] =
   { t: "Vendor and expert guide", rq: "RQ6 · RQ7", qs: ["Describe a customer who came in this week. What did they want and how did they say it?", "What do customers bring with them, and what do you do with it?", "How do you show them what the result will look like?", "How often do customers change their mind after work starts? What does it cost you?", "Who measures, and when? What happens when the measurement is wrong?"],
     connect: "The vendor side of the same decision: where wrong measurements and late changes cost money. It led to exact wall size and a fixed, GST-inclusive quote in the app." },
 ];
+
+// ── Strategy map: the same stakeholders by power over the decision and interest in it ──
+export const strategy = [
+  { k: "satisfy", t: "Meet their needs", sub: "High power · low interest", bg: "#C29102", fg: "#FFFFFF",
+    who: ["Landlord", "Society", "Builder", "Home loan EMI"], how: "They can stop a change without caring how it looks. Removable wallpaper and a renter-safe filter answer the landlord before the question is asked." },
+  { k: "manage", t: "Manage closely", sub: "High power · high interest", bg: "#FAE01A", fg: "#1B1A18",
+    who: ["Homeowner", "Renter", "Spouse", "Parents", "Interior designer", "Contractor"], how: "They decide and pay. The design is shown on their own wall with a shareable link, so the family decides together and the quote is fixed before anyone commits." },
+  { k: "monitor", t: "Keep into account", sub: "Low power · low interest", bg: "#EFEAE1", fg: "#1B1A18",
+    who: ["Influencers", "Instagram", "Friends", "Manufacturer", "Distributor", "Logistics", "Printer"], how: "They shape taste and supply in the background. Vibes come from real rooms they already see, and print and delivery stay behind the scenes." },
+  { k: "inform", t: "Keep informed", sub: "Low power · high interest", bg: "#FCF3B0", fg: "#1B1A18",
+    who: ["Painter", "Carpenter", "Installer", "Electrician", "Wallpaper shop", "Paint shop", "Décor store", "Salesperson"], how: "They make it real and lose money on wrong sizes. Each job reaches them with the exact wall size, material and photo, so nothing is guessed on site." },
+];
