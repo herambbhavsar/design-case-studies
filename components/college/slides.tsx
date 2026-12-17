@@ -52,7 +52,7 @@ function Cover() {
           {D.projects.map((x, k) => (
             <motion.a key={x.id} href={`#${x.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(x.id)?.scrollIntoView({ behavior: "smooth" }); }}
               initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + k * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className={`group block ${k < 3 ? "@3xl:col-span-2 md:col-span-2" : "@3xl:col-span-3 md:col-span-3"}`}>
-              <div className="overflow-hidden rounded-2xl"><img src={D.C(x.board)} alt={x.title} className={`${k < 3 ? "aspect-[4/3]" : "aspect-[4/3] md:aspect-[16/8]"} w-full object-cover transition duration-500 group-hover:scale-105`} /></div>
+              <div className="overflow-hidden rounded-2xl"><img src={D.C(x.thumb ?? x.board)} alt={x.title} className={`${k < 3 ? "aspect-[4/3]" : "aspect-[4/3] md:aspect-[16/8]"} w-full object-cover transition duration-500 group-hover:scale-105`} /></div>
               <div className="mt-3 h-[3px] w-full rounded-full" style={{ background: x.color }} />
               <div className="mt-2 font-mono text-[12px] text-dim">{x.n}</div>
               <div className="text-[18px] font-semibold leading-snug">{x.title}</div>

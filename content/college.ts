@@ -11,7 +11,7 @@ export const C = (k: string) => M(`col/${k}.webp`);
 export type Project = {
   id: string; n: string; short: string; title: string; course: string; color: string; ink: string; tint: string;
   board: string; cap?: string; extra: string; problem: string; for: string;
-  figma?: string; slides: string[]; stats: { v: string; t: string }[]; steps: { t: string; d: string }[]; team: string[]; link?: { t: string; href: string };
+  figma?: string; thumb?: string; slides: string[]; stats: { v: string; t: string }[]; steps: { t: string; d: string }[]; team: string[]; link?: { t: string; href: string };
 };
 
 export const projects: Project[] = [
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     link: { t: "Open the full MAD Spaces case study", href: "/mad-spaces" },
   },
   {
-    id: "money", slides: ["fig/mb01","fig/mb02","fig/mb03","fig/mb04","fig/mb05","fig/mb06","fig/mb07","fig/mb08","fig/mb09","fig/mb10","fig/mb11","fig/mb12","fig/mb13","fig/mb14","fig/mb15","fig/mb16","fig/mb17","fig/mb18","fig/mb19"], n: "05", short: "Money Bhai", title: "Money Bhai: financial advice for small-town India", course: "Design thinking · Business hackathon · Team Getalife", color: "#C7361B", ink: "#FFFFFF", tint: "#FBE8E3",
+    id: "money", thumb: "money-wall", slides: ["fig/mb01","fig/mb02","fig/mb03","fig/mb04","fig/mb05","fig/mb06","fig/mb07","fig/mb08","fig/mb09","fig/mb10","fig/mb11","fig/mb12","fig/mb13","fig/mb14","fig/mb15","fig/mb16","fig/mb17","fig/mb18","fig/mb19"], n: "05", short: "Money Bhai", title: "Money Bhai: financial advice for small-town India", course: "Design thinking · Business hackathon · Team Getalife", color: "#C7361B", ink: "#FFFFFF", tint: "#FBE8E3",
     figma: "https://www.figma.com/design/aJUGU2deAAELSGgSP4q7NO/Business-Hack?node-id=0-1",
     board: "money", cap: "The two people we designed for, from our hackathon deck.", extra: "money-comp", for: "People and small businesses in tier 2–3 India",
     problem: "Millions in tier 2–3 India lack accessible, trustworthy financial guidance, so they rely on informal, risky options with no safety net.",
