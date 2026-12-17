@@ -176,7 +176,7 @@ function Project({ p }: { p: D.Project }) {
 
 /** The project's Figma slides as a tilted, slowly drifting wall. Edges fade to whatever is behind. */
 function Wall({ images }: { images: string[] }) {
-  const COLS = 9, n = images.length;
+  const COLS = 16, n = images.length;
   const step = Math.max(1, Math.round(n * 0.382));
   const cols = Array.from({ length: COLS }, (_, c) => Array.from({ length: n }, (_, k) => images[(k + c * step) % n]));
   const fade = "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent)";
@@ -184,13 +184,13 @@ function Wall({ images }: { images: string[] }) {
     <div className="pointer-events-none relative -mx-5 mt-16 h-[52vh] min-h-[360px] overflow-hidden [contain:paint] md:-mx-8"
       style={{ maskImage: fade, WebkitMaskImage: fade, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}>
       <div className="absolute inset-0" style={{ perspective: "4000px" }}>
-        <div className="absolute left-1/2 top-1/2 flex gap-3"
-          style={{ width: "max(260vw, 2200px)", transform: "translate(-50%, -50%) rotateX(48deg) rotateZ(-32deg)", transformStyle: "preserve-3d" }}>
+        <div className="absolute left-1/2 top-1/2 flex gap-2"
+          style={{ width: "3200px", transform: "translate(-50%, -50%) rotateX(48deg) rotateZ(-32deg)", transformStyle: "preserve-3d" }}>
           {cols.map((col, c) => (
-            <div key={c} className="relative h-[240vh] flex-1 overflow-hidden">
-              <div className={`${c % 2 ? "deck-down" : "deck-up"} flex flex-col gap-3`} style={{ animationDuration: `${n * 7}s` }}>
+            <div key={c} className="relative h-[2400px] flex-1 overflow-hidden">
+              <div className={`${c % 2 ? "deck-down" : "deck-up"} flex flex-col gap-2`} style={{ animationDuration: `${n * 7}s` }}>
                 {[...col, ...col].map((src, i) => (
-                  <img key={i} src={src} alt="" decoding="async" draggable={false} className="aspect-[16/10] w-full rounded-[6px] object-cover object-top shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)] ring-1 ring-black/5" />
+                  <img key={i} src={src} alt="" decoding="async" draggable={false} className="aspect-[16/10] w-full rounded-[4px] object-cover object-top shadow-[0_10px_24px_-10px_rgba(0,0,0,0.4)] ring-1 ring-black/5" />
                 ))}
               </div>
             </div>
