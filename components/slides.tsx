@@ -16,6 +16,7 @@ import { Fit } from "./Fit";
 import { ShowcaseVideo } from "./ShowcaseVideo";
 import { FlotillaSlide } from "./flotilla/slides";
 import { MadSlide } from "./mad/slides";
+import { ColSlide } from "./college/slides";
 import { Brief, Arc, Wallets, Teardown, Scores, Tradeoff, Community, Personas, Hypotheses, Flow, Screens, Components } from "./sections";
 
 export { ModeCtx };
@@ -69,6 +70,7 @@ export function SlideView({ s }: { s: Slide }) {
     case "end": return <End s={s} />;
     case "flotilla": return <FlotillaSlide s={s} />;
     case "mad": return <MadSlide s={s} />;
+    case "col": return <ColSlide s={s} />;
   }
 }
 

@@ -12,7 +12,7 @@ export type HomeProject = {
   /** Interactive presentation on this site (only when it's built). */
   present?: string;
   /** Case study on the multidisciplinary portfolio website. */
-  website: string;
+  website?: string;
   /** Label for the second button; defaults to "Website". */
   websiteLabel?: string;
   theme: { bg: string; fg: string; muted: string; accent: string; onAccent: string; eyebrow?: string };
@@ -48,7 +48,15 @@ export const projects: HomeProject[] = [
     theme: { bg: "#F6F3EE", fg: "#1B1A18", muted: "#5F5A52", accent: "#FAE01A", eyebrow: "#7A6600", onAccent: "#1B1A18" },
   },
   {
-    slug: "mad-crm", n: "04", title: "MAD CRM", kind: "Product · B2B tool", year: "2026",
+    slug: "college-projects", n: "04", title: "College design projects", kind: "Research · B.Des projects", year: "2024–26",
+    line: "Four briefs. Every one started by talking to people.",
+    problem: "A keyboard, onion farms, hostel footwear and MAD Spaces: user study and research first in each, done in teams of three and presented at every jury.",
+    tags: ["User study", "Teamwork", "Presenting"],
+    cover: img("home/college.webp"), present: "/college-projects",
+    theme: { bg: "#F5F3EF", fg: "#161616", muted: "#5F5A52", accent: "#161616", eyebrow: "#C29102", onAccent: "#FFFFFF" },
+  },
+  {
+    slug: "mad-crm", n: "05", title: "MAD CRM", kind: "Product · B2B tool", year: "2026",
     line: "One place for every lead, conversation and next step.",
     problem: "A studio tracking leads across notes and chats kept losing follow-ups. I designed and built a role-based CRM: a web dashboard for owners and a mobile app for agents.",
     tags: ["Research", "Web + mobile", "Designed & built"],
@@ -56,7 +64,7 @@ export const projects: HomeProject[] = [
     theme: { bg: "#0C0C0C", fg: "#F2F2F2", muted: "#A3A3A3", accent: "#FF8C67", onAccent: "#0C0C0C" },
   },
   {
-    slug: "project-drp", n: "05", title: "Project DRP.", kind: "Brand · Design system", year: "2024",
+    slug: "project-drp", n: "06", title: "Project DRP.", kind: "Brand · Design system", year: "2024",
     line: "A coffee brand built to scale as a franchise.",
     problem: "A coffee studio wanted a brand any new outlet could roll out without a designer. I built a system with rules for packaging, menus, merch, store graphics and social.",
     tags: ["Brand strategy", "Design system", "Packaging"],

@@ -1,0 +1,28 @@
+"use client";
+import { useEffect, useState } from "react";
+import { DeckCtx, type DeckData } from "../deckdata";
+import { ReadView } from "../ReadView";
+import { Deck } from "../Deck";
+import { loadPack } from "@/content/mad";
+import { colSlides, colChapters } from "@/content/college";
+
+export const COL: DeckData = {
+  slides: colSlides,
+  chapters: colChapters,
+  bands: {
+    Projects: { n: "01", title: "Four projects", sub: "A keyboard, onion farms, hostel footwear and MAD Spaces: research first in each" },
+    Team: { n: "02", title: "Teamwork", sub: "Fieldwork split three ways, mapped together, presented as one story" },
+    Presenting: { n: "03", title: "Presenting", sub: "Juries, class reviews, hackathons and events" },
+    Reflect: { n: "04", title: "Reflect", sub: "What these projects add up to" },
+  },
+  dark: new Set([]),
+  grid: new Set(["habit"]),
+  home: "/",
+  name: "College projects",
+  nameColor: "#C29102",
+  className: "col",
+};
+
+function usePack() { const [, set] = useState(0); useEffect(() => { let on = true; loadPack().then(() => on && set((x) => x + 1)); return () => { on = false; }; }, []); }
+export function ColRead() { usePack(); return <DeckCtx.Provider value={COL}><ReadView /></DeckCtx.Provider>; }
+export function ColPresent() { usePack(); return <DeckCtx.Provider value={COL}><div className="col"><Deck /></div></DeckCtx.Provider>; }

@@ -6,8 +6,9 @@ import { ReadView } from "@/components/ReadView";
 import { Home } from "@/components/Home";
 import { FlotillaRead, FlotillaPresent } from "@/components/flotilla/deck";
 import { MadRead, MadPresent } from "@/components/mad/deck";
+import { ColRead, ColPresent } from "@/components/college/deck";
 
-type View = "/" | "/coin-up" | "/flotilla" | "/flotilla/present" | "/mad-spaces" | "/mad-spaces/present" | "/present" | "/case-study" | "/prep";
+type View = "/" | "/coin-up" | "/flotilla" | "/flotilla/present" | "/mad-spaces" | "/mad-spaces/present" | "/college-projects" | "/college-projects/present" | "/present" | "/case-study" | "/prep";
 function App() {
   const [v, setV] = useState<View>("/");
   useEffect(() => {
@@ -17,6 +18,8 @@ function App() {
   }, []);
   if (v === "/present") return <Deck />;
   if (v === "/case-study" || v === "/coin-up") return <ReadView />;
+  if (v === "/college-projects") return <ColRead />;
+  if (v === "/college-projects/present") return <ColPresent />;
   if (v === "/mad-spaces") return <MadRead />;
   if (v === "/mad-spaces/present") return <MadPresent />;
   if (v === "/flotilla") return <FlotillaRead />;

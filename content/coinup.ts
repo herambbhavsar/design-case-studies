@@ -74,6 +74,7 @@ export type Slide = Base &
     | { kind: "end"; text: string; links?: { t: string; href: string }[] }
     | { kind: "flotilla"; part: string; [k: string]: unknown }
     | { kind: "mad"; part: string; [k: string]: unknown }
+    | { kind: "col"; part: string; [k: string]: unknown }
   );
 
 export const project = {

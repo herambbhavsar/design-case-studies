@@ -74,9 +74,11 @@ function Card({ p }: { p: HomeProject }) {
                 <Presentation size={18} /> Present · soon
               </span>
             )}
-            <a href={p.website} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border px-6 py-3.5 text-[16px] font-medium transition-colors hover:bg-[color-mix(in_srgb,currentColor_8%,transparent)]" style={{ borderColor: line }}>
-              <Globe size={18} /> {p.websiteLabel ?? "Website"} <ArrowUpRight size={17} />
-            </a>
+            {p.website && (
+              <a href={p.website} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border px-6 py-3.5 text-[16px] font-medium transition-colors hover:bg-[color-mix(in_srgb,currentColor_8%,transparent)]" style={{ borderColor: line }}>
+                <Globe size={18} /> {p.websiteLabel ?? "Website"} <ArrowUpRight size={17} />
+              </a>
+            )}
           </div>
         </motion.div>
       </div>
