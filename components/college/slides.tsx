@@ -5,7 +5,7 @@
  */
 import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Maximize2 } from "lucide-react";
 
 /** Figma mark, single colour (follows the button text). */
 const Figma = ({ size = 16 }: { size?: number }) => (
@@ -14,6 +14,7 @@ const Figma = ({ size = 16 }: { size?: number }) => (
 import Link from "next/link";
 import type { Slide } from "@/content/coinup";
 import * as D from "@/content/college";
+import { ImageViewer } from "../ImageViewer";
 import { M } from "@/content/mad";
 import { Frame, usePresent } from "../frame";
 
@@ -114,6 +115,7 @@ function Habit({ s }: { s: CS }) {
 function Project({ p }: { p: D.Project }) {
   const pr = usePresent();
   const [ref, seen] = useSeen<HTMLDivElement>(0.2);
+  const [zoom, setZoom] = useState(false);
   const accentText = p.color === "#F4EC6B" ? "#C29102" : p.color;
   return (
     <div ref={ref} className="relative w-full" style={{ background: `linear-gradient(180deg, ${p.tint} 0%, transparent 70%)` }}>
@@ -126,8 +128,12 @@ function Project({ p }: { p: D.Project }) {
         <div className="mt-12 grid gap-12 @4xl:grid-cols-[1.15fr_0.85fr] md:grid-cols-[1.15fr_0.85fr]">
           <div className="flex flex-col gap-3">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="overflow-hidden rounded-2xl">
-              <img src={D.C(p.board)} alt={`${p.title}: project board`} className="aspect-[4/3] w-full object-cover" />
+              <button onClick={() => setZoom(true)} aria-label="Open the board full size" className="group/z relative block w-full cursor-zoom-in">
+                <img src={D.C(p.board)} alt={`${p.title}: project board`} className="aspect-[4/3] w-full object-cover transition duration-500 group-hover/z:scale-[1.02]" />
+                <span className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-black/55 text-white opacity-0 transition group-hover/z:opacity-100"><Maximize2 size={17} /></span>
+              </button>
             </motion.div>
+            {zoom && <ImageViewer src={D.C(p.board)} alt={`${p.title}: project board`} onClose={() => setZoom(false)} />}
             <div className="text-[12.5px] text-dim">{p.cap ?? "Our board at the jury: empathize, research, define, ideate."}</div>
           </div>
           <div className="flex flex-col gap-5">
@@ -223,14 +229,16 @@ function Wall({ images }: { images: string[] }) {
 // ── Photo grid used by team / hack / stage ────────────────────
 function Photos({ items, cols = 3, tall }: { items: { k: string; t: string }[]; cols?: number; tall?: boolean }) {
   const [ref, seen] = useSeen<HTMLDivElement>(0.15);
+  const [open, setOpen] = useState<{ k: string; t: string } | null>(null);
   return (
     <div ref={ref} className={`grid gap-x-6 gap-y-12 grid-cols-2 ${cols === 3 ? "@3xl:grid-cols-3 md:grid-cols-3" : "@3xl:grid-cols-2 md:grid-cols-2"}`}>
       {items.map((x, k) => (
         <motion.figure key={x.k} initial={{ opacity: 0, y: 24 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ delay: k * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="group">
-          <div className="overflow-hidden rounded-2xl"><img src={D.C(x.k)} alt={x.t} className={`w-full object-cover transition duration-500 group-hover:scale-[1.04] ${tall ? "aspect-[4/5]" : "aspect-[4/3]"}`} /></div>
+          <button onClick={() => setOpen(x)} aria-label={`Open: ${x.t}`} className="block w-full cursor-zoom-in overflow-hidden rounded-2xl"><img src={D.C(x.k)} alt={x.t} className={`w-full object-cover transition duration-500 group-hover:scale-[1.04] ${tall ? "aspect-[4/5]" : "aspect-[4/3]"}`} /></button>
           <figcaption className="mt-3 border-t border-line pt-2.5 text-[14px] leading-snug text-mute">{x.t}</figcaption>
         </motion.figure>
       ))}
+      {open && <ImageViewer src={D.C(open.k)} alt={open.t} onClose={() => setOpen(null)} />}
     </div>
   );
 }
