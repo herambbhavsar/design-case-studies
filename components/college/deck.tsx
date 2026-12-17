@@ -15,7 +15,7 @@ export const COL: DeckData = {
     Presenting: { n: "03", title: "Presenting", sub: "Juries, class reviews, hackathons and events" },
     Reflect: { n: "04", title: "Reflect", sub: "What these projects add up to" },
   },
-  dark: new Set([]),
+  dark: new Set(["cover"]),
   grid: new Set([]),
   home: "/",
   name: "College projects",
