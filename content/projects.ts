@@ -48,7 +48,7 @@ export const projects: HomeProject[] = [
     theme: { bg: "#F6F3EE", fg: "#1B1A18", muted: "#5F5A52", accent: "#FAE01A", eyebrow: "#7A6600", onAccent: "#1B1A18" },
   },
   {
-    slug: "college-projects", n: "04", title: "College design projects", kind: "Research · B.Des projects", year: "2024–26",
+    slug: "college-projects", n: "04", title: "College projects", kind: "Research · B.Des projects", year: "2024–26",
     line: "Five briefs. Every one started by talking to people.",
     problem: "A keyboard, onion farms, hostel footwear, MAD Spaces and a money advisor: user study and research first in each, done in teams and presented at every jury.",
     tags: ["User study", "Teamwork", "Presenting"],
@@ -64,7 +64,7 @@ export const projects: HomeProject[] = [
     theme: { bg: "#0C0C0C", fg: "#F2F2F2", muted: "#A3A3A3", accent: "#FF8C67", onAccent: "#0C0C0C" },
   },
   {
-    slug: "project-drp", n: "06", title: "Project DRP.", kind: "Brand · Design system", year: "2024",
+    slug: "project-drp", n: "06", title: "Project DRP.", kind: "Brand · Design system", year: "2025–26",
     line: "A coffee brand built to scale as a franchise.",
     problem: "A coffee studio wanted a brand any new outlet could roll out without a designer. I built a system with rules for packaging, menus, merch, store graphics and social.",
     tags: ["Brand strategy", "Design system", "Packaging"],

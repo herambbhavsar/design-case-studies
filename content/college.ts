@@ -16,7 +16,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "keyboard", slides: ["fig/kb01","fig/kb02","fig/kb03","fig/kb04","fig/kb05","fig/kb06","fig/kb07","fig/kb08","fig/kb09","fig/kb10","fig/kb11"], n: "01", short: "Keyboard", title: "A keyboard you can actually clean", course: "Industrial design 1", color: "#E8590C", ink: "#FFFFFF", tint: "#FDEDE4",
+    id: "keyboard", slides: ["fig/kb01","fig/kb02","fig/kb03","fig/kb04","fig/kb05","fig/kb06","fig/kb07","fig/kb08","fig/kb09","fig/kb10","fig/kb11","fig/kb12","fig/kb13","fig/kb14","fig/kb15"], n: "01", short: "Keyboard", title: "A keyboard you can actually clean", course: "Industrial design 1", color: "#E8590C", ink: "#FFFFFF", tint: "#FDEDE4",
     figma: "https://www.figma.com/design/HmtPtSUL2cuoR0TgPANkIO/Industrial-Design-1?node-id=0-1",
     board: "kb", extra: "kb-me", for: "Students who use laptops every day",
     problem: "Laptop keyboards collect dust in narrow gaps that normal cleaning can't reach. Keys turn sticky, and brushes, covers and cleaning slime only work for a while.",
@@ -31,7 +31,7 @@ export const projects: Project[] = [
     team: ["Ashutosh Rana", "Heramb Bhavsar", "Eshwar Manju"],
   },
   {
-    id: "onion", slides: ["fig/on01","fig/on02","fig/on03","fig/on04","fig/on05","fig/on06","fig/on07","fig/on08","fig/on09","fig/on10","fig/on11","fig/on12"], n: "02", short: "Onion farms", title: "Wiping morning dew off onion crops", course: "Design project · mentor Dr. Prabir Mukhopadhyay", color: "#2F7A3E", ink: "#FFFFFF", tint: "#E7F1E8",
+    id: "onion", slides: ["fig/on01","fig/on02","fig/on03","fig/on04","fig/on05","fig/on06","fig/on07","fig/on08","fig/on09","fig/on10","fig/on11","fig/on12","fig/on13","fig/on14","fig/on15","fig/on16","fig/on17","fig/on18","fig/on19","fig/on20","fig/on21","fig/on22","fig/on23","fig/on24","fig/on25"], n: "02", short: "Onion farms", title: "Wiping morning dew off onion crops", course: "Design project · mentor Dr. Prabir Mukhopadhyay", color: "#2F7A3E", ink: "#FFFFFF", tint: "#E7F1E8",
     figma: "https://www.figma.com/design/PhwqfxhnraqAtr8EKiZbV6/DP---Agri?node-id=300-113",
     board: "on-final", cap: "Final presentation: research on the left, ideation, 3D model and a cardboard prototype on the right.", extra: "on-board", for: "Onion farmers in humid parts of Maharashtra",
     problem: "Onion farmers in humid climates lack a simple, affordable active control system to cut the hours of free water left on leaves by morning dew. That moisture breeds disease and can cost up to 40% of a crop.",
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     link: { t: "Open the full MAD Spaces case study", href: "/mad-spaces" },
   },
   {
-    id: "money", slides: ["fig/mb01","fig/mb02","fig/mb03","fig/mb04","fig/mb05","fig/mb06","fig/mb07","fig/mb08","fig/mb09","fig/mb10","fig/mb11"], n: "05", short: "Money Bhai", title: "Money Bhai: financial advice for small-town India", course: "Design thinking · Business hackathon · Team Getalife", color: "#C7361B", ink: "#FFFFFF", tint: "#FBE8E3",
+    id: "money", slides: ["fig/mb01","fig/mb02","fig/mb03","fig/mb04","fig/mb05","fig/mb06","fig/mb07","fig/mb08","fig/mb09","fig/mb10","fig/mb11","fig/mb12","fig/mb13","fig/mb14","fig/mb15","fig/mb16","fig/mb17","fig/mb18","fig/mb19"], n: "05", short: "Money Bhai", title: "Money Bhai: financial advice for small-town India", course: "Design thinking · Business hackathon · Team Getalife", color: "#C7361B", ink: "#FFFFFF", tint: "#FBE8E3",
     figma: "https://www.figma.com/design/aJUGU2deAAELSGgSP4q7NO/Business-Hack?node-id=0-1",
     board: "money", cap: "The two people we designed for, from our hackathon deck.", extra: "money-comp", for: "People and small businesses in tier 2–3 India",
     problem: "Millions in tier 2–3 India lack accessible, trustworthy financial guidance, so they rely on informal, risky options with no safety net.",
