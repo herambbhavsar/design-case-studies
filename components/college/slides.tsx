@@ -143,7 +143,7 @@ function Project({ p }: { p: D.Project }) {
                 </div>
               ))}
             </div>
-            <div className="text-[13.5px] text-mute">Team · {p.team.join(" · ")}</div>
+            <div className="text-[13.5px] text-mute">Team · {[...p.team].sort((a, b) => Number(b === "Heramb Bhavsar") - Number(a === "Heramb Bhavsar")).join(" · ")}</div>
             <div className="flex flex-wrap gap-3">
               {p.figma && (
                 <a href={p.figma} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-semibold" style={{ background: p.color, color: p.ink }}>
