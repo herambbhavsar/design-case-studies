@@ -13,7 +13,7 @@ function Band({ c }: { c: string }) {
     <div className="relative overflow-hidden border-y border-line bg-white">
       <div className="mx-auto flex max-w-6xl items-end gap-6 px-5 py-16 md:px-8 md:py-24">
         <motion.span initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 0.6 }}
-          className="text-[90px] font-semibold leading-[0.8] tracking-tight text-amber md:text-[160px]">{m.n}</motion.span>
+          className="text-[90px] font-semibold leading-[0.8] tracking-tight band-n text-amber md:text-[160px]">{m.n}</motion.span>
         <div className="pb-2">
           <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.15 }}
             className="text-[34px] font-semibold leading-none tracking-tight md:text-[56px]">{m.title}</motion.div>
