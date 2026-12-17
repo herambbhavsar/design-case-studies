@@ -157,11 +157,15 @@ function Project({ p }: { p: D.Project }) {
                   <Figma size={12} /> Open in Figma <ArrowUpRight size={16} />
                 </a>
               )}
-              {p.link && (
+              {p.link && (p.link.href.startsWith("http") ? (
+                <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[#1B1A18]/25 px-4 py-2 text-[14px] font-semibold hover:bg-black/5">
+                  {p.link.t} <ArrowUpRight size={16} />
+                </a>
+              ) : (
                 <Link href={p.link.href} className="inline-flex items-center gap-2 rounded-full border border-[#1B1A18]/25 px-4 py-2 text-[14px] font-semibold hover:bg-black/5">
                   {p.link.t} <ArrowRight size={16} />
                 </Link>
-              )}
+              ))}
             </div>
           </div>
         </div>

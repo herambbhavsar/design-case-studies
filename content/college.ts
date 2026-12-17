@@ -105,6 +105,7 @@ export const projects: Project[] = [
       { t: "Test", d: "Full-size boards tested for legibility, symbol comprehension and wayfinding" },
     ],
     team: ["Heramb Bhavsar"],
+    link: { t: "Presenter site", href: "https://claude.ai/artifact/UpCBEvRjWeDWyPb1p93jhX" },
   },
 ];
 
