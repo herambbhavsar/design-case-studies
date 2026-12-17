@@ -247,3 +247,4 @@ body::after {
 }
 .col .tone-dark { --color-bg: #1c1c1c; --color-card: #262626; --color-line: #333333; }
 .col .band-n { color: #b3afa8; }
+.col .tone-dark::after { display: none; }
