@@ -117,10 +117,10 @@ function Process({ s }: { s: MS }) {
       <div className="overflow-hidden rounded-3xl bg-[#F4EC6B] p-6 text-[#1B1A18] md:p-8">
         <div className="grid grid-cols-2 gap-4 @3xl:grid-cols-5">
           {D.stages.map((x, k) => (
-            <button key={x.t} onMouseEnter={() => setI(k)} onClick={() => setI(k)} className={`rounded-2xl p-4 text-left transition ${k === i ? "bg-[#1B1A18] text-white" : "hover:bg-black/5"}`}>
-              <div className={`text-[clamp(36px,4vw,56px)] font-semibold leading-none tabular-nums ${k === i ? "text-[#FAE01A]" : ""}`}>0{k + 1}</div>
+            <button key={x.t} onMouseEnter={() => setI(k)} onClick={() => setI(k)} className={`flex flex-col justify-start rounded-2xl p-4 text-left transition ${k === i ? "bg-[#1B1A18] text-white" : "hover:bg-black/5"}`}>
+              <div className={`text-[clamp(36px,4vw,56px)] font-semibold leading-none tabular-nums ${k === i ? "text-[#F4EC6B]" : ""}`}>0{k + 1}</div>
               <div className="mt-2 text-[20px] font-semibold">{x.t}</div>
-              <ul className={`mt-3 space-y-1 text-[13.5px] leading-snug ${k === i ? "text-white/75" : "text-black/65"}`}>{x.did.map((d) => <li key={d}>{d}</li>)}</ul>
+              <ul className={`mt-4 space-y-3 text-[13.5px] leading-snug ${k === i ? "text-white/75" : "text-black/65"}`}>{x.did.map((d) => <li key={d}>{d}</li>)}</ul>
             </button>
           ))}
         </div>
