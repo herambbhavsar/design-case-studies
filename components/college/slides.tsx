@@ -28,6 +28,7 @@ export function ColSlide({ s }: { s: CS }) {
     case "cover": return <Cover />;
     case "habit": return <Habit s={s} />;
     case "project": return <Project p={D.projects.find((x) => x.id === s.p)!} />;
+    case "field": return <Field s={s} />;
     case "team": return <Team s={s} />;
     case "hack": return <Hack s={s} />;
     case "stage": return <Stage s={s} />;
@@ -248,6 +249,14 @@ function Team({ s }: { s: CS }) {
     <Frame s={s}>
       <p className="-mt-2 mb-14 max-w-2xl text-[18px] leading-relaxed text-mute">Every board here was made by a team of three. We split the fieldwork, then sat together to map what we found, so the problem statement belonged to all of us.</p>
       <Photos items={D.team} />
+    </Frame>
+  );
+}
+function Field({ s }: { s: CS }) {
+  return (
+    <Frame s={s}>
+      <p className="-mt-2 mb-14 max-w-2xl text-[18px] leading-relaxed text-mute">For a hospital navigation kit in Visual Ergonomics, we printed our sign boards at full size and tested them with real readers: short interviews, response-sheet surveys and three usability tests for legibility, comprehension and wayfinding.</p>
+      <Photos items={D.field} />
     </Frame>
   );
 }

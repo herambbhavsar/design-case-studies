@@ -138,12 +138,21 @@ export const skills = [
   { t: "Presenting the work", d: "Juries, class reviews, hackathons and orientations." },
 ];
 
-export const colChapters = ["Intro", "Projects", "Team", "Presenting", "Reflect"];
+export const field = [
+  { k: "ve-u023", t: "Walking a reader through the prototype sheet before the test" },
+  { k: "ve-u007", t: "Readers filling in the response sheets, our short survey" },
+  { k: "ve-u030", t: "Comprehension test: what does this symbol mean, with no label?" },
+  { k: "ve-u012", t: "Legibility test: step back until the word can't be read" },
+  { k: "ve-u047", t: "Wayfinding test: find the lab by following the boards only" },
+  { k: "ve-u063", t: "Asking a reader to explain what they read, and why" },
+];
+export const colChapters = ["Intro", "Projects", "Field", "Team", "Presenting", "Reflect"];
 
 export const colSlides: Slide[] = [
   { id: "cover", chapter: "Intro", kind: "col", part: "cover", secs: 20, notes: ["Four projects, one habit: talk to people first."] },
   { id: "habit", chapter: "Intro", kind: "col", part: "habit", secs: 40, label: "The common thread", title: "Every project started with users", notes: ["Read across a row: the same research methods come back in every project."] },
   ...projects.map((p) => ({ id: p.id, chapter: "Projects", kind: "col" as const, part: "project", p: p.id, secs: 60, notes: [p.problem] })),
+  { id: "field", chapter: "Field", kind: "col", part: "field", secs: 40, label: "Visual Ergonomics · hospital navigation kit", title: "Interviews, surveys and usability tests", notes: ["Boards printed at full size and tested with readers in corridors, stairwells and rooms."] },
   { id: "team", chapter: "Team", kind: "col", part: "team", secs: 40, label: "Collaboration", title: "Research is a team sport", notes: ["Every board was built by three people: we split the research and wrote one story."] },
   { id: "hack", chapter: "Team", kind: "col", part: "hack", secs: 30, label: "Hackathons & events", title: "Building under a deadline", notes: [] },
   { id: "stage", chapter: "Presenting", kind: "col", part: "stage", secs: 40, label: "Presenting", title: "Standing up and explaining the work", notes: ["Juries, class reviews and events: practice at telling a design story."] },

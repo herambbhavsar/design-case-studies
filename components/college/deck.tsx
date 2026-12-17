@@ -11,9 +11,10 @@ export const COL: DeckData = {
   chapters: colChapters,
   bands: {
     Projects: { n: "01", title: "Five projects", sub: "A keyboard, onion farms, hostel footwear, MAD Spaces and Money Bhai: research first in each" },
-    Team: { n: "02", title: "Teamwork", sub: "Fieldwork split three ways, mapped together, presented as one story" },
-    Presenting: { n: "03", title: "Presenting", sub: "Juries, class reviews, hackathons and events" },
-    Reflect: { n: "04", title: "Reflect", sub: "What these projects add up to" },
+    Field: { n: "02", title: "In the field", sub: "Interviews, surveys and usability tests with real readers" },
+    Team: { n: "03", title: "Teamwork", sub: "Fieldwork split three ways, mapped together, presented as one story" },
+    Presenting: { n: "04", title: "Presenting", sub: "Juries, class reviews, hackathons and events" },
+    Reflect: { n: "05", title: "Reflect", sub: "What these projects add up to" },
   },
   dark: new Set(["cover"]),
   grid: new Set([]),
