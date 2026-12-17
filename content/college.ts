@@ -94,7 +94,7 @@ export const projects: Project[] = [
 ];
 
 /** Research methods used, per project: the habit the page is about. */
-export const methods = ["Field observation", "Survey", "User interviews", "Expert interview", "Personas", "Empathy map", "User journey", "Secondary research", "Existing solutions", "Sketching", "Prototype", "Testing"];
+export const methods = ["Field observation", "Survey", "User interviews", "Expert interview", "Personas", "Empathy map", "User journey", "Secondary research", "Comparative analysis", "Sketching", "Prototype", "Testing"];
 export const used: Record<string, number[]> = {
   keyboard: [1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0],
   onion: [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
