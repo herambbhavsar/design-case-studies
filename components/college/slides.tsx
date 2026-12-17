@@ -3,7 +3,7 @@
  * College design projects: cover, research-habit matrix, one section per project,
  * teamwork, hackathons, presenting, skills. Minimal: thin lines, no boxes.
  */
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
 
@@ -130,28 +130,28 @@ function Project({ p }: { p: D.Project }) {
             </motion.div>
             <div className="text-[12.5px] text-dim">{p.cap ?? "Our board at the jury: empathize, research, define, ideate."}</div>
           </div>
-          <div className="flex flex-col gap-9">
+          <div className="flex flex-col gap-5">
             <div>
               <Eyebrow color={accentText}>Problem · for {p.for.charAt(0).toLowerCase() + p.for.slice(1)}</Eyebrow>
-              <p className="mt-3 text-[20px] font-medium leading-relaxed">{p.problem}</p>
+              <p className="mt-2 text-[16.5px] font-medium leading-[1.55]">{p.problem}</p>
             </div>
-            <div className="grid grid-cols-3 divide-x divide-line border-y border-line py-6">
+            <div className="grid grid-cols-3 divide-x divide-line border-y border-line py-3.5">
               {p.stats.map((x) => (
                 <div key={x.t} className="px-3 first:pl-0 last:pr-0">
-                  <div className="text-[26px] font-semibold leading-none">{x.v}</div>
-                  <div className="mt-2.5 text-[13px] leading-snug text-mute">{x.t}</div>
+                  <div className="whitespace-nowrap text-[21px] font-semibold leading-none tracking-tight">{x.v}</div>
+                  <div className="mt-2 text-[12.5px] leading-snug text-mute">{x.t}</div>
                 </div>
               ))}
             </div>
-            <div className="text-[14px] text-mute">Team · {p.team.join(" · ")}</div>
+            <div className="text-[13.5px] text-mute">Team · {p.team.join(" · ")}</div>
             <div className="flex flex-wrap gap-3">
               {p.figma && (
-                <a href={p.figma} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14.5px] font-semibold" style={{ background: p.color, color: p.ink }}>
+                <a href={p.figma} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-semibold" style={{ background: p.color, color: p.ink }}>
                   <Figma size={12} /> Open in Figma <ArrowUpRight size={16} />
                 </a>
               )}
               {p.link && (
-                <Link href={p.link.href} className="inline-flex items-center gap-2 rounded-full border border-[#1B1A18]/25 px-5 py-2.5 text-[14.5px] font-semibold hover:bg-black/5">
+                <Link href={p.link.href} className="inline-flex items-center gap-2 rounded-full border border-[#1B1A18]/25 px-4 py-2 text-[14px] font-semibold hover:bg-black/5">
                   {p.link.t} <ArrowRight size={16} />
                 </Link>
               )}
@@ -176,19 +176,38 @@ function Project({ p }: { p: D.Project }) {
 
 /** The project's Figma slides as a tilted, slowly drifting wall. Edges fade to whatever is behind. */
 function Wall({ images }: { images: string[] }) {
-  const COLS = 16, n = images.length;
-  const step = Math.max(1, Math.round(n * 0.382));
-  const cols = Array.from({ length: COLS }, (_, c) => Array.from({ length: n }, (_, k) => images[(k + c * step) % n]));
+  const COLS = 12, n = images.length;
+  // Each column gets its own shuffled order, checked against its neighbour so the
+  // same slide never sits beside itself, and starts at a different point in its loop.
+  const cols = useMemo(() => {
+    let seed = n * 9301 + 49297;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const out: string[][] = [];
+    for (let c = 0; c < COLS; c++) {
+      let best: number[] = [], bestHits = 1e9;
+      for (let t = 0; t < 40; t++) {
+        const o = Array.from({ length: n }, (_, i) => i).sort(() => rnd() - 0.5);
+        const prev = out[c - 1]?.map((x) => images.indexOf(x));
+        let hits = 0;
+        if (prev) for (let i = 0; i < n; i++) for (const d of [-1, 0, 1]) if (prev[(i + d + n) % n] === o[i]) hits++;
+        if (out[c - 1] && out[c - 1].map((x) => images.indexOf(x))[n - 1] === o[0]) hits++;
+        if (hits < bestHits) { best = o; bestHits = hits; }
+        if (!hits) break;
+      }
+      out.push(best.map((i) => images[i]));
+    }
+    return out;
+  }, [images.join("|")]);
   const fade = "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent)";
   return (
     <div className="pointer-events-none relative -mx-5 mt-16 h-[52vh] min-h-[360px] overflow-hidden [contain:paint] md:-mx-8"
       style={{ maskImage: fade, WebkitMaskImage: fade, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}>
       <div className="absolute inset-0" style={{ perspective: "4000px" }}>
         <div className="absolute left-1/2 top-1/2 flex gap-2"
-          style={{ width: "3200px", transform: "translate(-50%, -50%) rotateX(48deg) rotateZ(-32deg)", transformStyle: "preserve-3d" }}>
+          style={{ width: "2900px", transform: "translate(-50%, -50%) rotateX(48deg) rotateZ(-32deg)", transformStyle: "preserve-3d" }}>
           {cols.map((col, c) => (
             <div key={c} className="relative h-[2400px] flex-1 overflow-hidden">
-              <div className={`${c % 2 ? "deck-down" : "deck-up"} flex flex-col gap-2`} style={{ animationDuration: `${n * 7}s` }}>
+              <div className={`${c % 2 ? "deck-down" : "deck-up"} flex flex-col gap-2`} style={{ animationDuration: `${n * 8}s`, animationDelay: `-${((c * 0.37) % 1) * n * 8}s` }}>
                 {[...col, ...col].map((src, i) => (
                   <img key={i} src={src} alt="" decoding="async" draggable={false} className="aspect-[16/10] w-full rounded-[4px] object-cover object-top shadow-[0_10px_24px_-10px_rgba(0,0,0,0.4)] ring-1 ring-black/5" />
                 ))}
