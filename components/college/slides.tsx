@@ -196,7 +196,7 @@ function Team({ s }: { s: CS }) {
   );
 }
 function Hack({ s }: { s: CS }) {
-  return <Frame s={s}><Photos items={D.hack} tall /></Frame>;
+  return <Frame s={s}><Photos items={D.hack} /></Frame>;
 }
 function Stage({ s }: { s: CS }) {
   return (

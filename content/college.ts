@@ -112,17 +112,23 @@ export const team = [
   { k: "sticky-b", t: "Clustering sticky notes into insights" },
 ];
 export const hack = [
-  { k: "hack-a", t: "Hackathon night: building with the team" },
+  { k: "team-hack", t: "A mentor reviewing our build mid-hackathon" },
+  { k: "deadlines", t: "Hackathon night: the last-day push with the team" },
+  { k: "can-hack", t: "Briefing the hall before “Can U Hack It”" },
+  { k: "hack-a", t: "Building with the team between rounds" },
   { k: "hack-b", t: "Late-night build, laptop on the bench" },
   { k: "hack-c", t: "At the speakers' wall, IIITDM event" },
 ];
 export const stage = [
+  { k: "mad-jury", t: "Walking the jury through MAD Spaces" },
+  { k: "sem-guide", t: "Presenting the Sem 5 guide to juniors" },
+  { k: "tpc", t: "Speaking at the TPC orientation" },
+  { k: "design-pres", t: "Sem 5 design presentation, at our board" },
   { k: "stage-b", t: "Presenting a product concept to the class" },
-  { k: "mic", t: "Speaking at an orientation" },
+  { k: "mic", t: "Taking questions at an orientation" },
   { k: "stage-c", t: "Explaining a concept sketch on the big screen" },
   { k: "stage-a", t: "Team presentation on stage" },
   { k: "stage-d", t: "Presenting from the back of the hall, model on the desk" },
-  { k: "kb-me", t: "At our keyboard board during the jury" },
 ];
 
 export const skills = [
