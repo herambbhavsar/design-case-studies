@@ -11,12 +11,12 @@ export const C = (k: string) => M(`col/${k}.webp`);
 export type Project = {
   id: string; n: string; short: string; title: string; course: string; color: string; ink: string; tint: string;
   board: string; cap?: string; extra: string; problem: string; for: string;
-  figma?: string; stats: { v: string; t: string }[]; steps: { t: string; d: string }[]; team: string[]; link?: { t: string; href: string };
+  figma?: string; slides: string[]; stats: { v: string; t: string }[]; steps: { t: string; d: string }[]; team: string[]; link?: { t: string; href: string };
 };
 
 export const projects: Project[] = [
   {
-    id: "keyboard", n: "01", short: "Keyboard", title: "A keyboard you can actually clean", course: "EIE · Industrial design", color: "#E8590C", ink: "#FFFFFF", tint: "#FDEDE4",
+    id: "keyboard", slides: ["fig/kb01","fig/kb02","fig/kb03","fig/kb04","fig/kb05","fig/kb06","fig/kb07","fig/kb08","fig/kb09","fig/kb10","fig/kb11"], n: "01", short: "Keyboard", title: "A keyboard you can actually clean", course: "Industrial design 1", color: "#E8590C", ink: "#FFFFFF", tint: "#FDEDE4",
     figma: "https://www.figma.com/design/HmtPtSUL2cuoR0TgPANkIO/Industrial-Design-1?node-id=0-1",
     board: "kb", extra: "kb-me", for: "Students who use laptops every day",
     problem: "Laptop keyboards collect dust in narrow gaps that normal cleaning can't reach. Keys turn sticky, and brushes, covers and cleaning slime only work for a while.",
@@ -31,7 +31,7 @@ export const projects: Project[] = [
     team: ["Ashutosh Rana", "Heramb Bhavsar", "Eshwar Manju"],
   },
   {
-    id: "onion", n: "02", short: "Onion farms", title: "Wiping morning dew off onion crops", course: "Design project · mentor Dr. Prabir Mukhopadhyay", color: "#2F7A3E", ink: "#FFFFFF", tint: "#E7F1E8",
+    id: "onion", slides: ["fig/on01","fig/on02","fig/on03","fig/on04","fig/on05","fig/on06","fig/on07","fig/on08","fig/on09","fig/on10","fig/on11","fig/on12"], n: "02", short: "Onion farms", title: "Wiping morning dew off onion crops", course: "Design project · mentor Dr. Prabir Mukhopadhyay", color: "#2F7A3E", ink: "#FFFFFF", tint: "#E7F1E8",
     figma: "https://www.figma.com/design/PhwqfxhnraqAtr8EKiZbV6/DP---Agri?node-id=300-113",
     board: "on-final", cap: "Final presentation: research on the left, ideation, 3D model and a cardboard prototype on the right.", extra: "on-board", for: "Onion farmers in humid parts of Maharashtra",
     problem: "Onion farmers in humid climates lack a simple, affordable active control system to cut the hours of free water left on leaves by morning dew. That moisture breeds disease and can cost up to 40% of a crop.",
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     team: ["Ashutosh Rana", "Harshita Kamble", "Heramb Bhavsar"],
   },
   {
-    id: "footwear", n: "03", short: "Hostel footwear", title: "Footwear for hostel and travel life", course: "Product design · Prof. Puneet Tandon", color: "#2D4FA3", ink: "#FFFFFF", tint: "#E6ECF8",
+    id: "footwear", slides: ["fig/fw01","fig/fw02","fig/fw03","fig/fw04","fig/fw05","fig/fw06","fig/fw07","fig/fw08","fig/fw09","fig/fw10","fig/fw11"], n: "03", short: "Hostel footwear", title: "Footwear for hostel and travel life", course: "Product design · Prof. Puneet Tandon", color: "#2D4FA3", ink: "#FFFFFF", tint: "#E6ECF8",
     figma: "https://www.figma.com/design/X9ICfESbotu3Kgpv3sPD4w/dp-sem-4?node-id=0-1",
     board: "foot", extra: "foot-side", for: "Students in hostels and PGs who move often",
     problem: "People in hostels and PGs own several pairs of shoes but have nowhere to keep them, and when they travel the shoes get crushed and deformed.",
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     team: ["Heramb Bhavsar", "and team"],
   },
   {
-    id: "mad", n: "04", short: "MAD Spaces", title: "MAD Spaces: your wall, made to measure", course: "Design project (DP) · UX/UI", color: "#F4EC6B", ink: "#1B1A18", tint: "#FBF8D9",
+    id: "mad", slides: ["bpd:01","bpd:02","bpd:03","bpd:04","bpd:05","bpd:06","bpd:07","bpd:08","bpd:09","bpd:10","bpd:11","bpd:12","bpd:13","bpd:14","bpd:15","bpd:16"], n: "04", short: "MAD Spaces", title: "MAD Spaces: your wall, made to measure", course: "Design project (DP) · UX/UI", color: "#F4EC6B", ink: "#1B1A18", tint: "#FBF8D9",
     figma: "https://www.figma.com/design/A2H7ZD8FnqUPPYtY7Zc65N/DP-3?node-id=57-2408",
     board: "mad", extra: "mad-team", for: "Homeowners and renters finishing a room",
     problem: "People in Indian homes can't see a design on their own wall, can't measure for print, and learn the price last, so most walls stay as the builder left them.",
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     link: { t: "Open the full MAD Spaces case study", href: "/mad-spaces" },
   },
   {
-    id: "money", n: "05", short: "Money Bhai", title: "Money Bhai: financial advice for small-town India", course: "Design thinking · Business hackathon · Team Getalife", color: "#C7361B", ink: "#FFFFFF", tint: "#FBE8E3",
+    id: "money", slides: ["fig/mb01","fig/mb02","fig/mb03","fig/mb04","fig/mb05","fig/mb06","fig/mb07","fig/mb08","fig/mb09","fig/mb10","fig/mb11"], n: "05", short: "Money Bhai", title: "Money Bhai: financial advice for small-town India", course: "Design thinking · Business hackathon · Team Getalife", color: "#C7361B", ink: "#FFFFFF", tint: "#FBE8E3",
     figma: "https://www.figma.com/design/aJUGU2deAAELSGgSP4q7NO/Business-Hack?node-id=0-1",
     board: "money", cap: "The two people we designed for, from our hackathon deck.", extra: "money-comp", for: "People and small businesses in tier 2–3 India",
     problem: "Millions in tier 2–3 India lack accessible, trustworthy financial guidance, so they rely on informal, risky options with no safety net.",
@@ -148,6 +148,6 @@ export const colSlides: Slide[] = [
   { id: "hack", chapter: "Team", kind: "col", part: "hack", secs: 30, label: "Hackathons & events", title: "Building under a deadline", notes: [] },
   { id: "stage", chapter: "Presenting", kind: "col", part: "stage", secs: 40, label: "Presenting", title: "Standing up and explaining the work", notes: ["Juries, class reviews and events: practice at telling a design story."] },
   { id: "skills", chapter: "Reflect", kind: "col", part: "skills", secs: 30, label: "What this adds up to", title: "Four habits I bring to a team", notes: [] },
-  { id: "end", chapter: "Reflect", kind: "end", secs: 15, title: "Thank you.", text: "College design projects · B.Des, IIITDM Jabalpur",
+  { id: "end", chapter: "Reflect", kind: "end", dark: true, secs: 15, title: "Thank you.", text: "College design projects · B.Des, IIITDM Jabalpur",
     links: [{ t: "MAD Spaces case study", href: "/mad-spaces" }, { t: "LinkedIn", href: "https://www.linkedin.com/in/heramb-bhavsar" }], notes: [] },
 ];

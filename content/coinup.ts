@@ -71,7 +71,7 @@ export type Slide = Base &
     | { kind: "cards"; items: { title: string; text: string; tag?: string }[]; foot?: string }
     | { kind: "fit"; bridges: { from: string; image: string; to: string; principle: string; at: string }[]; role: { ask: string; proof: string; at: string[] }[]; why: { title: string; proof: string }[]; honest: string }
     | { kind: "film" }
-    | { kind: "end"; text: string; links?: { t: string; href: string }[] }
+    | { kind: "end"; text: string; dark?: boolean; links?: { t: string; href: string }[] }
     | { kind: "flotilla"; part: string; [k: string]: unknown }
     | { kind: "mad"; part: string; [k: string]: unknown }
     | { kind: "col"; part: string; [k: string]: unknown }

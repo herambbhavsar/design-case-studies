@@ -7,13 +7,14 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
 
-/** Figma mark, simplified. */
+/** Figma mark, single colour (follows the button text). */
 const Figma = ({ size = 16 }: { size?: number }) => (
-  <svg width={size} height={size * 1.5} viewBox="0 0 38 57" aria-hidden><path fill="#F24E1E" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#A259FF" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M9.5 38H19v9.5A9.5 9.5 0 1 1 9.5 38z"/></svg>
+  <svg width={size} height={size * 1.5} viewBox="0 0 38 57" aria-hidden><path fill="currentColor" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="currentColor" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="currentColor" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="currentColor" cx="28.5" cy="28.5" r="9.5"/><path fill="currentColor" d="M9.5 38H19v9.5A9.5 9.5 0 1 1 9.5 38z"/></svg>
 );
 import Link from "next/link";
 import type { Slide } from "@/content/coinup";
 import * as D from "@/content/college";
+import { M } from "@/content/mad";
 import { Frame, usePresent } from "../frame";
 
 type CS = Extract<Slide, { kind: "col" }>;
@@ -47,7 +48,7 @@ function Cover() {
           ))}
         </h1>
         <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-mute">A keyboard, onion farms, hostel footwear, a wall-design app and a money advisor: five different briefs, the same habit of user study and research first, done in teams and presented at every jury.</p>
-        <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 @3xl:grid-cols-5 md:grid-cols-5">
+        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-y border-line py-10 @3xl:grid-cols-5 md:grid-cols-5">
           {D.projects.map((x, k) => (
             <motion.a key={x.id} href={`#${x.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(x.id)?.scrollIntoView({ behavior: "smooth" }); }}
               initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + k * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="group block">
@@ -146,7 +147,7 @@ function Project({ p }: { p: D.Project }) {
             <div className="flex flex-wrap gap-3">
               {p.figma && (
                 <a href={p.figma} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14.5px] font-semibold" style={{ background: p.color, color: p.ink }}>
-                  <Figma size={11} /> Open in Figma <ArrowUpRight size={16} />
+                  <Figma size={12} /> Open in Figma <ArrowUpRight size={16} />
                 </a>
               )}
               {p.link && (
@@ -157,8 +158,9 @@ function Project({ p }: { p: D.Project }) {
             </div>
           </div>
         </div>
+        <Wall images={p.slides.map((k) => k.startsWith("bpd:") ? M("bpd/" + k.slice(4) + ".webp") : D.C(k))} />
         {/* process: a thin line with five steps */}
-        <ol className="mt-20 grid grid-cols-2 gap-y-10 @3xl:grid-cols-5 md:grid-cols-5">
+        <ol className="mt-16 grid grid-cols-2 gap-y-10 @3xl:grid-cols-5 md:grid-cols-5">
           {p.steps.map((st, k) => (
             <motion.li key={st.t} initial={{ opacity: 0, y: 8 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.3 + k * 0.08 }} className="relative border-t border-line pr-4 pt-4">
               <span className="absolute -top-[5px] left-0 size-2.5 rounded-full" style={{ background: accentText }} />
@@ -167,6 +169,33 @@ function Project({ p }: { p: D.Project }) {
             </motion.li>
           ))}
         </ol>
+      </div>
+    </div>
+  );
+}
+
+/** The project's Figma slides as a tilted, slowly drifting wall. Edges fade to whatever is behind. */
+function Wall({ images }: { images: string[] }) {
+  const COLS = 9, n = images.length;
+  const step = Math.max(1, Math.round(n * 0.382));
+  const cols = Array.from({ length: COLS }, (_, c) => Array.from({ length: n }, (_, k) => images[(k + c * step) % n]));
+  const fade = "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent)";
+  return (
+    <div className="pointer-events-none relative -mx-5 mt-16 h-[52vh] min-h-[360px] overflow-hidden [contain:paint] md:-mx-8"
+      style={{ maskImage: fade, WebkitMaskImage: fade, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}>
+      <div className="absolute inset-0" style={{ perspective: "4000px" }}>
+        <div className="absolute left-1/2 top-1/2 flex gap-3"
+          style={{ width: "max(260vw, 2200px)", transform: "translate(-50%, -50%) rotateX(48deg) rotateZ(-32deg)", transformStyle: "preserve-3d" }}>
+          {cols.map((col, c) => (
+            <div key={c} className="relative h-[240vh] flex-1 overflow-hidden">
+              <div className={`${c % 2 ? "deck-down" : "deck-up"} flex flex-col gap-3`} style={{ animationDuration: `${n * 7}s` }}>
+                {[...col, ...col].map((src, i) => (
+                  <img key={i} src={src} alt="" decoding="async" draggable={false} className="aspect-[16/10] w-full rounded-[6px] object-cover object-top shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)] ring-1 ring-black/5" />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

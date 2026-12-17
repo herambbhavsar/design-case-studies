@@ -120,7 +120,9 @@ export function Home() {
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="mt-7 max-w-2xl text-[18px] leading-relaxed text-mute md:text-[20px]">
             Three products and two brands. Each one opens as a live presentation, or as the full case study on my portfolio website.
           </motion.p>
-          <div id="work" className="mt-16 scroll-mt-24 md:mt-24"><Index /></div>
+        </section>
+        <section className="mx-auto max-w-7xl px-5 pb-16 md:px-10 md:pb-24">
+          <div id="work" className="scroll-mt-24"><Index /></div>
         </section>
 
         <div aria-label="Projects">
