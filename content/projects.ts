@@ -49,8 +49,8 @@ export const projects: HomeProject[] = [
   },
   {
     slug: "college-projects", n: "04", title: "College design projects", kind: "Research · B.Des projects", year: "2024–26",
-    line: "Four briefs. Every one started by talking to people.",
-    problem: "A keyboard, onion farms, hostel footwear and MAD Spaces: user study and research first in each, done in teams of three and presented at every jury.",
+    line: "Five briefs. Every one started by talking to people.",
+    problem: "A keyboard, onion farms, hostel footwear, MAD Spaces and a money advisor: user study and research first in each, done in teams and presented at every jury.",
     tags: ["User study", "Teamwork", "Presenting"],
     cover: img("home/college.webp"), present: "/college-projects",
     theme: { bg: "#F5F3EF", fg: "#161616", muted: "#5F5A52", accent: "#161616", eyebrow: "#C29102", onAccent: "#FFFFFF" },

@@ -10,13 +10,14 @@ export const C = (k: string) => M(`col/${k}.webp`);
 
 export type Project = {
   id: string; n: string; short: string; title: string; course: string; color: string; ink: string; tint: string;
-  board: string; extra: string; problem: string; for: string;
-  stats: { v: string; t: string }[]; steps: { t: string; d: string }[]; team: string[]; link?: { t: string; href: string };
+  board: string; cap?: string; extra: string; problem: string; for: string;
+  figma?: string; stats: { v: string; t: string }[]; steps: { t: string; d: string }[]; team: string[]; link?: { t: string; href: string };
 };
 
 export const projects: Project[] = [
   {
     id: "keyboard", n: "01", short: "Keyboard", title: "A keyboard you can actually clean", course: "EIE · Industrial design", color: "#E8590C", ink: "#FFFFFF", tint: "#FDEDE4",
+    figma: "https://www.figma.com/design/HmtPtSUL2cuoR0TgPANkIO/Industrial-Design-1?node-id=0-1",
     board: "kb", extra: "kb-me", for: "Students who use laptops every day",
     problem: "Laptop keyboards collect dust in narrow gaps that normal cleaning can't reach. Keys turn sticky, and brushes, covers and cleaning slime only work for a while.",
     stats: [{ v: "8", t: "students in survey interviews" }, { v: "3", t: "existing fixes compared: brush, cover, slime" }, { v: "> phone", t: "keyboards carry more harmful microbes (PubMed Central)" }],
@@ -31,6 +32,7 @@ export const projects: Project[] = [
   },
   {
     id: "onion", n: "02", short: "Onion farms", title: "Morning dew on onion farms", course: "Design project · mentor Dr. Prabir Mukhopadhyay", color: "#2F7A3E", ink: "#FFFFFF", tint: "#E7F1E8",
+    figma: "https://www.figma.com/design/PhwqfxhnraqAtr8EKiZbV6/DP---Agri?node-id=300-113",
     board: "on", extra: "on-board", for: "Onion farmers in humid parts of Maharashtra",
     problem: "Onion farmers in humid climates lack a simple, affordable active control system to cut the hours of free water left on leaves by morning dew. That moisture breeds disease.",
     stats: [{ v: "40%", t: "of onion crop can be lost to moisture-led disease (ICAR–DOGR)" }, { v: "3", t: "personas: farmer, agronomist, consultant" }, { v: "1", t: "expert interview with an agricultural specialist" }],
@@ -45,6 +47,7 @@ export const projects: Project[] = [
   },
   {
     id: "footwear", n: "03", short: "Hostel footwear", title: "Footwear for hostel and travel life", course: "Product design · Prof. Puneet Tandon", color: "#2D4FA3", ink: "#FFFFFF", tint: "#E6ECF8",
+    figma: "https://www.figma.com/design/X9ICfESbotu3Kgpv3sPD4w/dp-sem-4?node-id=0-1",
     board: "foot", extra: "foot-side", for: "Students in hostels and PGs who move often",
     problem: "People in hostels and PGs own several pairs of shoes but have nowhere to keep them, and when they travel the shoes get crushed and deformed.",
     stats: [{ v: "16/20", t: "struggle to manage their footwear" }, { v: "14/20", t: "compromise on shoes when they travel" }, { v: "15/20", t: "have had shoes damaged" }],
@@ -59,6 +62,7 @@ export const projects: Project[] = [
   },
   {
     id: "mad", n: "04", short: "MAD Spaces", title: "MAD Spaces: your wall, made to measure", course: "Design project (DP) · UX/UI", color: "#F4EC6B", ink: "#1B1A18", tint: "#FBF8D9",
+    figma: "https://www.figma.com/design/A2H7ZD8FnqUPPYtY7Zc65N/DP-3?node-id=57-2408",
     board: "mad", extra: "mad-team", for: "Homeowners and renters finishing a room",
     problem: "People in Indian homes can't see a design on their own wall, can't measure for print, and learn the price last, so most walls stay as the builder left them.",
     stats: [{ v: "12", t: "interviews" }, { v: "8", t: "home visits" }, { v: "26", t: "survey responses" }],
@@ -72,15 +76,31 @@ export const projects: Project[] = [
     team: ["Heramb Bhavsar", "and team"],
     link: { t: "Open the full MAD Spaces case study", href: "/mad-spaces" },
   },
+  {
+    id: "money", n: "05", short: "Money Bhai", title: "Money Bhai: financial advice for small-town India", course: "Design thinking · Business hackathon · Team Getalife", color: "#7B3FE4", ink: "#FFFFFF", tint: "#EFE7FC",
+    figma: "https://www.figma.com/design/aJUGU2deAAELSGgSP4q7NO/Business-Hack?node-id=0-1",
+    board: "money", cap: "The two people we designed for, from our hackathon deck.", extra: "money-comp", for: "People and small businesses in tier 2–3 India",
+    problem: "Millions in tier 2–3 India lack accessible, trustworthy financial guidance, so they rely on informal, risky options with no safety net.",
+    stats: [{ v: "82%", t: "prefer advice from a local bank agent over an app" }, { v: "89%", t: "engage better with vernacular interfaces" }, { v: "12%", t: "understand mutual funds; 78% save informally" }],
+    steps: [
+      { t: "Empathize", d: "User journey and empathy map of first-time savers" },
+      { t: "Research", d: "Trust, language and financial-literacy gaps from national surveys" },
+      { t: "Define", d: "Two personas: an entry-level employee and Vijay, a smallholder farmer" },
+      { t: "Ideate", d: "Competitor analysis of Groww and ET Money: no vernacular, no voice" },
+      { t: "Prototype", d: "A WhatsApp-first advisor, and round-up savings at Swiggy checkout" },
+    ],
+    team: ["Team Getalife", "Heramb Bhavsar"],
+  },
 ];
 
 /** Research methods used, per project: the habit the page is about. */
 export const methods = ["Field observation", "Survey", "User interviews", "Expert interview", "Personas", "Empathy map", "User journey", "Secondary research", "Existing solutions", "Sketching", "Prototype", "Testing"];
 export const used: Record<string, number[]> = {
   keyboard: [1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0],
-  onion: [1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+  onion: [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
   footwear: [1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1],
   mad: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  money: [0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0],
 };
 
 export const team = [
@@ -106,7 +126,7 @@ export const stage = [
 ];
 
 export const skills = [
-  { t: "User research, every time", d: "Observation, surveys and interviews before any sketch, in all four projects." },
+  { t: "User research, every time", d: "Observation, surveys and interviews before any sketch, in all five projects." },
   { t: "Turning research into a problem", d: "Affinity maps, five whys and personas into one clear problem statement." },
   { t: "Working in a team", d: "Three-person teams, shared boards, split research, one story." },
   { t: "Presenting the work", d: "Juries, class reviews, hackathons and orientations." },

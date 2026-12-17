@@ -5,7 +5,12 @@
  */
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
+
+/** Figma mark, simplified. */
+const Figma = ({ size = 16 }: { size?: number }) => (
+  <svg width={size} height={size * 1.5} viewBox="0 0 38 57" aria-hidden><path fill="#F24E1E" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#A259FF" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M9.5 38H19v9.5A9.5 9.5 0 1 1 9.5 38z"/></svg>
+);
 import Link from "next/link";
 import type { Slide } from "@/content/coinup";
 import * as D from "@/content/college";
@@ -34,15 +39,15 @@ function Cover() {
   const p = usePresent();
   return (
     <div className={`relative w-full overflow-hidden ${p ? "h-full" : ""}`}>
-      <div className={`mx-auto flex max-w-6xl flex-col px-5 md:px-8 ${p ? "h-full justify-center" : "pb-20 pt-14 md:pt-20"}`}>
+      <div className={`mx-auto flex max-w-6xl flex-col px-5 md:px-8 ${p ? "h-full justify-center" : "pb-24 pt-16 md:pt-28"}`}>
         <Eyebrow>B.Des · IIITDM Jabalpur · college design projects</Eyebrow>
         <h1 className="mt-5 max-w-4xl text-[40px] font-semibold leading-[1.02] tracking-tight md:text-[clamp(44px,5.4vw,76px)]">
-          {"Four projects. Every one started by talking to people.".split(" ").map((w, i) => (
+          {"Five projects. Every one started by talking to people.".split(" ").map((w, i) => (
             <motion.span key={i} className="inline-block pr-[0.22em]" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.05 }}>{w}</motion.span>
           ))}
         </h1>
-        <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-mute">A keyboard, onion farms, hostel footwear and a wall-design app: four different briefs, the same habit of user study and research first, done in teams and presented at every jury.</p>
-        <div className="mt-12 grid grid-cols-2 gap-4 @3xl:grid-cols-4 md:grid-cols-4">
+        <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-mute">A keyboard, onion farms, hostel footwear, a wall-design app and a money advisor: five different briefs, the same habit of user study and research first, done in teams and presented at every jury.</p>
+        <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 @3xl:grid-cols-5 md:grid-cols-5">
           {D.projects.map((x, k) => (
             <motion.a key={x.id} href={`#${x.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(x.id)?.scrollIntoView({ behavior: "smooth" }); }}
               initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + k * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="group block">
@@ -84,11 +89,11 @@ function Habit({ s }: { s: CS }) {
           <tbody>
             {D.methods.map((m, r) => (
               <tr key={m} className={`border-b border-line transition-colors ${on === r ? "bg-[#FBF8D9]" : ""}`} onMouseEnter={() => setOn(r)} onMouseLeave={() => setOn(null)}>
-                <td className="py-2.5 pl-1 pr-3">{m}</td>
+                <td className="py-3.5 pl-1 pr-3">{m}</td>
                 {D.projects.map((p, c) => {
                   const v = D.used[p.id][r];
                   return (
-                    <td key={p.id} className="px-2 py-2.5 text-center">
+                    <td key={p.id} className="px-2 py-3.5 text-center">
                       <motion.span initial={{ scale: 0 }} animate={seen ? { scale: 1 } : {}} transition={{ delay: 0.15 + r * 0.04 + c * 0.03 }}
                         className={`inline-block size-3 rounded-full ${v ? "" : "border border-[#D6CFC3]"}`} style={v ? { background: p.color === "#F4EC6B" ? "#C29102" : p.color } : undefined} />
                     </td>
@@ -99,7 +104,7 @@ function Habit({ s }: { s: CS }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-6 border-l-2 border-[#F4EC6B] pl-4 text-[18px] font-medium leading-snug">Observation, interviews and secondary research came back in all four. The briefs changed; the method didn't.</p>
+      <p className="mt-10 border-l-2 border-[#F4EC6B] pl-4 text-[18px] font-medium leading-snug">Personas, empathy maps and secondary research came back in all five. The briefs changed; the method didn't.</p>
     </Frame>
   );
 }
@@ -111,47 +116,54 @@ function Project({ p }: { p: D.Project }) {
   const accentText = p.color === "#F4EC6B" ? "#C29102" : p.color;
   return (
     <div ref={ref} className="relative w-full" style={{ background: `linear-gradient(180deg, ${p.tint} 0%, transparent 70%)` }}>
-      <div className={`mx-auto max-w-6xl px-5 md:px-8 ${pr ? "py-10" : "py-16 md:py-20"}`}>
+      <div className={`mx-auto max-w-6xl px-5 md:px-8 ${pr ? "py-10" : "py-24 md:py-32"}`}>
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <span className="text-[56px] font-semibold leading-none tabular-nums md:text-[80px]" style={{ color: accentText }}>{p.n}</span>
           <Eyebrow color={accentText}>{p.course}</Eyebrow>
         </div>
-        <h2 className="mt-3 max-w-4xl text-[32px] font-semibold leading-[1.05] tracking-tight md:text-[48px]">{p.title}</h2>
-        <div className="mt-8 grid gap-8 @4xl:grid-cols-[1.15fr_0.85fr] md:grid-cols-[1.15fr_0.85fr]">
+        <h2 className="mt-4 max-w-4xl text-[32px] font-semibold leading-[1.05] tracking-tight md:text-[48px]">{p.title}</h2>
+        <div className="mt-12 grid gap-12 @4xl:grid-cols-[1.15fr_0.85fr] md:grid-cols-[1.15fr_0.85fr]">
           <div className="flex flex-col gap-3">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="overflow-hidden rounded-2xl">
               <img src={D.C(p.board)} alt={`${p.title}: project board`} className="aspect-[4/3] w-full object-cover" />
             </motion.div>
-            <div className="text-[12.5px] text-dim">Our board at the jury: empathize, research, define, ideate.</div>
+            <div className="text-[12.5px] text-dim">{p.cap ?? "Our board at the jury: empathize, research, define, ideate."}</div>
           </div>
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-9">
             <div>
-              <Eyebrow color={accentText}>Problem · for {p.for.toLowerCase()}</Eyebrow>
-              <p className="mt-2 text-[19px] font-medium leading-snug">{p.problem}</p>
+              <Eyebrow color={accentText}>Problem · for {p.for.charAt(0).toLowerCase() + p.for.slice(1)}</Eyebrow>
+              <p className="mt-3 text-[20px] font-medium leading-relaxed">{p.problem}</p>
             </div>
-            <div className="grid grid-cols-3 divide-x divide-line border-y border-line py-4">
+            <div className="grid grid-cols-3 divide-x divide-line border-y border-line py-6">
               {p.stats.map((x) => (
                 <div key={x.t} className="px-3 first:pl-0 last:pr-0">
                   <div className="text-[26px] font-semibold leading-none">{x.v}</div>
-                  <div className="mt-2 text-[12.5px] leading-snug text-mute">{x.t}</div>
+                  <div className="mt-2.5 text-[13px] leading-snug text-mute">{x.t}</div>
                 </div>
               ))}
             </div>
-            <div className="text-[13.5px] text-mute">Team · {p.team.join(" · ")}</div>
-            {p.link && (
-              <Link href={p.link.href} className="inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-[14.5px] font-semibold" style={{ background: p.color, color: p.ink }}>
-                {p.link.t} <ArrowRight size={16} />
-              </Link>
-            )}
+            <div className="text-[14px] text-mute">Team · {p.team.join(" · ")}</div>
+            <div className="flex flex-wrap gap-3">
+              {p.figma && (
+                <a href={p.figma} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14.5px] font-semibold" style={{ background: p.color, color: p.ink }}>
+                  <Figma size={11} /> Open in Figma <ArrowUpRight size={16} />
+                </a>
+              )}
+              {p.link && (
+                <Link href={p.link.href} className="inline-flex items-center gap-2 rounded-full border border-[#1B1A18]/25 px-5 py-2.5 text-[14.5px] font-semibold hover:bg-black/5">
+                  {p.link.t} <ArrowRight size={16} />
+                </Link>
+              )}
+            </div>
           </div>
         </div>
         {/* process: a thin line with five steps */}
-        <ol className="mt-12 grid grid-cols-2 gap-y-7 @3xl:grid-cols-5 md:grid-cols-5">
+        <ol className="mt-20 grid grid-cols-2 gap-y-10 @3xl:grid-cols-5 md:grid-cols-5">
           {p.steps.map((st, k) => (
             <motion.li key={st.t} initial={{ opacity: 0, y: 8 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.3 + k * 0.08 }} className="relative border-t border-line pr-4 pt-4">
               <span className="absolute -top-[5px] left-0 size-2.5 rounded-full" style={{ background: accentText }} />
               <div className="text-[15px] font-semibold">{st.t}</div>
-              <div className="mt-1 text-[13.5px] leading-snug text-mute">{st.d}</div>
+              <div className="mt-1.5 text-[14px] leading-relaxed text-mute">{st.d}</div>
             </motion.li>
           ))}
         </ol>
@@ -164,11 +176,11 @@ function Project({ p }: { p: D.Project }) {
 function Photos({ items, cols = 3, tall }: { items: { k: string; t: string }[]; cols?: number; tall?: boolean }) {
   const [ref, seen] = useSeen<HTMLDivElement>(0.15);
   return (
-    <div ref={ref} className={`grid gap-x-4 gap-y-7 grid-cols-2 ${cols === 3 ? "@3xl:grid-cols-3 md:grid-cols-3" : "@3xl:grid-cols-2 md:grid-cols-2"}`}>
+    <div ref={ref} className={`grid gap-x-6 gap-y-12 grid-cols-2 ${cols === 3 ? "@3xl:grid-cols-3 md:grid-cols-3" : "@3xl:grid-cols-2 md:grid-cols-2"}`}>
       {items.map((x, k) => (
         <motion.figure key={x.k} initial={{ opacity: 0, y: 24 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ delay: k * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="group">
           <div className="overflow-hidden rounded-2xl"><img src={D.C(x.k)} alt={x.t} className={`w-full object-cover transition duration-500 group-hover:scale-[1.04] ${tall ? "aspect-[4/5]" : "aspect-[4/3]"}`} /></div>
-          <figcaption className="mt-2.5 border-t border-line pt-2 text-[13.5px] leading-snug text-mute">{x.t}</figcaption>
+          <figcaption className="mt-3 border-t border-line pt-2.5 text-[14px] leading-snug text-mute">{x.t}</figcaption>
         </motion.figure>
       ))}
     </div>
@@ -178,7 +190,7 @@ function Photos({ items, cols = 3, tall }: { items: { k: string; t: string }[]; 
 function Team({ s }: { s: CS }) {
   return (
     <Frame s={s}>
-      <p className="-mt-2 mb-8 max-w-2xl text-[17px] leading-relaxed text-mute">Every board here was made by a team of three. We split the fieldwork, then sat together to map what we found, so the problem statement belonged to all of us.</p>
+      <p className="-mt-2 mb-14 max-w-2xl text-[18px] leading-relaxed text-mute">Every board here was made by a team of three. We split the fieldwork, then sat together to map what we found, so the problem statement belonged to all of us.</p>
       <Photos items={D.team} />
     </Frame>
   );
@@ -189,7 +201,7 @@ function Hack({ s }: { s: CS }) {
 function Stage({ s }: { s: CS }) {
   return (
     <Frame s={s}>
-      <p className="-mt-2 mb-8 max-w-2xl text-[17px] leading-relaxed text-mute">Each project ended in front of people: juries, class reviews, events. Explaining the why behind a design out loud is part of the work.</p>
+      <p className="-mt-2 mb-14 max-w-2xl text-[18px] leading-relaxed text-mute">Each project ended in front of people: juries, class reviews, events. Explaining the why behind a design out loud is part of the work.</p>
       <Photos items={D.stage} />
     </Frame>
   );
@@ -199,7 +211,7 @@ function Skills({ s }: { s: CS }) {
   const [ref, seen] = useSeen<HTMLDivElement>();
   return (
     <Frame s={s}>
-      <div ref={ref} className="grid gap-x-8 gap-y-8 @3xl:grid-cols-4 md:grid-cols-4">
+      <div ref={ref} className="grid gap-x-10 gap-y-12 @3xl:grid-cols-4 md:grid-cols-4">
         {D.skills.map((x, k) => (
           <motion.div key={x.t} initial={{ opacity: 0, y: 12 }} animate={seen ? { opacity: 1, y: 0 } : {}} transition={{ delay: k * 0.1 }} className="border-t-2 pt-4" style={{ borderColor: D.projects[k].color === "#F4EC6B" ? "#E8D63A" : D.projects[k].color }}>
             <Check size={18} style={{ color: D.projects[k].color === "#F4EC6B" ? OCHRE : D.projects[k].color }} />
