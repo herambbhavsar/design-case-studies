@@ -91,6 +91,21 @@ export const projects: Project[] = [
     ],
     team: ["Team Getalife", "Heramb Bhavsar"],
   },
+  {
+    id: "hospital", thumb: "ve-wall", slides: ["fig/ve01","fig/ve02","fig/ve03","fig/ve04","fig/ve05","fig/ve06","fig/ve07","fig/ve08","fig/ve09","fig/ve10","fig/ve11","fig/ve12","fig/ve13","fig/ve14","fig/ve15","fig/ve16","fig/ve17","fig/ve18","fig/ve19","fig/ve20","fig/ve21","fig/ve22","fig/ve23","fig/ve24","fig/ve25","fig/ve26","fig/ve27"], n: "06", short: "Hospital signage", title: "Signs a first-time visitor can follow", course: "Visual Ergonomics · Dr. Prabir Mukhopadhyay", color: "#0F7C7A", ink: "#FFFFFF", tint: "#E3F1F0",
+    figma: "https://www.figma.com/design/lGfZF1TSAECq0xIWiK4WI5/visual-ergonimics?node-id=316-9",
+    board: "ve-board", cap: "The kit strategy: one signage system, scaled to three sizes of hospital.", extra: "ve-u030", for: "Patients and families in Indian public hospitals",
+    problem: "In public hospitals every department adds its own board, paper note or painted arrow. Nothing shares a colour, size, height or language rule, so people stop and ask the guard instead.",
+    stats: [{ v: "103", t: "board designs in one kit" }, { v: "2", t: "hospitals audited on site" }, { v: "3", t: "usability tests with real readers" }],
+    steps: [
+      { t: "Empathize", d: "Site audits at Nashik Civil Hospital and a new private hospital in Malegaon" },
+      { t: "Research", d: "Legibility standards: letter height = reading distance ÷ 150, contrast and colour in hospital light" },
+      { t: "Define", d: "Who struggles most: first-time visitors, older adults, people with low literacy" },
+      { t: "Ideate", d: "Seven colour families, a zone-type-serial code, 14 board sizes and bilingual type" },
+      { t: "Test", d: "Full-size boards tested for legibility, symbol comprehension and wayfinding" },
+    ],
+    team: ["Heramb Bhavsar"],
+  },
 ];
 
 /** Research methods used, per project: the habit the page is about. */
@@ -100,7 +115,8 @@ export const used: Record<string, number[]> = {
   onion: [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
   footwear: [1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1],
   mad: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-  money: [0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0],
+  money: [1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0],
+  hospital: [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1],
 };
 
 export const team = [
@@ -123,16 +139,13 @@ export const stage = [
   { k: "mad-jury", t: "Walking the jury through MAD Spaces" },
   { k: "sem-guide", t: "Presenting the Sem 5 guide to juniors" },
   { k: "tpc", t: "Speaking at the TPC orientation" },
-  { k: "design-pres", t: "Sem 5 design presentation, at our board" },
   { k: "stage-b", t: "Presenting a product concept to the class" },
   { k: "mic", t: "Taking questions at an orientation" },
-  { k: "stage-c", t: "Explaining a concept sketch on the big screen" },
   { k: "stage-a", t: "Team presentation on stage" },
-  { k: "stage-d", t: "Presenting from the back of the hall, model on the desk" },
 ];
 
 export const skills = [
-  { t: "User research, every time", d: "Observation, surveys and interviews before any sketch, in all five projects." },
+  { t: "User research, every time", d: "Observation, surveys and interviews before any sketch, in all six projects." },
   { t: "Turning research into a problem", d: "Affinity maps, five whys and personas into one clear problem statement." },
   { t: "Working in a team", d: "Three-person teams, shared boards, split research, one story." },
   { t: "Presenting the work", d: "Juries, class reviews, hackathons and orientations." },

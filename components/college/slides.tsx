@@ -45,16 +45,16 @@ function Cover() {
       <div className={`mx-auto flex max-w-6xl flex-col px-5 md:px-8 ${p ? "h-full justify-center" : "pb-24 pt-16 md:pt-28"}`}>
         <Eyebrow>B.Des · IIITDM Jabalpur · college design projects</Eyebrow>
         <h1 className="mt-5 max-w-4xl text-[40px] font-semibold leading-[1.02] tracking-tight md:text-[clamp(44px,5.4vw,76px)]">
-          {"Five projects. Every one started by talking to people.".split(" ").map((w, i) => (
+          {"Six projects. Every one started by talking to people.".split(" ").map((w, i) => (
             <motion.span key={i} className="inline-block pr-[0.22em]" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.05 }}>{w}</motion.span>
           ))}
         </h1>
-        <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-mute">A keyboard, onion farms, hostel footwear, a wall-design app and a money advisor: five different briefs, the same habit of user study and research first, done in teams and presented at every jury.</p>
+        <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-mute">A keyboard, onion farms, hostel footwear, a wall-design app, a money advisor and hospital signs: six different briefs, the same habit of user study and research first, done in teams and presented at every jury.</p>
         <div className="mt-14 grid grid-cols-1 gap-x-6 gap-y-10 border-y border-line py-10 sm:grid-cols-2 @3xl:grid-cols-6 md:grid-cols-6">
           {D.projects.map((x, k) => (
             <motion.a key={x.id} href={`#${x.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(x.id)?.scrollIntoView({ behavior: "smooth" }); }}
-              initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + k * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className={`group block ${k < 3 ? "@3xl:col-span-2 md:col-span-2" : "@3xl:col-span-3 md:col-span-3"}`}>
-              <div className="overflow-hidden rounded-2xl"><img src={D.C(x.thumb ?? x.board)} alt={x.title} className={`${k < 3 ? "aspect-[4/3]" : "aspect-[4/3] md:aspect-[16/8]"} w-full object-cover transition duration-500 group-hover:scale-105`} /></div>
+              initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 + k * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className={`group block ${k < 3 || D.projects.length % 3 === 0 ? "@3xl:col-span-2 md:col-span-2" : "@3xl:col-span-3 md:col-span-3"}`}>
+              <div className="overflow-hidden rounded-2xl"><img src={D.C(x.thumb ?? x.board)} alt={x.title} className={`${k < 3 || D.projects.length % 3 === 0 ? "aspect-[4/3]" : "aspect-[4/3] md:aspect-[16/8]"} w-full object-cover transition duration-500 group-hover:scale-105`} /></div>
               <div className="mt-3 h-[3px] w-full rounded-full" style={{ background: x.color }} />
               <div className="mt-2 font-mono text-[12px] text-dim">{x.n}</div>
               <div className="text-[18px] font-semibold leading-snug">{x.title}</div>
@@ -107,7 +107,7 @@ function Habit({ s }: { s: CS }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-10 border-l-2 border-[#F4EC6B] pl-4 text-[18px] font-medium leading-snug">Personas, empathy maps and secondary research came back in all five. The briefs changed; the method didn't.</p>
+      <p className="mt-10 border-l-2 border-[#F4EC6B] pl-4 text-[18px] font-medium leading-snug">Personas, empathy maps and secondary research came back in all six. The briefs changed; the method didn't.</p>
     </Frame>
   );
 }

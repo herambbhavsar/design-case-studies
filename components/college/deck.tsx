@@ -10,7 +10,7 @@ export const COL: DeckData = {
   slides: colSlides,
   chapters: colChapters,
   bands: {
-    Projects: { n: "01", title: "Five projects", sub: "A keyboard, onion farms, hostel footwear, MAD Spaces and Money Bhai: research first in each" },
+    Projects: { n: "01", title: "Six projects", sub: "A keyboard, onion farms, hostel footwear, MAD Spaces, Money Bhai and hospital signage: research first in each" },
     Field: { n: "02", title: "In the field", sub: "Interviews, surveys and usability tests with real readers" },
     Team: { n: "03", title: "Teamwork", sub: "Fieldwork split three ways, mapped together, presented as one story" },
     Presenting: { n: "04", title: "Presenting", sub: "Juries, class reviews, hackathons and events" },
