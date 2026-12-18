@@ -64,7 +64,7 @@ export type Slide = Base &
     | { kind: "screens"; items: { name: string; image: string; principle: string; instead: string; chose: string; trace: Trace[] }[] }
     | { kind: "decisions" }
     | { kind: "components" }
-    | { kind: "decks"; grid: string[]; pages: { image: string; week: string }[]; pdf?: string; ratio?: "a4"; stats?: { v: string; t: string }[] }
+    | { kind: "decks"; grid: string[]; pages: { image: string; week: string }[]; pdf?: string; ratio?: "a4"; stats?: { v: string; t: string }[]; figma?: string }
     | { kind: "edges"; sheet?: string; items: { name: string; message: string; action: string; back: string }[] }
     | { kind: "prototype"; text: string }
     | { kind: "tech"; text: string }
@@ -326,7 +326,7 @@ export const slides: Slide[] = [
       "Every wallet relies on the user to go and learn. That insight (T2) shaped Coin Up most.",
     ],
   },  {
-    id: "deck-w1", chapter: "Discover", kind: "decks", secs: 30,
+    id: "deck-w1", chapter: "Discover", kind: "decks", figma: "https://www.figma.com/design/qlSw9Qv4C2qwXAuOrgclXT/SOB-week-1", secs: 30,
     label: "Week 1 · As presented", title: "Bitcoin wallet first-time UX analysis",
     grid: [img("decks/grid/w1-01.jpg"), img("decks/grid/w1-02.jpg"), img("decks/grid/w1-03.jpg"), img("decks/grid/w1-04.jpg"), img("decks/grid/w1-05.jpg"), img("decks/grid/w1-06.jpg"), img("decks/grid/w1-07.jpg"), img("decks/grid/w1-08.jpg"), img("decks/grid/w1-09.jpg"), img("decks/grid/w1-10.jpg"), img("decks/grid/w1-11.jpg"), img("decks/grid/w1-12.jpg"), img("decks/grid/w1-13.jpg"), img("decks/grid/w1-14.jpg"), img("decks/grid/w1-15.jpg"), img("decks/grid/w1-16.jpg"), img("decks/grid/w1-17.jpg"), img("decks/grid/w1-18.jpg"), img("decks/grid/w1-19.jpg"), img("decks/grid/w1-20.jpg"), img("decks/grid/w1-21.jpg"), img("decks/grid/w1-22.jpg"), img("decks/grid/w1-23.jpg"), img("decks/grid/w1-24.jpg"), img("decks/grid/w1-25.jpg"), img("decks/grid/w1-26.jpg"), img("decks/grid/w1-27.jpg"), img("decks/grid/w1-28.jpg"), img("decks/grid/w1-29.jpg"), img("decks/grid/w1-30.jpg"), img("decks/grid/w1-31.jpg"), img("decks/grid/w1-32.jpg")],
     pdf: img("../decks/coinup-w1.pdf"),
@@ -430,7 +430,7 @@ export const slides: Slide[] = [
       "H3 is deliberately out of scope: it serves Vijay, not a first payment.",
     ],
   },  {
-    id: "deck-w2", chapter: "Research", kind: "decks", secs: 30,
+    id: "deck-w2", chapter: "Research", kind: "decks", figma: "https://www.figma.com/design/WEa56ukA54BWBOkobjwCcZ/SOB-week-2", secs: 30,
     label: "Week 2 · As presented", title: "Zeus: user research & personal finance",
     grid: [img("decks/grid/w2-01.jpg"), img("decks/grid/w2-02.jpg"), img("decks/grid/w2-03.jpg"), img("decks/grid/w2-04.jpg"), img("decks/grid/w2-05.jpg"), img("decks/grid/w2-06.jpg"), img("decks/grid/w2-07.jpg"), img("decks/grid/w2-08.jpg"), img("decks/grid/w2-09.jpg"), img("decks/grid/w2-10.jpg"), img("decks/grid/w2-11.jpg"), img("decks/grid/w2-12.jpg"), img("decks/grid/w2-13.jpg"), img("decks/grid/w2-14.jpg"), img("decks/grid/w2-15.jpg"), img("decks/grid/w2-16.jpg"), img("decks/grid/w2-17.jpg")],
     pdf: img("../decks/coinup-w2.pdf"),
@@ -557,7 +557,7 @@ export const slides: Slide[] = [
     ],
     notes: ["Key microcopy: 'Your money hasn't left your wallet.'", "Each case: what went wrong, what to do, where you go (from hypothesis H2)."],
   },  {
-    id: "deck-w3", chapter: "Design", kind: "decks", secs: 30,
+    id: "deck-w3", chapter: "Design", kind: "decks", figma: "https://www.figma.com/design/n9s7c4UvWziJZBtR8633yU/SOB-Week-3", secs: 30,
     label: "Week 3 · As presented", title: "Coin Up: the first Lightning payment",
     grid: [img("decks/grid/w3-01.jpg"), img("decks/grid/w3-02.jpg"), img("decks/grid/w3-03.jpg"), img("decks/grid/w3-04.jpg"), img("decks/grid/w3-05.jpg"), img("decks/grid/w3-06.jpg"), img("decks/grid/w3-07.jpg"), img("decks/grid/w3-08.jpg"), img("decks/grid/w3-09.jpg"), img("decks/grid/w3-10.jpg"), img("decks/grid/w3-11.jpg"), img("decks/grid/w3-12.jpg"), img("decks/grid/w3-13.jpg"), img("decks/grid/w3-14.jpg"), img("decks/grid/w3-15.jpg"), img("decks/grid/w3-16.jpg"), img("decks/grid/w3-17.jpg"), img("decks/grid/w3-18.jpg"), img("decks/grid/w3-19.jpg"), img("decks/grid/w3-20.jpg")],
     pdf: img("../decks/coinup-w3.pdf"),

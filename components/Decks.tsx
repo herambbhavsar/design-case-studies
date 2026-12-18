@@ -38,7 +38,7 @@ export function Decks({ s }: { s: S }) {
         </div>
       )}
       <Grid images={s.grid.map(res)} a4={a4} />
-      <Stack pages={s.pages.map((p) => res(p.image))} title={s.title ?? ""} week={s.pages[0]?.week ?? ""} a4={a4} />
+      <Stack pages={s.pages.map((p) => res(p.image))} title={s.title ?? ""} week={s.pages[0]?.week ?? ""} a4={a4} figma={s.figma} />
     </div>
   );
 }
@@ -81,7 +81,7 @@ function Grid({ images, a4 }: { images: string[]; a4?: boolean }) {
  * The deck playing like a video: every page falls onto the pile in turn, on a loop,
  * while the section is on screen. Pause and "view full presentation" sit beside it.
  */
-function Stack({ pages, title, week, a4 }: { pages: string[]; title: string; week: string; a4?: boolean }) {
+function Stack({ pages, title, week, a4, figma }: { pages: string[]; title: string; week: string; a4?: boolean; figma?: string }) {
   const [doc, setDoc] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
@@ -157,6 +157,12 @@ function Stack({ pages, title, week, a4 }: { pages: string[]; title: string; wee
             <button onClick={() => { setPlaying(false); setDoc(true); }} className="flex w-fit items-center gap-2 rounded-full bg-amber px-4 py-2 text-[14px] font-medium text-black transition hover:brightness-105">
               View full presentation <ArrowUpRight size={15} />
             </button>
+            {figma && (
+              <a href={figma} target="_blank" rel="noopener noreferrer" className="flex w-fit items-center gap-2 rounded-full border border-line px-4 py-2 text-[14px] font-medium text-ink transition hover:border-mute">
+                <svg width="11" height="16" viewBox="0 0 38 57" fill="currentColor" aria-hidden><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" /><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" /><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" /><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" /><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" /></svg>
+                Open in Figma <ArrowUpRight size={15} />
+              </a>
+            )}
             {doc && <DocViewer title={title} pages={pages} a4={a4} onClose={() => setDoc(false)} />}
           </div>
         </div>
