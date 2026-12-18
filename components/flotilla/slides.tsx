@@ -415,6 +415,10 @@ function Audit({ s }: { s: FS }) {
                 <div className="rounded-2xl bg-card p-5"><div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#b8302a]"><X size={13} />{x.sev === "good" ? "What works, what's missing" : "What fails"}</div><p className="mt-2 text-[16.5px] leading-relaxed">{x.fails}</p></div>
                 <div className="rounded-2xl border-l-4 border-amber bg-card p-5"><div className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">Assumed solution</div><p className="mt-2 text-[16.5px] leading-relaxed">{x.rec}</p></div>
               </div>
+              <div className="mt-3 flex flex-col gap-1.5 rounded-2xl bg-card p-5 @2xl:flex-row @2xl:items-baseline @2xl:gap-5">
+                <div className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-dim @2xl:w-[150px]">{x.sev === "good" ? "Principle kept" : "Principle broken"}</div>
+                <div className="min-w-0"><div className="text-[17px] font-semibold">{x.rule.p} <span className="ml-1 font-mono text-[12px] font-normal text-dim">{x.rule.src}</span></div><p className="mt-1 text-[15px] leading-relaxed text-mute">{x.rule.why}</p></div>
+              </div>
             </motion.div>
           </AnimatePresence>
           <div className="mt-auto flex items-center gap-2 pt-6">
