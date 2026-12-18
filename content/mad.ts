@@ -459,6 +459,7 @@ export const madSlides: Slide[] = [
     statement: hmw.replace("…", "How might we "), items: insights, notes: ["Click each insight for the design answer."] },
   { id: "principles", chapter: "Define", kind: "mad", part: "principles", secs: 45, label: "Design principles", title: "Five rules for every screen", notes: ["Each principle comes from an insight, and rests on a recognised usability principle."] },
 
+  { id: "problem", chapter: "Define", kind: "mad", part: "problem", secs: 45, label: "Problem statement", title: "What we set out to solve", notes: ["Written to contain no solution: no app, tool, kit or service."] },
   { id: "ideation", chapter: "Ideate", kind: "mad", part: "moscow", secs: 50, label: "Ideation · MoSCoW", title: "From many ideas to the few that matter",
     notes: ["We brainstormed on paper, clustered ideas into themes, then ranked them by impact and effort."] },
   { id: "ia", chapter: "Ideate", kind: "mad", part: "ia", secs: 40, label: "Information architecture", title: "One action on top, everything else one tap away",
@@ -549,3 +550,14 @@ export const strategy = [
   { k: "inform", t: "Keep informed", sub: "Low power · high interest", bg: "#FCF3B0", fg: "#1B1A18",
     who: ["Painter", "Carpenter", "Installer", "Electrician", "Wallpaper shop", "Paint shop", "Décor store", "Salesperson"], how: "They make it real and lose money on wrong sizes. Each job reaches them with the exact wall size, material and photo, so nothing is guessed on site." },
 ];
+
+// ── Problem statement, split into the four parts it names ──
+export const statement = {
+  parts: [
+    { k: "Who", t: "A person changing part of their urban Indian home", d: "Owners and renters, partial upgrades rather than full renovations." },
+    { k: "Can", t: "can recognise what they want", d: "They save pictures and sort rooms fast, but can't name a style." },
+    { k: "Gap", t: "but cannot translate it into decisions that fit their actual space and work together as a whole", d: "Sizes, materials and colours are chosen one at a time, with no view of the whole wall." },
+    { k: "Timing", t: "and they must commit to those decisions before they can see whether they were right.", d: "Money and permission go first; seeing the result comes last." },
+  ],
+  hmw: "How might we let people see a decision on their own wall, at its true size and price, before they commit to it?",
+};

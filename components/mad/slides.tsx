@@ -50,6 +50,7 @@ export function MadSlide({ s }: { s: MS }) {
     case "compete": return <Compete s={s} />;
     case "personas": return <Personas s={s} />;
     case "principles": return <Principles s={s} />;
+    case "problem": return <Problem s={s} />;
     case "moscow": return <Moscow s={s} />;
     case "ia": return <IA s={s} />;
     case "evolution": return <Evolution s={s} />;
@@ -528,6 +529,34 @@ function Personas({ s }: { s: MS }) {
 }
 
 // ── Principles ────────────────────────────────────────────────
+function Problem({ s }: { s: MS }) {
+  const [i, setI] = useState<number | null>(null);
+  const P = D.statement.parts;
+  return (
+    <Frame s={s}>
+      <p className="max-w-5xl text-[30px] font-semibold leading-[1.3] tracking-tight @3xl:text-[40px]">
+        {P.map((x, k) => (
+          <span key={x.k} onMouseEnter={() => setI(k)} onMouseLeave={() => setI(null)}
+            className={`cursor-default transition-colors duration-300 ${i === null || i === k ? "text-ink" : "text-dim"} ${k === 2 ? "underline decoration-[#FAE01A] decoration-[6px] underline-offset-[6px] [text-decoration-skip-ink:none]" : ""}`}>{x.t}{k < P.length - 1 ? " " : ""}</span>
+        ))}
+      </p>
+      <div className="mt-12 grid border-t border-line @3xl:grid-cols-4">
+        {P.map((x, k) => (
+          <div key={x.k} onMouseEnter={() => setI(k)} onMouseLeave={() => setI(null)}
+            className={`border-b border-line py-5 transition-opacity @3xl:border-b-0 @3xl:border-r @3xl:px-5 @3xl:first:pl-0 @3xl:last:border-r-0 ${i === null || i === k ? "opacity-100" : "opacity-40"}`}>
+            <div className="font-mono text-[12px] uppercase tracking-[0.16em] text-[#C29102]">{String(k + 1).padStart(2, "0")} · {x.k}</div>
+            <p className="mt-2 text-[15px] leading-relaxed text-mute">{x.d}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-10 flex flex-col gap-2 border-l-2 border-[#FAE01A] pl-5">
+        <div className="font-mono text-[12px] uppercase tracking-[0.16em] text-[#C29102]">How might we</div>
+        <p className="max-w-3xl text-[21px] font-medium leading-snug">{D.statement.hmw}</p>
+      </div>
+    </Frame>
+  );
+}
+
 function Principles({ s }: { s: MS }) {
   const [i, setI] = useState(0);
   const r = D.principles[i];
