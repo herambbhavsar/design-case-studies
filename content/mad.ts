@@ -554,10 +554,10 @@ export const strategy = [
 // ── Problem statement, split into the four parts it names ──
 export const statement = {
   parts: [
-    { k: "Who", t: "A person changing part of their urban Indian home", d: "Owners and renters, partial upgrades rather than full renovations." },
-    { k: "Can", t: "can recognise what they want", d: "They save pictures and sort rooms fast, but can't name a style." },
-    { k: "Gap", t: "but cannot translate it into decisions that fit their actual space and work together as a whole", d: "Sizes, materials and colours are chosen one at a time, with no view of the whole wall." },
-    { k: "Timing", t: "and they must commit to those decisions before they can see whether they were right.", d: "Money and permission go first; seeing the result comes last." },
+    { k: "Who", t: "People changing their urban Indian homes", d: "Owners and renters, partial upgrades rather than full renovations." },
+    { k: "Can", t: "can recognise what they like,", d: "They save pictures and sort rooms fast, but can't name a style." },
+    { k: "Gap", t: "but struggle to translate that inspiration into decisions that fit their space and work together as a whole", d: "Sizes, materials and colours are chosen one at a time, with no view of the whole wall." },
+    { k: "Budget", t: "without overspending.", d: "The budget is set before the design is known, so every choice has to fit inside it." },
   ],
   hmw: "How might we let people see a decision on their own wall, at its true size and price, before they commit to it?",
 };
