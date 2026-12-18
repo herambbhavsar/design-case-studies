@@ -76,7 +76,7 @@ export function Brief({ s }: { s: Of<"brief"> }) {
   );
 }
 
-// ── Process arc: 3 weeks on a double diamond ───────────────
+// ── Process arc: 3 weeks on the two diamonds ───────────────
 export function Arc({ s }: { s: Of<"arc"> }) {
   const [i, setI] = useState(0);
   const [ref, seen] = useSeen<HTMLDivElement>();
@@ -86,12 +86,34 @@ export function Arc({ s }: { s: Of<"arc"> }) {
       <div ref={ref} className="flex h-full flex-col gap-6">
         <div className="relative">
           <svg viewBox="0 0 1200 220" className="w-full">
-            {[["M20 110 L220 20 L420 110 L220 200 Z", 0], ["M420 110 L620 20 L820 110 L620 200 Z", 1], ["M820 110 L1000 20 L1180 110 L1000 200 Z", 2]].map(([d, k]) => (
-              <motion.path key={k as number} d={d as string} fill={i === k ? "rgba(247,160,11,.14)" : "#ffffff"} stroke={i === k ? "#f7a00b" : "#d8d3c8"} strokeWidth={2.5}
-                initial={{ pathLength: 0 }} animate={seen ? { pathLength: 1 } : {}} transition={{ duration: 1, delay: (k as number) * 0.35 }} />
+            {/* fill for the part of the process the selected week covers */}
+            {[
+              { d: "M20 110 L310 20 L310 200 Z", on: [0] },
+              { d: "M310 20 L600 110 L310 200 Z", on: [1] },
+              { d: "M600 110 L890 20 L890 200 Z", on: [2] },
+              { d: "M890 20 L1180 110 L890 200 Z", on: [2] },
+            ].map((h, k) => (
+              <motion.path key={k} d={h.d} animate={{ fill: h.on.includes(i) ? "rgba(247,160,11,.16)" : "rgba(255,255,255,1)" }} transition={{ duration: 0.35 }} />
             ))}
-            {["Discover · diverge", "Define · converge", "Develop → Deliver"].map((t, k) => (
-              <text key={t} x={220 + k * 400 - (k === 2 ? 20 : 0)} y={116} textAnchor="middle" fontSize={20} fill={i === k ? "#9a5400" : "#8f8b83"} fontWeight={600}>{t}</text>
+            {/* the two diamonds */}
+            {["M20 110 L310 20 L600 110 L310 200 Z", "M600 110 L890 20 L1180 110 L890 200 Z"].map((d, k) => (
+              <motion.path key={d} d={d} fill="none" stroke={(k === 0 ? i < 2 : i === 2) ? "#f7a00b" : "#d8d3c8"} strokeWidth={2.5} strokeLinejoin="round"
+                initial={{ pathLength: 0 }} animate={seen ? { pathLength: 1 } : {}} transition={{ duration: 1.1, delay: k * 0.4 }} />
+            ))}
+            {[310, 890].map((x) => <line key={x} x1={x} y1={24} x2={x} y2={196} stroke="#d8d3c8" strokeWidth={1.5} strokeDasharray="4 6" />)}
+            {[
+              { t: "Discover", v: "diverge", x: 205, on: i === 0 },
+              { t: "Define", v: "converge", x: 415, on: i === 1 },
+              { t: "Develop", v: "diverge", x: 785, on: i === 2 },
+              { t: "Deliver", v: "converge", x: 995, on: i === 2 },
+            ].map((l) => (
+              <g key={l.t}>
+                <text x={l.x} y={108} textAnchor="middle" fontSize={21} fontWeight={600} fill={l.on ? "#9a5400" : "#8f8b83"}>{l.t}</text>
+                <text x={l.x} y={134} textAnchor="middle" fontSize={14} fill={l.on ? "#b0670a" : "#aaa69d"}>{l.v}</text>
+              </g>
+            ))}
+            {[["Problem space", 310], ["Solution space", 890]].map(([t, x]) => (
+              <text key={t as string} x={x as number} y={216} textAnchor="middle" fontSize={12.5} letterSpacing={2} fill="#aaa69d">{(t as string).toUpperCase()}</text>
             ))}
           </svg>
         </div>
