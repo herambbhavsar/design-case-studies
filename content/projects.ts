@@ -11,6 +11,8 @@ export type HomeProject = {
   cover: string;
   /** Interactive presentation on this site (only when it's built). */
   present?: string;
+  /** An external page that replaces Present as the main button. */
+  primary?: { t: string; href: string };
   /** Case study on the multidisciplinary portfolio website. */
   website?: string;
   /** Label for the second button; defaults to "Website". */
@@ -68,7 +70,7 @@ export const projects: HomeProject[] = [
     line: "A coffee brand built to scale as a franchise.",
     problem: "A coffee studio wanted a brand any new outlet could roll out without a designer. I built a system with rules for packaging, menus, merch, store graphics and social.",
     tags: ["Brand strategy", "Design system", "Packaging"],
-    cover: img("home/drp.webp"), website: `${PORTFOLIO}/project-drp`,
+    cover: img("home/drp.webp"), primary: { t: "Website", href: "https://claude.ai/artifact/9iEBfococGzyGzizML47hM" }, website: `${PORTFOLIO}/project-drp`, websiteLabel: "Case study",
     theme: { bg: "#F2EEE9", fg: "#111111", muted: "#5A554E", accent: "#E56F34", onAccent: "#ffffff" },
   },
 ];

@@ -49,7 +49,7 @@ function Card({ p }: { p: HomeProject }) {
   return (
     <section id={p.slug} className={`scroll-mt-0 overflow-x-clip ${p.slug === "mad-spaces" ? "paper-light" : ""}`} style={{ background: t.bg, color: t.fg }}>
       <div className="mx-auto grid min-h-[100svh] max-w-7xl items-center gap-10 px-5 [&>*]:min-w-0 py-20 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:px-10">
-        <motion.a href={p.present ?? p.website} {...(p.present ? {} : { target: "_blank", rel: "noopener" })} aria-label={`${p.title}`}
+        <motion.a href={p.present ?? p.primary?.href ?? p.website} {...(p.present ? {} : { target: "_blank", rel: "noopener" })} aria-label={`${p.title}`}
           initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
           className="group block overflow-hidden rounded-[28px] shadow-[0_40px_80px_-30px_rgba(0,0,0,.5)]">
           <img src={p.cover} alt={`${p.title} thumbnail`} className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -65,7 +65,11 @@ function Card({ p }: { p: HomeProject }) {
             {p.tags.map((g) => <span key={g} className="rounded-full border px-3 py-1 text-[13px]" style={{ borderColor: line, color: t.muted }}>{g}</span>)}
           </div>
           <div className="mt-9 flex flex-wrap gap-3">
-            {p.present ? (
+            {p.primary ? (
+              <a href={p.primary.href} target="_blank" rel="noopener" className="group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[16px] font-medium transition-transform hover:scale-[1.03]" style={{ background: t.accent, color: t.onAccent }}>
+                <Globe size={18} /> {p.primary.t} <ArrowUpRight size={17} />
+              </a>
+            ) : p.present ? (
               <Link href={p.present} className="group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[16px] font-medium transition-transform hover:scale-[1.03]" style={{ background: t.accent, color: t.onAccent }}>
                 <Presentation size={18} /> Present <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
               </Link>
