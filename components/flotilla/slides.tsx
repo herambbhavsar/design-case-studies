@@ -308,6 +308,8 @@ function AuditScore({ s }: { s: FS }) {
   const rows = [{ f: "Flow A · Onboarding", l: D.flowA, score: 4 }, { f: "Flow B · Join a space", l: D.flowB, score: 5 }];
   const [tip, setTip] = useState<string | null>(null);
   const [big, setBig] = useState<(typeof D.flowA)[number] | null>(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const at = (e: { currentTarget: Element }) => { const r = e.currentTarget.getBoundingClientRect(); setPos({ x: r.right, y: r.top + r.height / 2 }); };
   return (
     <Frame s={s}>
       <div ref={ref} className="flex flex-col gap-8">
@@ -335,17 +337,22 @@ function AuditScore({ s }: { s: FS }) {
               ))}
             </div>
           </div>
-          {/* heat map: 16 screens, coloured by worst finding; hover opens one large */}
-          {typeof document !== "undefined" && createPortal(<AnimatePresence>{big && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="pointer-events-none fixed inset-0 z-[70] flex items-center justify-center gap-8 bg-black/60 p-6 backdrop-blur-sm">
-              <motion.img initial={{ scale: 0.92 }} animate={{ scale: 1 }} src={D.live(big.k)} alt={big.name} className="h-[min(86vh,900px)] w-auto rounded-[28px] shadow-2xl ring-[5px]" style={{ ["--tw-ring-color" as string]: SEV[big.sev].c }} />
-              <div className="hidden max-w-xs text-white md:block">
-                <span className="rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-black" style={{ background: SEV[big.sev].c }}>{SEV[big.sev].t}</span>
-                <div className="mt-3 text-[28px] font-semibold leading-tight">{big.name}</div>
-                <div className="mt-3 flex flex-wrap gap-1.5">{big.tags.map((t) => <span key={t} className="rounded-full bg-white/10 px-2.5 py-1 text-[12px] text-white/80">{t}</span>)}</div><p className="mt-3 text-[15px] leading-relaxed text-white/75">{big.fails}</p>
-              </div>
-            </motion.div>
-          )}</AnimatePresence>, document.body)}
+          {/* heat map: 16 screens, coloured by worst finding; hover shows a larger preview beside the cursor */}
+          {typeof document !== "undefined" && createPortal(<AnimatePresence>{big && (() => {
+            const W = 250, H = Math.round(W * 1100 / 494) + 70, vw = window.innerWidth, vh = window.innerHeight;
+            const left = pos.x + 24 + W > vw - 12 ? pos.x - 24 - W : pos.x + 24;
+            const top = Math.min(Math.max(12, pos.y - H / 2), vh - H - 12);
+            return (
+              <motion.div key="pop" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.12 }}
+                className="pointer-events-none fixed z-[70] rounded-[22px] bg-[#14121f] p-2.5 text-white shadow-[0_24px_60px_-12px_rgba(0,0,0,.55)]" style={{ left, top, width: W + 20 }}>
+                <img src={D.live(big.k)} alt={big.name} className="block w-full rounded-[16px] ring-[3px]" style={{ ["--tw-ring-color" as string]: SEV[big.sev].c }} />
+                <div className="flex items-center gap-2 px-1 pb-0.5 pt-2.5">
+                  <span className="shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-black" style={{ background: SEV[big.sev].c }}>{SEV[big.sev].t}</span>
+                  <span className="truncate text-[13.5px] font-semibold">{big.name}</span>
+                </div>
+              </motion.div>
+            );
+          })()}</AnimatePresence>, document.body)}
           <div className="@container rounded-3xl bg-card p-5">
             <div className="mb-3 flex items-center justify-between"><Mono>Severity by screen</Mono><div className="flex gap-3 text-[12px] text-mute">{Object.values(SEV).map((v) => <span key={v.t} className="flex items-center gap-1.5"><span className="size-2.5 rounded-full" style={{ background: v.c }} />{v.t}</span>)}</div></div>
             {rows.map((r, k) => (
@@ -354,7 +361,7 @@ function AuditScore({ s }: { s: FS }) {
                 <div className="grid grid-cols-4 gap-3 @lg:grid-cols-8">
                   {r.l.map((x, j) => (
                     <motion.button type="button" key={x.k} initial={{ opacity: 0, scale: 0.6 }} animate={seen ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 0.4 + (k * 8 + j) * 0.04 }}
-                      onMouseEnter={() => setBig(x)} onMouseLeave={() => setBig(null)} onFocus={() => setBig(x)} onBlur={() => setBig(null)} onClick={() => setBig(big?.k === x.k ? null : x)}
+                      onMouseEnter={(e) => { setPos({ x: e.clientX, y: e.clientY }); setBig(x); }} onMouseMove={(e) => setPos({ x: e.clientX, y: e.clientY })} onMouseLeave={() => setBig(null)} onFocus={(e) => { at(e); setBig(x); }} onBlur={() => setBig(null)} onClick={(e) => { at(e); setBig(big?.k === x.k ? null : x); }}
                       className="relative aspect-[494/1100] cursor-zoom-in overflow-hidden rounded-lg transition hover:-translate-y-1" aria-label={x.name}>
                       <img src={D.live(x.k)} alt="" className="absolute inset-0 size-full object-cover" />
                       <div className="absolute inset-0 rounded-lg" style={{ boxShadow: `inset 0 0 0 3px ${SEV[x.sev].c}` }} />
