@@ -449,7 +449,7 @@ export const flotillaSlides: Slide[] = [
       { t: "The value is real", d: "Owning your community is compelling. Active contributors show growing trust." },
     ],
     notes: ["Point at the Gitea screenshot: the issues are UX issues.", "The silence outside Nostr is itself the finding."],
-    ask: [{ q: "Did you talk to real users?", a: "Informally, yes: think-aloud sessions with classmates in college, who used the live app as newcomers. That shaped the six friction points. The community research itself was desk research, and Part B is the protocol for testing with the real target: community organizers." }] },
+    ask: [{ q: "Did you talk to real users?", a: "Yes: think-aloud sessions with 15 college students, from Web3 developers and Nostr users to people new to Web3, who used the live app as newcomers. That shaped the six friction points. The community research itself was desk research, and Part B is the protocol for testing with the real target: community organizers." }] },
   { id: "audiences", chapter: "Empathize", kind: "cards", secs: 40, label: "Who walks through the door", title: "Four audiences, one front door",
     items: [
       { tag: "Primary target", title: "Bitcoin meetup organizer", text: "Runs a real community, frustrated with Discord, no Nostr experience." },
@@ -502,7 +502,7 @@ export const flotillaSlides: Slide[] = [
     ], notes: ["The dip is keys and profile: that's where the redesign spends most of its care."] },
   { id: "problems", chapter: "Define", kind: "flotilla", part: "frictions", secs: 60, label: "The problem · think-aloud sessions", title: "Six moments where new users lost confidence",
     statement: "How might a newcomer join a first community on Flotilla without having to learn Nostr first?",
-    source: "These came from think-aloud sessions in college: classmates used the live app for the first time and said what they were thinking at each step. Each friction below is a moment where they stopped, hesitated or asked a question.",
+    source: "We ran think-aloud sessions with 15 college students using the live app for the first time. The mix was deliberate: Discord and Reddit users, some with Bitcoin knowledge, Web3 developers, a few active on Nostr, and some who knew little about Web3. The maintainer wasn't sure who Flotilla's ideal user is, and he had already piloted with maintainers and community members, so we kept the group broad. All were educated and app-savvy, like our proto-personas. Each friction below is a moment where they stopped, hesitated or asked a question.",
     items: [
       { screen: "a5", title: "Key anxiety: what is a private key, and why does losing it lock me out?", answer: "Two keys in two tones, saving that works on a phone, and a way out with the risk spelled out." },
       { screen: "b2", title: "Relay confusion: what is a relay, and how does it change my community?", answer: "Relay URLs disappear from first-run screens. Spaces show topic tags and members." },
@@ -510,8 +510,8 @@ export const flotillaSlides: Slide[] = [
       { screen: "b5", title: "Blind join: the invite link shows nothing before I commit", answer: "A full preview: members, rooms, a verified organizer, then join." },
       { screen: "a6", title: "Did it work? Was my account created, my key saved?", answer: "A receipt that checks each step off, and flags a skipped key." },
       { screen: "b8", title: "Lost after joining: I'm in. Now what?", answer: "Land inside the room with a divider and an Introduce yourself prompt." },
-    ], notes: ["These are observed, not assumed: think-aloud sessions with classmates using the live app.", "Click each friction for its design answer."],
-    ask: [{ q: "How did you find these?", a: "Think-aloud sessions in college. I asked classmates to use the live app as new users and say what they were thinking. Where they stopped, hesitated or asked a question became a friction point." }] },
+    ], notes: ["Observed, not assumed: think-aloud sessions with 15 college students, a deliberate mix from Web3 developers to people new to Web3.", "Click each friction for its design answer."],
+    ask: [{ q: "How did you find these?", a: "Think-aloud sessions with 15 college students using the live app as new users. I kept a mix: Discord and Reddit users, Bitcoin-aware people, Web3 developers, some active on Nostr and some new to Web3, because the maintainer wasn't sure of the ideal user yet and had already piloted with maintainers and community members. We'll pin the ideal user down through interviews and the protocol later. Where they stopped, hesitated or asked a question became a friction point." }] },
   { id: "matrix", chapter: "Define", kind: "matrix", secs: 50, label: "From finding to answer", title: "Every answer traces back to a finding",
     cols: ["Audit finding", "Why it hurts", "Design answer"],
     rows: [
